@@ -23,13 +23,19 @@
       --status-shipping: #5DADE2;
       --status-arrived: #48C78E;
       
-      /* 團體湊單專屬色 */
+      /* 團體代購專屬色 */
       --group-tag-bg: #EDE7F6;
-      --group-tag-color: #673AB7;
+      --group-tag-color: #5E35B1;
       --unpaid-bg: #FFEBEE;
       --unpaid-color: #D32F2F;
+      --partial-bg: #FFF8E1;
+      --partial-color: #EF6C00;
       --paid-bg: #E8F5E9;
       --paid-color: #2E7D32;
+      --handover-pending-bg: #E3F2FD;
+      --handover-pending-color: #1565C0;
+      --handover-done-bg: #F3E5F5;
+      --handover-done-color: #7B1FA2;
     }
 
     *, *::before, *::after {
@@ -231,16 +237,27 @@
       min-height: 60px;
     }
 
-    /* 團體選項動態區塊 */
+    /* 團體代購專屬動態區塊 */
     .group-fields {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       grid-column: 1 / -1;
-      background: #F8F4FD;
-      padding: 12px;
+      background: #F6F1FC;
+      padding: 14px;
       border-radius: 14px;
-      border: 1.5px dashed #D1C4E9;
+      border: 1.5px dashed #B39DDB;
+      width: 100%;
+    }
+
+    .group-fields-title {
+      grid-column: 1 / -1;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--group-tag-color);
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .submit-btn {
@@ -300,6 +317,83 @@
       background: var(--beer-gold);
       color: white;
       box-shadow: 0 2px 6px rgba(245, 175, 56, 0.3);
+    }
+
+    /* 團體代購專用對帳控制列 */
+    .group-dashboard {
+      display: none;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #CE93D8;
+      border-radius: 16px;
+      padding: 12px 14px;
+      gap: 10px;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(94, 53, 177, 0.08);
+      width: 100%;
+    }
+
+    .group-dashboard.show {
+      display: flex;
+    }
+
+    .group-dash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .group-dash-top select {
+      flex: 1;
+      min-width: 140px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #B39DDB;
+      background: #FAF7FE;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--group-tag-color);
+      outline: none;
+    }
+
+    .btn-copy-bill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #7E57C2, #5E35B1);
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(94, 53, 177, 0.25);
+    }
+
+    .btn-copy-bill:active {
+      opacity: 0.85;
+    }
+
+    .group-dash-summary {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--marron-dark);
+      background: #F8F4FD;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .group-dash-summary .unpaid-num {
+      color: var(--unpaid-color);
+      font-weight: 900;
+    }
+
+    .group-dash-summary .paid-num {
+      color: var(--paid-color);
+      font-weight: 900;
     }
 
     .toolbar {
@@ -415,21 +509,25 @@
       color: var(--group-tag-color);
       font-size: 0.78rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 4px 9px;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
 
-    .badge-money {
+    .badge-pill-btn {
       font-size: 0.75rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 8px;
       cursor: pointer;
       border: none;
       transition: opacity 0.15s;
+    }
+
+    .badge-pill-btn:active {
+      opacity: 0.7;
     }
 
     .badge-money.unpaid {
@@ -437,9 +535,24 @@
       color: var(--unpaid-color);
     }
 
+    .badge-money.partial {
+      background: var(--partial-bg);
+      color: var(--partial-color);
+    }
+
     .badge-money.paid {
       background: var(--paid-bg);
       color: var(--paid-color);
+    }
+
+    .badge-handover.pending {
+      background: var(--handover-pending-bg);
+      color: var(--handover-pending-color);
+    }
+
+    .badge-handover.done {
+      background: var(--handover-done-bg);
+      color: var(--handover-done-color);
     }
 
     .item-name {
@@ -449,10 +562,29 @@
       word-break: break-word;
     }
 
+    .qty-chip {
+      display: inline-block;
+      background: #FFF3E0;
+      color: var(--beer-deep);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
     .item-price {
       font-size: 1.2rem;
       font-weight: 900;
       color: var(--beer-deep);
+    }
+
+    .price-breakdown {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #8D756C;
+      margin-top: 2px;
     }
 
     .item-info-row {
@@ -645,7 +777,7 @@
 
   <header>
     <h1>⚔️討伐紀錄⚔️</h1>
-    <div class="sub-banner">🍺 イサオ的討伐紀錄⁽͑ ⑉ •̀`ꈊ´•́ ⑉ ⁾̉ 🍶 ハーッ…</div>
+    <div class="sub-banner">🍺 イサオ的討伐紀錄⁽͑ ⑉ •̀`ꈊ´•́ ⑉ ⁾̉ 和 🍶 ハーッ…</div>
   </header>
 
   <div class="container">
@@ -673,17 +805,36 @@
           </select>
         </div>
 
-        <!-- 團體代買專屬欄位（預設隱藏） -->
+        <div class="form-group">
+          <label>數量</label>
+          <input type="number" id="itemQuantity" value="1" min="1" required>
+        </div>
+
+        <!-- 團體代購專屬欄位（選團體討伐時展開） -->
         <div id="groupFields" class="group-fields" style="display:none;">
+          <div class="group-fields-title">👥 吉友代購委託資訊</div>
           <div class="form-group">
-            <label>委託朋友名字 *</label>
-            <input type="text" id="itemFriendName" placeholder="例：小八貓 / 鄰兵 / 同事A">
+            <label>委託吉友名字 *</label>
+            <input type="text" id="itemFriendName" list="friendNameHistory" placeholder="例：凱煎✨ / 小八貓">
+            <datalist id="friendNameHistory"></datalist>
           </div>
           <div class="form-group">
-            <label>朋友付款狀態</label>
+            <label>二補 / 國際運費 (NTD)</label>
+            <input type="number" id="itemExtraFee" value="0" min="0" placeholder="到貨後補收可先填 0">
+          </div>
+          <div class="form-group">
+            <label>收款狀態</label>
             <select id="itemMoneyStatus">
               <option value="unpaid">尚未收款 💸</option>
-              <option value="paid">款項已結清 🪙</option>
+              <option value="partial">已收商品款(待二補) 💳</option>
+              <option value="paid">款項已全結清 🪙</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>交貨狀態</label>
+            <select id="itemHandoverStatus">
+              <option value="pending">待交貨 / 未寄出 📦</option>
+              <option value="done">已交給吉友 🤝</option>
             </select>
           </div>
         </div>
@@ -694,7 +845,7 @@
         </div>
 
         <div class="form-group">
-          <label>商品價格 (NTD) *</label>
+          <label>商品單價 (NTD) *</label>
           <input type="number" id="itemPrice" placeholder="例：560" min="0" required>
         </div>
 
@@ -731,7 +882,7 @@
 
         <div class="form-group full-width">
           <label>備註紀錄（可隨時更改）</label>
-          <textarea id="itemNote" placeholder="例如：跟團買的、幫朋友搶到的特典、預計下個月到貨..."></textarea>
+          <textarea id="itemNote" placeholder="例如：跟團買的、幫吉友搶到的特典、賣貨便寄出..."></textarea>
         </div>
 
         <button type="submit" class="submit-btn">納入討伐帳本 🍺 ハーッ！</button>
@@ -744,6 +895,17 @@
         <button type="button" class="tab-btn active" onclick="switchCategoryTab('all', this)">全部戰利品 📜</button>
         <button type="button" class="tab-btn" onclick="switchCategoryTab('personal', this)">獨自討伐🗡️</button>
         <button type="button" class="tab-btn" onclick="switchCategoryTab('group', this)">團體討伐👥</button>
+      </div>
+
+      <!-- 團體討伐專屬對帳面板 -->
+      <div id="groupDashboard" class="group-dashboard">
+        <div class="group-dash-top">
+          <select id="filterFriend" onchange="renderItems()">
+            <option value="全部吉友">👥 全部吉友</option>
+          </select>
+          <button type="button" class="btn-copy-bill" onclick="copyGroupSummary()">📋 複製對帳明細</button>
+        </div>
+        <div id="groupDashSummary" class="group-dash-summary"></div>
       </div>
 
       <div class="toolbar">
@@ -783,17 +945,20 @@
     function toggleGroupFields() {
       const cat = document.getElementById('itemCategory').value;
       const groupDiv = document.getElementById('groupFields');
-      if (cat === 'group') {
-        groupDiv.style.display = 'grid';
-      } else {
-        groupDiv.style.display = 'none';
-      }
+      groupDiv.style.display = cat === 'group' ? 'grid' : 'none';
     }
 
     function switchCategoryTab(cat, btn) {
       currentCategoryFilter = cat;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+
+      const dash = document.getElementById('groupDashboard');
+      if (cat === 'group') {
+        dash.classList.add('show');
+      } else {
+        dash.classList.remove('show');
+      }
       renderItems();
     }
 
@@ -883,8 +1048,11 @@
       e.preventDefault();
 
       const category = document.getElementById('itemCategory').value;
+      const quantity = Math.max(1, parseInt(document.getElementById('itemQuantity').value, 10) || 1);
       const friendName = document.getElementById('itemFriendName').value.trim();
+      const extraFee = Math.max(0, parseFloat(document.getElementById('itemExtraFee').value) || 0);
       const moneyStatus = document.getElementById('itemMoneyStatus').value;
+      const handoverStatus = document.getElementById('itemHandoverStatus').value;
 
       const name = document.getElementById('itemName').value;
       const price = parseFloat(document.getElementById('itemPrice').value) || 0;
@@ -915,8 +1083,11 @@
       const newItem = {
         id: Date.now(),
         category: category,
-        friendName: category === 'group' ? (friendName || '神秘酒友') : '',
+        quantity: quantity,
+        friendName: category === 'group' ? (friendName || '神秘吉友') : '',
+        extraFee: category === 'group' ? extraFee : 0,
         moneyStatus: category === 'group' ? moneyStatus : 'paid',
+        handoverStatus: category === 'group' ? handoverStatus : 'done',
         name,
         price,
         payment,
@@ -930,13 +1101,30 @@
       items.unshift(newItem);
       saveAndRender();
       this.reset();
+      document.getElementById('itemQuantity').value = 1;
+      document.getElementById('itemExtraFee').value = 0;
       toggleGroupFields();
     });
 
-    function toggleMoneyStatus(id) {
+    // 循環切換收款狀態：尚未收款 -> 已收商品款(待二補) -> 已全額結清
+    function cycleMoneyStatus(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
-      item.moneyStatus = item.moneyStatus === 'paid' ? 'unpaid' : 'paid';
+      if (item.moneyStatus === 'unpaid') {
+        item.moneyStatus = 'partial';
+      } else if (item.moneyStatus === 'partial') {
+        item.moneyStatus = 'paid';
+      } else {
+        item.moneyStatus = 'unpaid';
+      }
+      saveAndRender();
+    }
+
+    // 切換交貨狀態：待交貨 -> 已交給吉友
+    function toggleHandoverStatus(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.handoverStatus = item.handoverStatus === 'done' ? 'pending' : 'done';
       saveAndRender();
     }
 
@@ -978,6 +1166,7 @@
 
       if (item.isEditing) {
         const nameVal = document.getElementById(`edit-name-${id}`).value.trim();
+        const qtyVal = Math.max(1, parseInt(document.getElementById(`edit-qty-${id}`).value, 10) || 1);
         const priceVal = parseFloat(document.getElementById(`edit-price-${id}`).value) || 0;
         const paymentVal = document.getElementById(`edit-payment-${id}`).value;
         const noteVal = document.getElementById(`edit-note-${id}`).value.trim();
@@ -985,11 +1174,16 @@
 
         const catVal = document.getElementById(`edit-cat-${id}`).value;
         item.category = catVal;
+        item.quantity = qtyVal;
+
         if (catVal === 'group') {
-          item.friendName = document.getElementById(`edit-friend-${id}`).value.trim() || '神秘酒友';
+          item.friendName = document.getElementById(`edit-friend-${id}`).value.trim() || '神秘吉友';
+          item.extraFee = Math.max(0, parseFloat(document.getElementById(`edit-extra-${id}`).value) || 0);
           item.moneyStatus = document.getElementById(`edit-money-${id}`).value;
+          item.handoverStatus = document.getElementById(`edit-handover-${id}`).value;
         } else {
           item.friendName = '';
+          item.extraFee = 0;
         }
 
         if (nameVal) item.name = nameVal;
@@ -1030,31 +1224,170 @@
       renderItems();
     }
 
+    // 更新吉友名單自動完成與篩選下拉選單
+    function syncFriendLists() {
+      const friendSet = new Set();
+      items.forEach(item => {
+        if (item.category === 'group' && item.friendName) {
+          friendSet.add(item.friendName.trim());
+        }
+      });
+
+      const datalist = document.getElementById('friendNameHistory');
+      if (datalist) {
+        datalist.innerHTML = Array.from(friendSet)
+          .map(name => `<option value="${escapeHtml(name)}">`)
+          .join('');
+      }
+
+      const filterSelect = document.getElementById('filterFriend');
+      if (filterSelect) {
+        const prevVal = filterSelect.value;
+        let opts = '<option value="全部吉友">👥 全部吉友</option>';
+        friendSet.forEach(name => {
+          opts += `<option value="${escapeHtml(name)}">👤 ${escapeHtml(name)}</option>`;
+        });
+        filterSelect.innerHTML = opts;
+        if (friendSet.has(prevVal)) {
+          filterSelect.value = prevVal;
+        } else {
+          filterSelect.value = '全部吉友';
+        }
+      }
+    }
+
+    function getItemTotal(item) {
+      const qty = Math.max(1, Number(item.quantity) || 1);
+      const unitPrice = Number(item.price) || 0;
+      const extra = item.category === 'group' ? (Number(item.extraFee) || 0) : 0;
+      return unitPrice * qty + extra;
+    }
+
+    function getMoneyLabel(status) {
+      if (status === 'paid') return '🪙 已全額結清';
+      if (status === 'partial') return '💳 已收商品款(待二補)';
+      return '💸 尚未收款';
+    }
+
+    // 一鍵複製吉友對帳明細
+    function copyGroupSummary() {
+      const selectedFriend = document.getElementById('filterFriend').value;
+      const filterStatus = document.getElementById('filterStatus').value;
+
+      const targetItems = items.filter(item => {
+        if (item.category !== 'group') return false;
+        if (selectedFriend !== '全部吉友' && item.friendName !== selectedFriend) return false;
+        if (filterStatus !== '全部' && item.status !== filterStatus) return false;
+        return true;
+      });
+
+      if (targetItems.length === 0) {
+        alert('目前篩選條件下沒有團體討伐項目可複製喔！');
+        return;
+      }
+
+      const titleHeader = selectedFriend === '全部吉友'
+        ? '⚔️ 吉派坦・團體討伐對帳明細 ⚔️'
+        : `⚔️ ${selectedFriend} 的吉伊卡哇代購明細 ⚔️`;
+
+      let totalAll = 0;
+      let totalUnpaid = 0;
+
+      const lines = targetItems.map((item, idx) => {
+        const qty = Math.max(1, Number(item.quantity) || 1);
+        const extra = Number(item.extraFee) || 0;
+        const subTotal = getItemTotal(item);
+        totalAll += subTotal;
+        if (item.moneyStatus !== 'paid') {
+          totalUnpaid += subTotal;
+        }
+
+        const friendPrefix = selectedFriend === '全部吉友' ? `[${item.friendName}] ` : '';
+        const extraStr = extra > 0 ? ` + 二補NT$${extra}` : '';
+        const moneyText = getMoneyLabel(item.moneyStatus);
+        return `${idx + 1}. ${friendPrefix}${item.name} x${qty}\n   金額：NT$${subTotal.toLocaleString()} (單價$${item.price}${extraStr})\n   狀態：${item.status} ｜ ${moneyText}`;
+      });
+
+      const summaryText = [
+        titleHeader,
+        '------------------------',
+        ...lines,
+        '------------------------',
+        `📦 總計件數：${targetItems.reduce((acc, cur) => acc + (Number(cur.quantity) || 1), 0)} 件`,
+        `💰 總金額：NT$ ${totalAll.toLocaleString()}`,
+        `💸 待結清金額：NT$ ${totalUnpaid.toLocaleString()}`
+      ].join('\n');
+
+      copyTextToClipboard(summaryText);
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert('✅ 已複製對帳明細！可直接貼給吉友囉 🍺');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        alert('✅ 已複製對帳明細！可直接貼給吉友囉 🍺');
+      } catch (e) {
+        alert('複製失敗，請手動截圖或複製畫面內容');
+      }
+      document.body.removeChild(ta);
+    }
+
     function renderItems() {
+      syncFriendLists();
+
       const container = document.getElementById('itemGrid');
       const filter = document.getElementById('filterStatus').value;
+      const friendFilter = document.getElementById('filterFriend').value;
       container.innerHTML = '';
 
       let count = 0;
+      let groupUnpaidTotal = 0;
+      let groupPaidTotal = 0;
 
       const filteredItems = items.filter(item => {
-        // Tab 分類篩選
         if (currentCategoryFilter === 'personal' && item.category === 'group') return false;
-        if (currentCategoryFilter === 'group' && item.category !== 'group') return false;
-
-        // 運送狀態篩選
+        if (currentCategoryFilter === 'group') {
+          if (item.category !== 'group') return false;
+          if (friendFilter !== '全部吉友' && item.friendName !== friendFilter) return false;
+        }
         if (filter === '全部') return true;
         return item.status === filter;
       });
 
       filteredItems.forEach(item => {
-        count++;
+        const qty = Math.max(1, Number(item.quantity) || 1);
+        count += qty;
 
         if (!item.images || item.images.length === 0) {
           item.images = item.image ? [item.image] : [defaultPlaceholder];
         }
 
         const isGroup = item.category === 'group';
+        const extra = isGroup ? (Number(item.extraFee) || 0) : 0;
+        const totalItemPrice = getItemTotal(item);
+
+        if (isGroup) {
+          if (item.moneyStatus === 'paid') {
+            groupPaidTotal += totalItemPrice;
+          } else {
+            groupUnpaidTotal += totalItemPrice;
+          }
+        }
 
         const card = document.createElement('div');
         card.className = 'item-card';
@@ -1084,22 +1417,35 @@
                 <option value="group" ${isGroup ? 'selected' : ''}>團體討伐👥</option>
               </select>
 
-              <label>委託朋友名稱（若是團體）：</label>
-              <input type="text" id="edit-friend-${item.id}" value="${escapeHtml(item.friendName || '')}">
+              <label>數量：</label>
+              <input type="number" id="edit-qty-${item.id}" value="${qty}" min="1">
 
-              <label>朋友付款狀態：</label>
+              <label>委託吉友名稱（若是團體）：</label>
+              <input type="text" id="edit-friend-${item.id}" list="friendNameHistory" value="${escapeHtml(item.friendName || '')}">
+
+              <label>二補 / 國際運費 (NTD)：</label>
+              <input type="number" id="edit-extra-${item.id}" value="${extra}" min="0">
+
+              <label>收款狀態：</label>
               <select id="edit-money-${item.id}">
                 <option value="unpaid" ${item.moneyStatus === 'unpaid' ? 'selected' : ''}>尚未收款 💸</option>
-                <option value="paid" ${item.moneyStatus === 'paid' ? 'selected' : ''}>款項已結清 🪙</option>
+                <option value="partial" ${item.moneyStatus === 'partial' ? 'selected' : ''}>已收商品款(待二補) 💳</option>
+                <option value="paid" ${item.moneyStatus === 'paid' ? 'selected' : ''}>款項已全結清 🪙</option>
               </select>
 
-              <label>名稱：</label>
+              <label>交貨狀態：</label>
+              <select id="edit-handover-${item.id}">
+                <option value="pending" ${item.handoverStatus !== 'done' ? 'selected' : ''}>待交貨 / 未寄出 📦</option>
+                <option value="done" ${item.handoverStatus === 'done' ? 'selected' : ''}>已交給吉友 🤝</option>
+              </select>
+
+              <label>商品名稱：</label>
               <input type="text" id="edit-name-${item.id}" value="${escapeHtml(item.name)}">
 
-              <label>價格 (NTD)：</label>
+              <label>商品單價 (NTD)：</label>
               <input type="number" id="edit-price-${item.id}" value="${item.price}" min="0">
 
-              <label>付款方式：</label>
+              <label>我的付款方式：</label>
               <select id="edit-payment-${item.id}">
                 <option value="信用卡" ${item.payment === '信用卡' ? 'selected' : ''}>信用卡</option>
                 <option value="超商取貨付款" ${item.payment === '超商取貨付款' ? 'selected' : ''}>7-11 / 超商取貨付款</option>
@@ -1123,19 +1469,33 @@
             </div>
           `;
         } else {
+          const mStatus = item.moneyStatus || 'unpaid';
+          const hStatus = item.handoverStatus || 'pending';
+
           const groupTagHtml = isGroup ? `
             <div class="tag-row">
-              <span class="badge-friend">👥 委託：${escapeHtml(item.friendName || '朋友')}</span>
-              <button type="button" class="badge-money ${item.moneyStatus === 'paid' ? 'paid' : 'unpaid'}" onclick="toggleMoneyStatus(${item.id})">
-                ${item.moneyStatus === 'paid' ? '🪙 已結清' : '💸 尚未收款 (點我換)'}
+              <span class="badge-friend">👥 吉友：${escapeHtml(item.friendName || '神秘吉友')}</span>
+              <button type="button" class="badge-pill-btn badge-money ${mStatus}" onclick="cycleMoneyStatus(${item.id})" title="點擊切換收款進度">
+                ${getMoneyLabel(mStatus)}
+              </button>
+              <button type="button" class="badge-pill-btn badge-handover ${hStatus}" onclick="toggleHandoverStatus(${item.id})" title="點擊切換交貨狀態">
+                ${hStatus === 'done' ? '🤝 已交貨' : '📦 待交貨'}
               </button>
             </div>
           ` : '';
 
+          const showBreakdown = qty > 1 || extra > 0;
+          const breakdownHtml = showBreakdown
+            ? `<div class="price-breakdown">單價 $${item.price.toLocaleString()} × ${qty}${extra > 0 ? ` ＋ 二補運費 $${extra.toLocaleString()}` : ''}</div>`
+            : '';
+
           detailsHtml = `
             ${groupTagHtml}
-            <div class="item-name">${escapeHtml(item.name)}</div>
-            <div class="item-price">NT$ ${item.price.toLocaleString()}</div>
+            <div class="item-name">${escapeHtml(item.name)}<span class="qty-chip">x${qty}</span></div>
+            <div>
+              <div class="item-price">NT$ ${totalItemPrice.toLocaleString()}</div>
+              ${breakdownHtml}
+            </div>
             <div class="item-info-row">
               <span>💳 ${escapeHtml(item.payment)}</span>
               <span>📅 ${item.date}</span>
@@ -1171,6 +1531,16 @@
       });
 
       document.getElementById('totalItems').innerText = count;
+
+      // 更新團體對帳統計列
+      if (currentCategoryFilter === 'group') {
+        const who = friendFilter === '全部吉友' ? '全部吉友' : friendFilter;
+        document.getElementById('groupDashSummary').innerHTML = `
+          <span>對象：<b>${escapeHtml(who)}</b></span>
+          <span>待收款：<span class="unpaid-num">NT$ ${groupUnpaidTotal.toLocaleString()}</span></span>
+          <span>已結清：<span class="paid-num">NT$ ${groupPaidTotal.toLocaleString()}</span></span>
+        `;
+      }
     }
 
     function escapeHtml(text) {
@@ -1179,7 +1549,6 @@
       });
     }
 
-    // 頁面初始化
     window.addEventListener('load', () => {
       loadSavedBg();
       renderItems();
