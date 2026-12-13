@@ -23,7 +23,7 @@
       --status-shipping: #5DADE2;
       --status-arrived: #48C78E;
       
-      /* 團體代購專屬色 */
+      /* 團體代購與願望清單色系 */
       --group-tag-bg: #EDE7F6;
       --group-tag-color: #5E35B1;
       --unpaid-bg: #FFEBEE;
@@ -36,6 +36,8 @@
       --handover-pending-color: #1565C0;
       --handover-done-bg: #F3E5F5;
       --handover-done-color: #7B1FA2;
+      --wish-bg: #E1F5FE;
+      --wish-color: #0277BD;
     }
 
     *, *::before, *::after {
@@ -65,7 +67,7 @@
 
     body {
       color: var(--primary-text);
-      padding: 20px 14px 44px;
+      padding: 20px 14px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -113,22 +115,50 @@
       gap: 16px;
     }
 
-    /* 更換背景控制列 */
+    /* 頂部控制列：空間顯示 + 更換背景 */
+    .top-utility-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 2px;
+    }
+
+    .storage-pill {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--border-color);
+      color: var(--marron-dark);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .storage-pill.warn {
+      border-color: #E57373;
+      color: #C62828;
+      background: #FFEBEE;
+    }
+
     .bg-settings-bar {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      width: 100%;
-      margin-bottom: 4px;
+      margin-left: auto;
     }
 
     .bg-action-btn {
       background: rgba(255, 255, 255, 0.95);
       border: 1.5px solid var(--border-color);
       color: var(--marron-brown);
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 12px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(0,0,0,0.08);
@@ -192,6 +222,19 @@
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--marron-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .label-tag-eco {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #E8F5E9;
+      color: #2E7D32;
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
     .form-group input,
@@ -237,6 +280,96 @@
       min-height: 60px;
     }
 
+    /* 官網抓圖輸入列 */
+    .url-fetch-box {
+      background: #F4FBF6;
+      border: 1.5px dashed #A5D6A7;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .url-fetch-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .url-fetch-row input {
+      flex: 1;
+      min-width: 0;
+      background: #FFF;
+    }
+
+    .btn-fetch-url {
+      flex-shrink: 0;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--edamame-green);
+      color: white;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(108, 154, 96, 0.28);
+    }
+
+    .btn-fetch-url:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .fetch-status-msg {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #556B52;
+      line-height: 1.4;
+    }
+
+    .fetched-preview-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 2px;
+    }
+
+    .fetched-thumb-item {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid #81C784;
+      background: #FFF;
+    }
+
+    .fetched-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fetched-thumb-del {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 18px;
+      height: 18px;
+      border: none;
+      background: rgba(211, 47, 47, 0.9);
+      color: #FFF;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     /* 團體代購專屬動態區塊 */
     .group-fields {
       display: grid;
@@ -260,6 +393,29 @@
       gap: 4px;
     }
 
+    /* 願望蹲點專屬動態區塊 */
+    .wishlist-fields {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      grid-column: 1 / -1;
+      background: #F0F9FF;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px dashed #81D4FA;
+      width: 100%;
+    }
+
+    .wishlist-fields-title {
+      grid-column: 1 / -1;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--wish-color);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .submit-btn {
       grid-column: 1 / -1;
       width: 100%;
@@ -276,6 +432,11 @@
       transition: opacity 0.2s;
     }
 
+    .submit-btn.wish-mode {
+      background: linear-gradient(135deg, #29B6F6, #0288D1);
+      box-shadow: 0 4px 14px rgba(2, 136, 209, 0.28);
+    }
+
     .submit-btn:active {
       opacity: 0.85;
     }
@@ -290,8 +451,8 @@
 
     .tab-pills {
       display: flex;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.92);
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.94);
       padding: 6px;
       border-radius: 14px;
       border: 1.5px solid var(--border-color);
@@ -300,10 +461,10 @@
 
     .tab-btn {
       flex: 1;
-      padding: 8px 10px;
+      padding: 8px 8px;
       border-radius: 10px;
       border: none;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--marron-dark);
       background: transparent;
@@ -317,6 +478,75 @@
       background: var(--beer-gold);
       color: white;
       box-shadow: 0 2px 6px rgba(245, 175, 56, 0.3);
+    }
+
+    .tab-btn.active.wish-tab {
+      background: #0288D1;
+      box-shadow: 0 2px 6px rgba(2, 136, 209, 0.3);
+    }
+
+    /* 週五 11:00 JST 開賣倒數橫幅 */
+    .friday-countdown-box {
+      display: none;
+      background: linear-gradient(135deg, #E1F5FE, #FFF9C4);
+      border: 1.8px solid #4FC3F7;
+      border-radius: 16px;
+      padding: 14px 16px;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(2, 119, 189, 0.12);
+      width: 100%;
+    }
+
+    .friday-countdown-box.show {
+      display: flex;
+    }
+
+    .countdown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .countdown-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #01579B;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .countdown-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #546E7A;
+    }
+
+    .countdown-timer-display {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #D84315;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 8px 12px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1.5px dashed #FFB74D;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-quick-add-wish {
+      align-self: flex-end;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: none;
+      background: #0288D1;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     /* 團體代購專用對帳控制列 */
@@ -374,6 +604,38 @@
       opacity: 0.85;
     }
 
+    /* 催帳 / 交貨快捷篩選按鈕列 */
+    .quick-filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .quick-filter-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #D1C4E9;
+      background: #FFF;
+      color: var(--marron-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quick-filter-btn.active-unpaid {
+      background: var(--unpaid-bg);
+      border-color: #EF9A9A;
+      color: var(--unpaid-color);
+    }
+
+    .quick-filter-btn.active-undelivered {
+      background: var(--handover-pending-bg);
+      border-color: #90CAF9;
+      color: var(--handover-pending-color);
+    }
+
     .group-dash-summary {
       display: flex;
       gap: 12px;
@@ -396,40 +658,167 @@
       font-weight: 900;
     }
 
+    /* 搜尋列 + 工具列 */
+    .search-bar-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-bar-box input {
+      width: 100%;
+      padding: 10px 36px 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.96);
+      font-size: 15px;
+      color: var(--primary-text);
+      outline: none;
+      box-shadow: 0 3px 10px rgba(83, 51, 43, 0.06);
+    }
+
+    .search-bar-box input:focus {
+      border-color: var(--beer-gold);
+    }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #EFEBE9;
+      color: #6D4C41;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
     .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 9px 16px;
+      gap: 8px;
+      padding: 9px 14px;
       background: rgba(255, 255, 255, 0.95);
       border-radius: 16px;
       border: 1.5px solid var(--border-color);
       box-shadow: 0 4px 12px rgba(83, 51, 43, 0.08);
       width: 100%;
+      flex-wrap: wrap;
     }
 
     .stats {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--marron-dark);
     }
 
     .stats span {
       color: var(--beer-deep);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 900;
     }
 
+    .toolbar-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-batch-toggle {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--marron-brown);
+      background: #FFFDFB;
+      color: var(--marron-dark);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-batch-toggle.active {
+      background: var(--marron-dark);
+      color: #FFF;
+    }
+
     .filter-group select {
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--border-color);
       background: white;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--marron-dark);
       outline: none;
+    }
+
+    /* 批次操作控制列 */
+    .batch-action-bar {
+      display: none;
+      background: #FFF8E7;
+      border: 2px solid var(--beer-gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(222, 122, 34, 0.16);
+      width: 100%;
+    }
+
+    .batch-action-bar.show {
+      display: flex;
+    }
+
+    .batch-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .batch-count-text {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--marron-dark);
+    }
+
+    .btn-select-all {
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--beer-deep);
+      background: #FFF;
+      color: var(--beer-deep);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .batch-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .batch-exec-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #FFF;
+      text-align: center;
+    }
+
+    .batch-exec-btn:active {
+      opacity: 0.82;
     }
 
     .item-grid {
@@ -448,6 +837,39 @@
       display: flex;
       flex-direction: column;
       width: 100%;
+      position: relative;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .item-card.selected {
+      border: 2.5px solid var(--beer-deep);
+      box-shadow: 0 0 0 3px rgba(245, 175, 56, 0.32);
+    }
+
+    /* 批次勾選浮動按鈕 */
+    .batch-check-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid var(--marron-brown);
+      border-radius: 10px;
+      padding: 5px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--marron-dark);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    .batch-check-overlay.checked {
+      background: var(--beer-deep);
+      border-color: var(--beer-deep);
+      color: #FFF;
     }
 
     /* 正方形 1:1 照片容器 */
@@ -496,7 +918,7 @@
       width: 100%;
     }
 
-    /* 團體標籤列 */
+    /* 團體與願望標籤列 */
     .tag-row {
       display: flex;
       align-items: center;
@@ -507,6 +929,18 @@
     .badge-friend {
       background: var(--group-tag-bg);
       color: var(--group-tag-color);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-wish {
+      background: var(--wish-bg);
+      color: var(--wish-color);
       font-size: 0.78rem;
       font-weight: 800;
       padding: 4px 9px;
@@ -580,6 +1014,10 @@
       color: var(--beer-deep);
     }
 
+    .item-price.wish-price {
+      color: #0277BD;
+    }
+
     .price-breakdown {
       font-size: 0.78rem;
       font-weight: 600;
@@ -593,6 +1031,20 @@
       font-size: 0.85rem;
       font-weight: 600;
       color: #7A665F;
+    }
+
+    .wish-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #0277BD;
+      text-decoration: none;
+      background: #E1F5FE;
+      padding: 5px 10px;
+      border-radius: 8px;
+      align-self: flex-start;
     }
 
     .status-edit-row {
@@ -634,6 +1086,20 @@
       margin-top: 4px;
       line-height: 1.45;
       word-break: break-word;
+    }
+
+    .btn-convert-wish {
+      width: 100%;
+      margin-top: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--beer-gold), var(--beer-deep));
+      color: #FFF;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(222, 122, 34, 0.25);
     }
 
     .edit-mode-form {
@@ -710,7 +1176,7 @@
 
     .card-actions {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -744,9 +1210,61 @@
       opacity: 0.75;
     }
 
+    /* 願望轉討伐帳本彈窗 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(56, 38, 34, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFDFB;
+      border: 2px solid var(--border-color);
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+
+    .modal-card h3 {
+      font-size: 1.15rem;
+      color: var(--marron-dark);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     @media (max-width: 600px) {
       body {
-        padding: 16px 10px 36px;
+        padding: 16px 10px 40px;
       }
       header h1 {
         font-size: 1.65rem;
@@ -756,7 +1274,8 @@
         gap: 10px;
         width: 100%;
       }
-      .group-fields {
+      .group-fields,
+      .wishlist-fields {
         grid-template-columns: 1fr;
       }
       .form-card {
@@ -781,27 +1300,31 @@
   </header>
 
   <div class="container">
-    <!-- 更換背景功能列 -->
-    <div class="bg-settings-bar">
-      <input type="file" id="directBgInput" accept="image/*" style="display:none;">
-      <button type="button" class="bg-action-btn" id="btnPickBg">
-        🖼️ 選照片換桌布
-      </button>
-      <button type="button" class="bg-action-btn" id="btnResetBg">
-        ↺ 恢復預設
-      </button>
+    <!-- 頂部工具列：空間狀態 + 更換背景 -->
+    <div class="top-utility-bar">
+      <div id="storageBadge" class="storage-pill">💾 空間計算中...</div>
+      <div class="bg-settings-bar">
+        <input type="file" id="directBgInput" accept="image/*" style="display:none;">
+        <button type="button" class="bg-action-btn" id="btnPickBg">
+          🖼️ 選照片換桌布
+        </button>
+        <button type="button" class="bg-action-btn" id="btnResetBg">
+          ↺ 恢復預設
+        </button>
+      </div>
     </div>
 
     <!-- 新增紀錄表單 -->
-    <section class="form-card">
+    <section id="mainFormCard" class="form-card">
       <div class="izakaya-deco">🍢🍺</div>
-      <h2>✦ 討伐報酬💵</h2>
+      <h2 id="formHeading">✦ 討伐報酬💵</h2>
       <form id="itemForm" class="form-grid">
         <div class="form-group">
-          <label>討伐類別</label>
-          <select id="itemCategory" onchange="toggleGroupFields()">
+          <label>紀錄類別</label>
+          <select id="itemCategory" onchange="toggleCategoryFields()">
             <option value="personal">獨自討伐🗡️</option>
             <option value="group">團體討伐👥</option>
+            <option value="wishlist">🌠 願望蹲點清單</option>
           </select>
         </div>
 
@@ -810,7 +1333,7 @@
           <input type="number" id="itemQuantity" value="1" min="1" required>
         </div>
 
-        <!-- 團體代購專屬欄位（選團體討伐時展開） -->
+        <!-- 團體代購專屬欄位 -->
         <div id="groupFields" class="group-fields" style="display:none;">
           <div class="group-fields-title">👥 吉友代購委託資訊</div>
           <div class="form-group">
@@ -839,17 +1362,34 @@
           </div>
         </div>
 
+        <!-- 願望蹲點專屬欄位 -->
+        <div id="wishlistFields" class="wishlist-fields" style="display:none;">
+          <div class="wishlist-fields-title">🌠 願望清單 / 官網蹲點資訊</div>
+          <div class="form-group">
+            <label>日幣原價 (JPY ¥)</label>
+            <input type="number" id="wishJpyPrice" min="0" placeholder="例：1650" oninput="autoEstimateWishNtd()">
+          </div>
+          <div class="form-group">
+            <label>預估台幣預算 (NTD)</label>
+            <input type="number" id="wishEstNtd" min="0" placeholder="自動試算或手動填寫">
+          </div>
+          <div class="form-group full-width">
+            <label>開賣時間 / 蹲點目標</label>
+            <input type="text" id="wishReleaseNote" placeholder="例：本週五 11:00 JST 官網上新 / 等再販通知">
+          </div>
+        </div>
+
         <div class="form-group">
           <label>商品名稱 *</label>
           <input type="text" id="itemName" placeholder="例：栗子秋刀魚鑰匙圈" required>
         </div>
 
-        <div class="form-group">
+        <div id="ledgerPriceGroup" class="form-group">
           <label>商品單價 (NTD) *</label>
           <input type="number" id="itemPrice" placeholder="例：560" min="0" required>
         </div>
 
-        <div class="form-group">
+        <div id="ledgerPaymentGroup" class="form-group">
           <label>我的付款方式</label>
           <select id="itemPayment">
             <option value="信用卡">信用卡</option>
@@ -861,7 +1401,7 @@
           </select>
         </div>
 
-        <div class="form-group">
+        <div id="ledgerStatusGroup" class="form-group">
           <label>貨物運送狀態</label>
           <select id="itemStatus">
             <option value="已討伐">已討伐🗡️</option>
@@ -870,14 +1410,26 @@
           </select>
         </div>
 
-        <div class="form-group">
-          <label>從照片中選取 (可複選多張相片)</label>
-          <input type="file" id="itemImageFile" accept="image/*" multiple>
+        <!-- 方式一：優先官網網址抓圖 -->
+        <div class="form-group full-width">
+          <label>
+            <span>🌐 官網商品網址 / 圖片網址（優先推薦）</span>
+            <span class="label-tag-eco">✨ 極省空間</span>
+          </label>
+          <div class="url-fetch-box">
+            <div class="url-fetch-row">
+              <input type="text" id="itemOfficialUrl" placeholder="貼上官網商品頁網址 或 圖片網址...">
+              <button type="button" id="btnFetchOfficialImg" class="btn-fetch-url">🔍 抓官網圖</button>
+            </div>
+            <div id="fetchStatusMsg" class="fetch-status-msg">貼上官網商品頁網址按「抓官網圖」，或直接貼圖片網址；僅存網址不佔相簿容量。</div>
+            <div id="fetchedPreviewStrip" class="fetched-preview-strip"></div>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label>或 圖片網址 (多張請用逗號隔開)</label>
-          <input type="text" id="itemImageUrl" placeholder="https://... , https://...">
+        <!-- 方式二：備用自己從相簿上傳 -->
+        <div class="form-group full-width">
+          <label>📷 官網沒圖時：改從手機相簿上傳（可複選）</label>
+          <input type="file" id="itemImageFile" accept="image/*" multiple>
         </div>
 
         <div class="form-group full-width">
@@ -885,7 +1437,7 @@
           <textarea id="itemNote" placeholder="例如：跟團買的、幫吉友搶到的特典、賣貨便寄出..."></textarea>
         </div>
 
-        <button type="submit" class="submit-btn">納入討伐帳本 🍺 ハーッ！</button>
+        <button type="submit" id="btnFormSubmit" class="submit-btn">納入討伐帳本 🍺 ハーッ！</button>
       </form>
     </section>
 
@@ -895,6 +1447,17 @@
         <button type="button" class="tab-btn active" onclick="switchCategoryTab('all', this)">全部戰利品 📜</button>
         <button type="button" class="tab-btn" onclick="switchCategoryTab('personal', this)">獨自討伐🗡️</button>
         <button type="button" class="tab-btn" onclick="switchCategoryTab('group', this)">團體討伐👥</button>
+        <button type="button" class="tab-btn wish-tab-btn" onclick="switchCategoryTab('wishlist', this)">🌠 願望清單</button>
+      </div>
+
+      <!-- 週五 11:00 JST 開賣倒數橫幅（切換至願望清單時展開） -->
+      <div id="fridayCountdownBox" class="friday-countdown-box">
+        <div class="countdown-header">
+          <div class="countdown-title">⏰ 週五 11:00 (JST) 官網開賣倒數</div>
+          <div class="countdown-sub">日本時間 11:00 ／ 台灣時間 10:00</div>
+        </div>
+        <div id="fridayCountdownTimer" class="countdown-timer-display">計算倒數中...</div>
+        <button type="button" class="btn-quick-add-wish" onclick="jumpToWishlistForm()">➕ 新增願望蹲點商品</button>
       </div>
 
       <!-- 團體討伐專屬對帳面板 -->
@@ -905,20 +1468,53 @@
           </select>
           <button type="button" class="btn-copy-bill" onclick="copyGroupSummary()">📋 複製對帳明細</button>
         </div>
+
+        <!-- 催帳 / 交貨快捷篩選按鈕 -->
+        <div class="quick-filter-pills">
+          <button type="button" id="btnFilterUnpaid" class="quick-filter-btn" onclick="toggleQuickFilter('unpaid')">💸 只看未收款</button>
+          <button type="button" id="btnFilterUndelivered" class="quick-filter-btn" onclick="toggleQuickFilter('undelivered')">📦 只看未交貨</button>
+        </div>
+
         <div id="groupDashSummary" class="group-dash-summary"></div>
       </div>
 
+      <!-- 關鍵字搜尋列 -->
+      <div class="search-bar-box">
+        <input type="text" id="searchInput" placeholder="🔍 搜尋商品名稱、吉友名字、備註..." oninput="handleSearchInput()">
+        <button type="button" id="btnClearSearch" class="btn-clear-search" onclick="clearSearchInput()">✕</button>
+      </div>
+
       <div class="toolbar">
-        <div class="stats">
+        <div class="stats" id="statsLabel">
           共 <span id="totalItems">0</span> 件戰利品
         </div>
-        <div class="filter-group">
-          <select id="filterStatus" onchange="renderItems()">
-            <option value="全部">全部運送狀態</option>
-            <option value="已討伐">已討伐🗡️</option>
-            <option value="討伐中">討伐中⛓️</option>
-            <option value="討伐成功">討伐成功✨</option>
-          </select>
+        <div class="toolbar-right-actions">
+          <button type="button" id="btnBatchMode" class="btn-batch-toggle" onclick="toggleBatchMode()">☑️ 批次管理</button>
+          <div class="filter-group" id="statusFilterGroup">
+            <select id="filterStatus" onchange="renderItems()">
+              <option value="全部">全部運送狀態</option>
+              <option value="已討伐">已討伐🗡️</option>
+              <option value="討伐中">討伐中⛓️</option>
+              <option value="討伐成功">討伐成功✨</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 批次操作工具列 -->
+      <div id="batchActionBar" class="batch-action-bar">
+        <div class="batch-bar-top">
+          <span class="batch-count-text">已勾選 <span id="batchSelectedCount">0</span> 筆紀錄</span>
+          <button type="button" id="btnSelectAll" class="btn-select-all" onclick="toggleSelectAll()">全選本頁</button>
+        </div>
+        <div id="batchLedgerButtons" class="batch-buttons-grid">
+          <button type="button" class="batch-exec-btn" style="background:var(--status-arrived);" onclick="batchUpdateStatus('討伐成功')">✨ 全部改為討伐成功</button>
+          <button type="button" class="batch-exec-btn" style="background:var(--paid-color);" onclick="batchMarkPaid()">🪙 全部標記已結清</button>
+          <button type="button" class="batch-exec-btn" style="background:var(--handover-done-color);" onclick="batchMarkHandedOver()">🤝 全部標記已交貨</button>
+          <button type="button" class="batch-exec-btn" style="background:#D9534F;" onclick="batchDeleteSelected()">🗑️ 刪除所選項目</button>
+        </div>
+        <div id="batchWishlistButtons" class="batch-buttons-grid" style="display:none;">
+          <button type="button" class="batch-exec-btn" style="background:#D9534F; grid-column: 1 / -1;" onclick="batchDeleteSelected()">🗑️ 刪除所選願望項目</button>
         </div>
       </div>
     </div>
@@ -927,41 +1523,386 @@
     <div id="itemGrid" class="item-grid"></div>
   </div>
 
+  <!-- 願望轉討伐帳本確認彈窗 -->
+  <div id="convertModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3>⚔️ 搶購成功！轉入討伐帳本</h3>
+      <div id="convertItemTitle" style="font-size:0.9rem; font-weight:700; color:var(--marron-brown);"></div>
+
+      <div class="form-group">
+        <label>歸入討伐類別</label>
+        <select id="convCategory" onchange="toggleConvertGroupFields()">
+          <option value="personal">獨自討伐🗡️</option>
+          <option value="group">團體討伐👥</option>
+        </select>
+      </div>
+
+      <div id="convGroupBox" style="display:none; flex-direction:column; gap:10px; background:#F6F1FC; padding:12px; border-radius:12px; border:1.5px dashed #B39DDB;">
+        <div class="form-group">
+          <label>委託吉友名字 *</label>
+          <input type="text" id="convFriendName" list="friendNameHistory" placeholder="例：凱煎✨ / 小八貓">
+        </div>
+        <div class="form-group">
+          <label>收款狀態</label>
+          <select id="convMoneyStatus">
+            <option value="unpaid">尚未收款 💸</option>
+            <option value="partial">已收商品款(待二補) 💳</option>
+            <option value="paid">款項已全結清 🪙</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>實際台幣單價 (NTD) *</label>
+        <input type="number" id="convPrice" min="0" required>
+      </div>
+
+      <div class="form-group">
+        <label>我的付款方式</label>
+        <select id="convPayment">
+          <option value="信用卡">信用卡</option>
+          <option value="超商取貨付款">7-11 / 超商取貨付款</option>
+          <option value="LINE Pay">LINE Pay</option>
+          <option value="代購平台代付">代購平台 (比比昂/代購)</option>
+          <option value="討伐報酬金換算">討伐報酬金 ⚔️</option>
+          <option value="ATM 轉帳">ATM 轉帳</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" style="background:#EEE; color:#555;" onclick="closeConvertModal()">取消</button>
+        <button type="button" style="background:linear-gradient(135deg, var(--beer-gold), var(--beer-deep)); color:#FFF;" onclick="confirmConvertWishlist()">⚔️ 確認轉入</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'chiikawatan_items_data';
+    const WISHLIST_KEY = 'chiikawatan_wishlist_data';
     const BG_STORAGE_KEY = 'chiikawatan_custom_bg';
+    const DEFAULT_JPY_RATE = 0.215;
     
     const DEFAULT_BG = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='100%25' height='100%25' fill='%23A4D6F4'/%3E%3Cg fill='%23FFFFFF' opacity='0.95'%3E%3Cellipse cx='280' cy='580' rx='130' ry='60'/%3E%3Cellipse cx='780' cy='520' rx='220' ry='90'/%3E%3Cellipse cx='710' cy='890' rx='280' ry='95'/%3E%3Cellipse cx='1380' cy='620' rx='140' ry='65'/%3E%3C/g%3E%3Cg transform='translate(450, 270)'%3E%3Crect x='-25' y='68' width='230' height='14' rx='7' fill='%23FFFFFF' stroke='%23382622' stroke-width='6'/%3E%3Cpath d='M175 42 C165 65 190 70 178 95 C195 82 205 60 175 42 Z' fill='%23F49AA0' stroke='%23382622' stroke-width='5'/%3E%3Cellipse cx='85' cy='65' rx='70' ry='62' fill='%23FFFFFF' stroke='%23382622' stroke-width='6'/%3E%3Cellipse cx='85' cy='6' rx='12' ry='12' fill='%23FFFFFF' stroke='%23382622' stroke-width='5'/%3E%3Cpath d='M45 52 Q 55 42 65 52' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M105 52 Q 115 42 125 52' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(680, 420)'%3E%3Crect x='-25' y='72' width='230' height='14' rx='7' fill='%23FFFFFF' stroke='%23382622' stroke-width='6'/%3E%3Cpath d='M175 48 C165 70 192 75 180 100 C198 86 206 62 175 48 Z' fill='%236BA8E5' stroke='%23382622' stroke-width='5'/%3E%3Cellipse cx='85' cy='65' rx='70' ry='62' fill='%23FFFFFF' stroke='%23382622' stroke-width='6'/%3E%3Cpath d='M35 15 Q 85 45 135 15 C 120 -5 50 -5 35 15 Z' fill='%236BA8E5' stroke='%23382622' stroke-width='5'/%3E%3Cellipse cx='72' cy='-2' rx='12' ry='22' fill='%236BA8E5' stroke='%23382622' stroke-width='5' transform='rotate(-8 72 -2)'/%3E%3Cpath d='M48 56 Q 58 46 68 56' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M102 56 Q 112 46 122 56' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(930, 310)'%3E%3Crect x='-25' y='70' width='250' height='14' rx='7' fill='%23FFFFFF' stroke='%23382622' stroke-width='6'/%3E%3Cellipse cx='100' cy='65' rx='72' ry='62' fill='%23FFF4B8' stroke='%23382622' stroke-width='6'/%3E%3Cellipse cx='100' cy='2' rx='12' ry='12' fill='%23FFF4B8' stroke='%23382622' stroke-width='5'/%3E%3Cpath d='M62 54 Q 72 44 82 54' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M118 54 Q 128 44 138 54' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3Cg stroke='%23382622' stroke-width='5' stroke-linecap='round'%3E%3Cline x1='100' y1='-22' x2='100' y2='-10'/%3E%3Cline x1='80' y1='-16' x2='86' y2='-6'/%3E%3Cline x1='120' y1='-16' x2='114' y2='-6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")";
 
     let items = [];
+    let wishlistItems = [];
     try {
       items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     } catch (e) {
       items = [];
     }
+    try {
+      wishlistItems = JSON.parse(localStorage.getItem(WISHLIST_KEY)) || [];
+    } catch (e) {
+      wishlistItems = [];
+    }
 
     let currentCategoryFilter = 'all';
+    let filterUnpaidOnly = false;
+    let filterUndeliveredOnly = false;
+    let isBatchMode = false;
+    let selectedIds = new Set();
+    let pendingOfficialUrls = [];
+    let lastFetchedProductPageUrl = '';
+    let convertingWishId = null;
 
-    function toggleGroupFields() {
+    // 計算並更新儲存空間狀態列
+    function updateStorageMeter() {
+      const badge = document.getElementById('storageBadge');
+      if (!badge) return;
+      try {
+        let totalChars = 0;
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          const val = localStorage.getItem(key) || '';
+          totalChars += key.length + val.length;
+        }
+        const usedMB = (totalChars / (1024 * 1024)).toFixed(2);
+        badge.textContent = `💾 已用空間：${usedMB} / 5.0 MB`;
+        if (parseFloat(usedMB) >= 4.0) {
+          badge.classList.add('warn');
+          badge.textContent += '（建議改用官網抓圖）';
+        } else {
+          badge.classList.remove('warn');
+        }
+      } catch (e) {
+        badge.textContent = '💾 空間狀態正常';
+      }
+    }
+
+    // 切換表單類別欄位（獨自 / 團體 / 願望清單）
+    function toggleCategoryFields() {
       const cat = document.getElementById('itemCategory').value;
       const groupDiv = document.getElementById('groupFields');
-      groupDiv.style.display = cat === 'group' ? 'grid' : 'none';
+      const wishDiv = document.getElementById('wishlistFields');
+      const ledgerPriceGroup = document.getElementById('ledgerPriceGroup');
+      const ledgerPaymentGroup = document.getElementById('ledgerPaymentGroup');
+      const ledgerStatusGroup = document.getElementById('ledgerStatusGroup');
+      const itemPriceInput = document.getElementById('itemPrice');
+      const submitBtn = document.getElementById('btnFormSubmit');
+      const heading = document.getElementById('formHeading');
+
+      if (cat === 'wishlist') {
+        groupDiv.style.display = 'none';
+        wishDiv.style.display = 'grid';
+        ledgerPriceGroup.style.display = 'none';
+        ledgerPaymentGroup.style.display = 'none';
+        ledgerStatusGroup.style.display = 'none';
+        itemPriceInput.removeAttribute('required');
+        heading.textContent = '✦ 新增願望蹲點🌠';
+        submitBtn.textContent = '加入願望清單 🌠';
+        submitBtn.classList.add('wish-mode');
+      } else {
+        wishDiv.style.display = 'none';
+        groupDiv.style.display = cat === 'group' ? 'grid' : 'none';
+        ledgerPriceGroup.style.display = 'flex';
+        ledgerPaymentGroup.style.display = 'flex';
+        ledgerStatusGroup.style.display = 'flex';
+        itemPriceInput.setAttribute('required', 'required');
+        heading.textContent = '✦ 討伐報酬💵';
+        submitBtn.textContent = '納入討伐帳本 🍺 ハーッ！';
+        submitBtn.classList.remove('wish-mode');
+      }
+    }
+
+    function autoEstimateWishNtd() {
+      const jpy = parseFloat(document.getElementById('wishJpyPrice').value);
+      const ntdInput = document.getElementById('wishEstNtd');
+      if (!isNaN(jpy) && jpy > 0) {
+        ntdInput.value = Math.round(jpy * DEFAULT_JPY_RATE);
+      } else {
+        ntdInput.value = '';
+      }
+    }
+
+    function jumpToWishlistForm() {
+      const catSelect = document.getElementById('itemCategory');
+      catSelect.value = 'wishlist';
+      toggleCategoryFields();
+      document.getElementById('mainFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 週五 11:00 JST (02:00 UTC / 10:00 台灣時間) 開賣倒數計算
+    function updateFridayCountdown() {
+      const timerEl = document.getElementById('fridayCountdownTimer');
+      if (!timerEl) return;
+
+      const now = new Date();
+      const dayOfWeek = now.getUTCDay(); // 5 = Friday
+      const daysUntilFri = (5 - dayOfWeek + 7) % 7;
+
+      const thisFriLaunchUtc = Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth(),
+        now.getUTCDate() + daysUntilFri,
+        2, 0, 0, 0
+      );
+
+      // 若今天是週五且剛過 11:00 JST 一小時內，顯示剛開賣提醒
+      if (daysUntilFri === 0 && now.getTime() >= thisFriLaunchUtc && now.getTime() < thisFriLaunchUtc + 3600000) {
+        timerEl.textContent = '🔥 本週五 11:00 (JST) 剛開賣！快去官網搶購！';
+        return;
+      }
+
+      let targetUtc = thisFriLaunchUtc;
+      if (now.getTime() >= thisFriLaunchUtc) {
+        targetUtc += 7 * 24 * 3600 * 1000;
+      }
+
+      const diff = Math.max(0, targetUtc - now.getTime());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      const pad = (n) => String(n).padStart(2, '0');
+      timerEl.textContent = `${days} 天 ${pad(hours)} 時 ${pad(mins)} 分 ${pad(secs)} 秒`;
     }
 
     function switchCategoryTab(cat, btn) {
       currentCategoryFilter = cat;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      selectedIds.clear();
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active', 'wish-tab');
+      });
       btn.classList.add('active');
+      if (cat === 'wishlist') {
+        btn.classList.add('wish-tab');
+      }
 
       const dash = document.getElementById('groupDashboard');
-      if (cat === 'group') {
-        dash.classList.add('show');
-      } else {
-        dash.classList.remove('show');
+      const countdownBox = document.getElementById('fridayCountdownBox');
+      const statusFilterGroup = document.getElementById('statusFilterGroup');
+      const batchLedgerBtns = document.getElementById('batchLedgerButtons');
+      const batchWishBtns = document.getElementById('batchWishlistButtons');
+
+      dash.classList.toggle('show', cat === 'group');
+      countdownBox.classList.toggle('show', cat === 'wishlist');
+      statusFilterGroup.style.display = cat === 'wishlist' ? 'none' : 'block';
+      batchLedgerBtns.style.display = cat === 'wishlist' ? 'none' : 'grid';
+      batchWishBtns.style.display = cat === 'wishlist' ? 'grid' : 'none';
+
+      renderItems();
+    }
+
+    // 快捷篩選切換（未收款 / 未交貨）
+    function toggleQuickFilter(type) {
+      if (type === 'unpaid') {
+        filterUnpaidOnly = !filterUnpaidOnly;
+        document.getElementById('btnFilterUnpaid').classList.toggle('active-unpaid', filterUnpaidOnly);
+      } else if (type === 'undelivered') {
+        filterUndeliveredOnly = !filterUndeliveredOnly;
+        document.getElementById('btnFilterUndelivered').classList.toggle('active-undelivered', filterUndeliveredOnly);
       }
       renderItems();
     }
 
+    // 搜尋輸入控制
+    function handleSearchInput() {
+      const val = document.getElementById('searchInput').value;
+      const clearBtn = document.getElementById('btnClearSearch');
+      clearBtn.style.display = val.length > 0 ? 'inline-flex' : 'none';
+      renderItems();
+    }
+
+    function clearSearchInput() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('btnClearSearch').style.display = 'none';
+      renderItems();
+    }
+
+    // ==================== 批次多選控制 ====================
+    function toggleBatchMode() {
+      isBatchMode = !isBatchMode;
+      selectedIds.clear();
+      const btn = document.getElementById('btnBatchMode');
+      const bar = document.getElementById('batchActionBar');
+      btn.classList.toggle('active', isBatchMode);
+      bar.classList.toggle('show', isBatchMode);
+      renderItems();
+    }
+
+    function toggleSelectItem(id) {
+      if (selectedIds.has(id)) {
+        selectedIds.delete(id);
+      } else {
+        selectedIds.add(id);
+      }
+      renderItems();
+    }
+
+    function getCurrentVisibleList() {
+      const keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      if (currentCategoryFilter === 'wishlist') {
+        return wishlistItems.filter(w => {
+          if (!keyword) return true;
+          return (w.name || '').toLowerCase().includes(keyword) ||
+                 (w.note || '').toLowerCase().includes(keyword) ||
+                 (w.releaseNote || '').toLowerCase().includes(keyword);
+        });
+      }
+
+      const filter = document.getElementById('filterStatus').value;
+      const friendFilter = document.getElementById('filterFriend').value;
+
+      return items.filter(item => {
+        if (currentCategoryFilter === 'personal' && item.category === 'group') return false;
+        if (currentCategoryFilter === 'group') {
+          if (item.category !== 'group') return false;
+          if (friendFilter !== '全部吉友' && item.friendName !== friendFilter) return false;
+          if (filterUnpaidOnly && item.moneyStatus === 'paid') return false;
+          if (filterUndeliveredOnly && item.handoverStatus === 'done') return false;
+        }
+        if (filter !== '全部' && item.status !== filter) return false;
+        if (keyword) {
+          const hay = `${item.name || ''} ${item.friendName || ''} ${item.note || ''} ${item.payment || ''}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+    }
+
+    function toggleSelectAll() {
+      const visible = getCurrentVisibleList();
+      if (visible.length === 0) return;
+      const allSelected = visible.every(it => selectedIds.has(it.id));
+      if (allSelected) {
+        visible.forEach(it => selectedIds.delete(it.id));
+      } else {
+        visible.forEach(it => selectedIds.add(it.id));
+      }
+      renderItems();
+    }
+
+    function batchUpdateStatus(newStatus) {
+      if (selectedIds.size === 0) {
+        alert('請先勾選至少一筆戰利品喔！');
+        return;
+      }
+      items.forEach(item => {
+        if (selectedIds.has(item.id)) {
+          item.status = newStatus;
+        }
+      });
+      const count = selectedIds.size;
+      selectedIds.clear();
+      saveAndRender();
+      alert(`✨ 已將 ${count} 筆戰利品改為「${newStatus}」！`);
+    }
+
+    function batchMarkPaid() {
+      if (selectedIds.size === 0) {
+        alert('請先勾選至少一筆戰利品喔！');
+        return;
+      }
+      items.forEach(item => {
+        if (selectedIds.has(item.id)) {
+          item.moneyStatus = 'paid';
+        }
+      });
+      const count = selectedIds.size;
+      selectedIds.clear();
+      saveAndRender();
+      alert(`🪙 已將 ${count} 筆紀錄標記為「款項已全結清」！`);
+    }
+
+    function batchMarkHandedOver() {
+      if (selectedIds.size === 0) {
+        alert('請先勾選至少一筆戰利品喔！');
+        return;
+      }
+      items.forEach(item => {
+        if (selectedIds.has(item.id)) {
+          item.handoverStatus = 'done';
+        }
+      });
+      const count = selectedIds.size;
+      selectedIds.clear();
+      saveAndRender();
+      alert(`🤝 已將 ${count} 筆紀錄標記為「已交給吉友」！`);
+    }
+
+    function batchDeleteSelected() {
+      if (selectedIds.size === 0) {
+        alert('請先勾選要刪除的項目！');
+        return;
+      }
+      if (!confirm(`確定要刪除已勾選的 ${selectedIds.size} 筆紀錄嗎？`)) return;
+
+      if (currentCategoryFilter === 'wishlist') {
+        wishlistItems = wishlistItems.filter(w => !selectedIds.has(w.id));
+        selectedIds.clear();
+        saveWishlistAndRender();
+      } else {
+        items = items.filter(it => !selectedIds.has(it.id));
+        selectedIds.clear();
+        saveAndRender();
+      }
+    }
+
+    // ==================== 背景設定 ====================
     function applyBg(url) {
       try {
         const bgLayer = document.getElementById('bg-layer');
@@ -983,7 +1924,7 @@
       }
     }
 
-    function compressImage(file, maxWidth = 600, quality = 0.7) {
+    function compressImage(file, maxWidth = 420, quality = 0.62) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1020,14 +1961,15 @@
     document.getElementById('directBgInput').addEventListener('change', async function() {
       if (this.files && this.files[0]) {
         try {
-          const compressed = await compressImage(this.files[0], 720, 0.65);
+          const compressed = await compressImage(this.files[0], 640, 0.6);
           if (compressed) {
             localStorage.setItem(BG_STORAGE_KEY, compressed);
             applyBg(compressed);
+            updateStorageMeter();
             alert('✨ 桌布背景更換成功！');
           }
         } catch (e) {
-          alert('儲存容量已滿，建議換小圖或使用圖片網址！');
+          alert('儲存空間已滿！請先刪除部分舊照片，或恢復預設背景釋放空間。');
         }
       }
     });
@@ -1038,75 +1980,305 @@
         localStorage.removeItem(BG_STORAGE_KEY);
       } catch (e) {}
       applyBg(DEFAULT_BG);
-      alert('↺ 已恢復為預設飛天背景！');
+      updateStorageMeter();
+      alert('↺ 已恢復為預設飛天背景（已釋放背景空間）！');
+    });
+
+    // ==================== 官網抓圖功能 ====================
+    function isDirectImageUrl(url) {
+      return /\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i.test(url) || url.includes('cdn.shopify.com/s/files');
+    }
+
+    function normalizeImageUrl(rawUrl, baseUrl) {
+      if (!rawUrl) return '';
+      let clean = rawUrl.trim();
+      if (clean.startsWith('//')) clean = 'https:' + clean;
+      try {
+        return new URL(clean, baseUrl).href;
+      } catch (e) {
+        return clean;
+      }
+    }
+
+    function renderFetchedPreviews() {
+      const strip = document.getElementById('fetchedPreviewStrip');
+      if (!strip) return;
+      if (pendingOfficialUrls.length === 0) {
+        strip.innerHTML = '';
+        return;
+      }
+      strip.innerHTML = pendingOfficialUrls.map((u, idx) => `
+        <div class="fetched-thumb-item">
+          <img src="${escapeHtml(u)}" alt="官網預覽">
+          <button type="button" class="fetched-thumb-del" onclick="removePendingUrl(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removePendingUrl(idx) {
+      pendingOfficialUrls.splice(idx, 1);
+      renderFetchedPreviews();
+    }
+
+    async function fetchHtmlViaProxy(targetUrl) {
+      try {
+        const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.contents) return data.contents;
+        }
+      } catch (e) {}
+
+      try {
+        const res2 = await fetch(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`);
+        if (res2.ok) {
+          return await res2.text();
+        }
+      } catch (e) {}
+
+      return '';
+    }
+
+    async function extractImagesFromProductPage(pageUrl) {
+      const foundUrls = new Set();
+      let detectedTitle = '';
+      let detectedJpy = 0;
+
+      const shopifyMatch = pageUrl.match(/^(https?:\/\/[^/]+\/products\/[^/?#]+)/i);
+      if (shopifyMatch) {
+        try {
+          const jsContent = await fetchHtmlViaProxy(shopifyMatch[1] + '.js');
+          if (jsContent) {
+            const productData = JSON.parse(jsContent);
+            if (productData.title) detectedTitle = productData.title;
+            if (productData.price) detectedJpy = Math.round(productData.price / 100);
+            if (Array.isArray(productData.images)) {
+              productData.images.slice(0, 5).forEach(img => {
+                const full = normalizeImageUrl(img, pageUrl);
+                if (full) foundUrls.add(full);
+              });
+            } else if (productData.featured_image) {
+              foundUrls.add(normalizeImageUrl(productData.featured_image, pageUrl));
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (foundUrls.size === 0) {
+        const html = await fetchHtmlViaProxy(pageUrl);
+        if (html) {
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+
+          const ogTitle = doc.querySelector('meta[property="og:title"]');
+          if (ogTitle && ogTitle.content) {
+            detectedTitle = ogTitle.content.split('|')[0].split('–')[0].trim();
+          }
+
+          const metaSelectors = [
+            'meta[property="og:image"]',
+            'meta[property="og:image:secure_url"]',
+            'meta[name="twitter:image"]'
+          ];
+          metaSelectors.forEach(sel => {
+            doc.querySelectorAll(sel).forEach(meta => {
+              const content = meta.getAttribute('content');
+              if (content) foundUrls.add(normalizeImageUrl(content, pageUrl));
+            });
+          });
+
+          if (foundUrls.size === 0) {
+            doc.querySelectorAll('img').forEach(img => {
+              const src = img.getAttribute('src') || img.getAttribute('data-src') || '';
+              if (!src) return;
+              const lower = src.toLowerCase();
+              if (lower.includes('logo') || lower.includes('icon') || lower.includes('banner') || lower.endsWith('.svg')) return;
+              if (lower.includes('product') || lower.includes('item') || lower.includes('goods') || lower.includes('cdn')) {
+                foundUrls.add(normalizeImageUrl(src, pageUrl));
+              }
+            });
+          }
+        }
+      }
+
+      return {
+        images: Array.from(foundUrls).slice(0, 5),
+        title: detectedTitle,
+        jpyPrice: detectedJpy
+      };
+    }
+
+    document.getElementById('btnFetchOfficialImg').addEventListener('click', async function() {
+      const inputEl = document.getElementById('itemOfficialUrl');
+      const statusEl = document.getElementById('fetchStatusMsg');
+      const rawInput = inputEl.value.trim();
+
+      if (!rawInput) {
+        statusEl.textContent = '⚠️ 請先貼上官網商品網址或圖片網址！';
+        return;
+      }
+
+      const parts = rawInput.split(',').map(s => s.trim()).filter(Boolean);
+      const btn = this;
+      btn.disabled = true;
+      btn.textContent = '抓取中...';
+      statusEl.textContent = '🔍 正在從官網擷取商品圖片中...';
+
+      let addedCount = 0;
+
+      for (const part of parts) {
+        if (isDirectImageUrl(part)) {
+          if (!pendingOfficialUrls.includes(part)) {
+            pendingOfficialUrls.push(part);
+            addedCount++;
+          }
+        } else if (part.startsWith('http')) {
+          lastFetchedProductPageUrl = part;
+          const result = await extractImagesFromProductPage(part);
+          if (result.images.length > 0) {
+            result.images.forEach(imgUrl => {
+              if (!pendingOfficialUrls.includes(imgUrl)) {
+                pendingOfficialUrls.push(imgUrl);
+                addedCount++;
+              }
+            });
+            const nameInput = document.getElementById('itemName');
+            if (nameInput && !nameInput.value.trim() && result.title) {
+              nameInput.value = result.title;
+            }
+            const jpyInput = document.getElementById('wishJpyPrice');
+            if (jpyInput && !jpyInput.value && result.jpyPrice > 0) {
+              jpyInput.value = result.jpyPrice;
+              autoEstimateWishNtd();
+            }
+          }
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = '🔍 抓官網圖';
+      renderFetchedPreviews();
+
+      if (addedCount > 0) {
+        inputEl.value = '';
+        statusEl.textContent = `✅ 成功取得 ${addedCount} 張官網圖片網址（幾乎不佔儲存空間）！`;
+      } else {
+        statusEl.textContent = '❌ 抓不到圖片（官網商品可能已下架 404 或網址不支援），請改用下方「從手機相簿上傳」即可！';
+      }
     });
 
     const defaultPlaceholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='200' viewBox='0 0 220 200'%3E%3Crect fill='%23FBF6F0' width='220' height='200'/%3E%3Ctext fill='%238D5B4C' font-size='15' font-family='sans-serif' font-weight='bold' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle'%3E🍢 暫無商品圖片%3C/text%3E%3C/svg%3E";
 
-    // 表單送出新增
+    // 表單送出新增（支援討伐帳本 + 願望清單）
     document.getElementById('itemForm').addEventListener('submit', async function(e) {
       e.preventDefault();
 
       const category = document.getElementById('itemCategory').value;
       const quantity = Math.max(1, parseInt(document.getElementById('itemQuantity').value, 10) || 1);
-      const friendName = document.getElementById('itemFriendName').value.trim();
-      const extraFee = Math.max(0, parseFloat(document.getElementById('itemExtraFee').value) || 0);
-      const moneyStatus = document.getElementById('itemMoneyStatus').value;
-      const handoverStatus = document.getElementById('itemHandoverStatus').value;
-
-      const name = document.getElementById('itemName').value;
-      const price = parseFloat(document.getElementById('itemPrice').value) || 0;
-      const payment = document.getElementById('itemPayment').value;
-      const status = document.getElementById('itemStatus').value;
+      const name = document.getElementById('itemName').value.trim();
       const fileInput = document.getElementById('itemImageFile');
-      const urlInput = document.getElementById('itemImageUrl').value.trim();
+      const directUrlRaw = document.getElementById('itemOfficialUrl').value.trim();
       const note = document.getElementById('itemNote').value.trim();
 
-      let images = [];
+      let images = [...pendingOfficialUrls];
+      let savedProductUrl = lastFetchedProductPageUrl;
+
+      if (directUrlRaw) {
+        const directParts = directUrlRaw.split(',').map(u => u.trim()).filter(u => u.startsWith('http'));
+        directParts.forEach(u => {
+          if (isDirectImageUrl(u)) {
+            if (!images.includes(u)) images.push(u);
+          } else if (!savedProductUrl) {
+            savedProductUrl = u;
+          }
+        });
+      }
 
       if (fileInput.files && fileInput.files.length > 0) {
         for (let i = 0; i < fileInput.files.length; i++) {
-          const base64 = await compressImage(fileInput.files[i], 500, 0.7);
+          const base64 = await compressImage(fileInput.files[i], 420, 0.62);
           if (base64) images.push(base64);
         }
-      }
-
-      if (urlInput) {
-        const urls = urlInput.split(',').map(u => u.trim()).filter(u => u.length > 0);
-        images = images.concat(urls);
       }
 
       if (images.length === 0) {
         images = [defaultPlaceholder];
       }
 
-      const newItem = {
-        id: Date.now(),
-        category: category,
-        quantity: quantity,
-        friendName: category === 'group' ? (friendName || '神秘吉友') : '',
-        extraFee: category === 'group' ? extraFee : 0,
-        moneyStatus: category === 'group' ? moneyStatus : 'paid',
-        handoverStatus: category === 'group' ? handoverStatus : 'done',
-        name,
-        price,
-        payment,
-        status,
-        images: images,
-        note: note || '無備註',
-        isEditing: false,
-        date: new Date().toLocaleDateString()
-      };
+      if (category === 'wishlist') {
+        const jpyPrice = Math.max(0, parseFloat(document.getElementById('wishJpyPrice').value) || 0);
+        const estNtd = Math.max(0, parseFloat(document.getElementById('wishEstNtd').value) || 0);
+        const releaseNote = document.getElementById('wishReleaseNote').value.trim();
 
-      items.unshift(newItem);
-      saveAndRender();
+        const newWish = {
+          id: Date.now(),
+          name,
+          quantity,
+          jpyPrice,
+          estNtd,
+          releaseNote: releaseNote || '週五 11:00 JST 蹲點',
+          officialUrl: savedProductUrl,
+          images,
+          note: note || '無備註',
+          isEditing: false,
+          date: new Date().toLocaleDateString()
+        };
+
+        wishlistItems.unshift(newWish);
+        const savedOk = saveWishlistAndRender();
+        if (!savedOk) {
+          wishlistItems.shift();
+          renderItems();
+          return;
+        }
+      } else {
+        const friendName = document.getElementById('itemFriendName').value.trim();
+        const extraFee = Math.max(0, parseFloat(document.getElementById('itemExtraFee').value) || 0);
+        const moneyStatus = document.getElementById('itemMoneyStatus').value;
+        const handoverStatus = document.getElementById('itemHandoverStatus').value;
+        const price = parseFloat(document.getElementById('itemPrice').value) || 0;
+        const payment = document.getElementById('itemPayment').value;
+        const status = document.getElementById('itemStatus').value;
+
+        const newItem = {
+          id: Date.now(),
+          category: category,
+          quantity: quantity,
+          friendName: category === 'group' ? (friendName || '神秘吉友') : '',
+          extraFee: category === 'group' ? extraFee : 0,
+          moneyStatus: category === 'group' ? moneyStatus : 'paid',
+          handoverStatus: category === 'group' ? handoverStatus : 'done',
+          name,
+          price,
+          payment,
+          status,
+          images: images,
+          note: note || '無備註',
+          isEditing: false,
+          date: new Date().toLocaleDateString()
+        };
+
+        items.unshift(newItem);
+        const savedOk = saveAndRender();
+        if (!savedOk) {
+          items.shift();
+          renderItems();
+          return;
+        }
+      }
+
+      const prevCat = category;
       this.reset();
+      pendingOfficialUrls = [];
+      lastFetchedProductPageUrl = '';
+      renderFetchedPreviews();
+      document.getElementById('fetchStatusMsg').textContent = '貼上官網商品頁網址按「抓官網圖」，或直接貼圖片網址；僅存網址不佔相簿容量。';
       document.getElementById('itemQuantity').value = 1;
       document.getElementById('itemExtraFee').value = 0;
-      toggleGroupFields();
+      document.getElementById('itemCategory').value = prevCat;
+      toggleCategoryFields();
     });
 
-    // 循環切換收款狀態：尚未收款 -> 已收商品款(待二補) -> 已全額結清
+    // 循環切換收款狀態
     function cycleMoneyStatus(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -1120,7 +2292,7 @@
       saveAndRender();
     }
 
-    // 切換交貨狀態：待交貨 -> 已交給吉友
+    // 切換交貨狀態
     function toggleHandoverStatus(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -1135,8 +2307,9 @@
       saveAndRender();
     }
 
-    function removeImageFromEdit(itemId, imgIndex) {
-      const item = items.find(i => i.id === itemId);
+    function removeImageFromEdit(itemId, imgIndex, isWish = false) {
+      const list = isWish ? wishlistItems : items;
+      const item = list.find(i => i.id === itemId);
       if (!item || !item.images) return;
       item.images.splice(imgIndex, 1);
       if (item.images.length === 0) {
@@ -1145,18 +2318,60 @@
       renderItems();
     }
 
-    async function handleAddImageInEdit(itemId, inputElement) {
-      const item = items.find(i => i.id === itemId);
+    async function handleAddImageInEdit(itemId, inputElement, isWish = false) {
+      const list = isWish ? wishlistItems : items;
+      const item = list.find(i => i.id === itemId);
       if (!item) return;
       if (inputElement.files && inputElement.files.length > 0) {
         if (item.images.length === 1 && item.images[0] === defaultPlaceholder) {
           item.images = [];
         }
         for (let i = 0; i < inputElement.files.length; i++) {
-          const b64 = await compressImage(inputElement.files[i], 500, 0.7);
+          const b64 = await compressImage(inputElement.files[i], 420, 0.62);
           if (b64) item.images.push(b64);
         }
         renderItems();
+      }
+    }
+
+    async function handleFetchUrlInEdit(itemId, btnEl, isWish = false) {
+      const list = isWish ? wishlistItems : items;
+      const item = list.find(i => i.id === itemId);
+      const urlInput = document.getElementById(`edit-new-url-${itemId}`);
+      if (!item || !urlInput) return;
+      const raw = urlInput.value.trim();
+      if (!raw) return;
+
+      btnEl.disabled = true;
+      btnEl.textContent = '抓取中...';
+
+      const parts = raw.split(',').map(s => s.trim()).filter(Boolean);
+      let added = 0;
+
+      for (const part of parts) {
+        if (isDirectImageUrl(part)) {
+          if (item.images.length === 1 && item.images[0] === defaultPlaceholder) item.images = [];
+          item.images.push(part);
+          added++;
+        } else if (part.startsWith('http')) {
+          const res = await extractImagesFromProductPage(part);
+          if (res.images.length > 0) {
+            if (item.images.length === 1 && item.images[0] === defaultPlaceholder) item.images = [];
+            res.images.forEach(u => {
+              item.images.push(u);
+              added++;
+            });
+          }
+        }
+      }
+
+      btnEl.disabled = false;
+      btnEl.textContent = '🔍 抓圖';
+      urlInput.value = '';
+      if (added > 0) {
+        renderItems();
+      } else {
+        alert('抓不到該網址的圖片，請確認網址或改用相簿上傳！');
       }
     }
 
@@ -1192,11 +2407,13 @@
         item.note = noteVal || '無備註';
 
         if (newUrlVal) {
-          const extraUrls = newUrlVal.split(',').map(u => u.trim()).filter(u => u.length > 0);
-          if (item.images.length === 1 && item.images[0] === defaultPlaceholder) {
-            item.images = extraUrls;
-          } else {
-            item.images = item.images.concat(extraUrls);
+          const extraUrls = newUrlVal.split(',').map(u => u.trim()).filter(u => u.startsWith('http'));
+          if (extraUrls.length > 0) {
+            if (item.images.length === 1 && item.images[0] === defaultPlaceholder) {
+              item.images = extraUrls;
+            } else {
+              item.images = item.images.concat(extraUrls);
+            }
           }
         }
 
@@ -1208,23 +2425,164 @@
       saveAndRender();
     }
 
+    function toggleEditWishItem(id) {
+      const wish = wishlistItems.find(w => w.id === id);
+      if (!wish) return;
+
+      if (wish.isEditing) {
+        const nameVal = document.getElementById(`edit-w-name-${id}`).value.trim();
+        const qtyVal = Math.max(1, parseInt(document.getElementById(`edit-w-qty-${id}`).value, 10) || 1);
+        const jpyVal = Math.max(0, parseFloat(document.getElementById(`edit-w-jpy-${id}`).value) || 0);
+        const ntdVal = Math.max(0, parseFloat(document.getElementById(`edit-w-ntd-${id}`).value) || 0);
+        const relVal = document.getElementById(`edit-w-rel-${id}`).value.trim();
+        const urlVal = document.getElementById(`edit-w-page-${id}`).value.trim();
+        const noteVal = document.getElementById(`edit-w-note-${id}`).value.trim();
+        const newImgUrlVal = document.getElementById(`edit-new-url-${id}`).value.trim();
+
+        if (nameVal) wish.name = nameVal;
+        wish.quantity = qtyVal;
+        wish.jpyPrice = jpyVal;
+        wish.estNtd = ntdVal;
+        wish.releaseNote = relVal || '週五 11:00 JST 蹲點';
+        wish.officialUrl = urlVal;
+        wish.note = noteVal || '無備註';
+
+        if (newImgUrlVal) {
+          const extraUrls = newImgUrlVal.split(',').map(u => u.trim()).filter(u => u.startsWith('http'));
+          if (extraUrls.length > 0) {
+            if (wish.images.length === 1 && wish.images[0] === defaultPlaceholder) {
+              wish.images = extraUrls;
+            } else {
+              wish.images = wish.images.concat(extraUrls);
+            }
+          }
+        }
+
+        wish.isEditing = false;
+      } else {
+        wish.isEditing = true;
+      }
+
+      saveWishlistAndRender();
+    }
+
     function deleteItem(id) {
       if (confirm('確定要刪除這筆討伐紀錄嗎？')) {
         items = items.filter(item => item.id !== id);
+        selectedIds.delete(id);
         saveAndRender();
       }
+    }
+
+    function deleteWishItem(id) {
+      if (confirm('確定要刪除這筆願望項目嗎？')) {
+        wishlistItems = wishlistItems.filter(w => w.id !== id);
+        selectedIds.delete(id);
+        saveWishlistAndRender();
+      }
+    }
+
+    // ==================== 願望轉討伐帳本彈窗 ====================
+    function openConvertModal(id) {
+      const wish = wishlistItems.find(w => w.id === id);
+      if (!wish) return;
+      convertingWishId = id;
+
+      document.getElementById('convertItemTitle').textContent = `${wish.name} (x${wish.quantity || 1})`;
+      document.getElementById('convCategory').value = 'personal';
+      document.getElementById('convFriendName').value = '';
+      document.getElementById('convMoneyStatus').value = 'unpaid';
+      document.getElementById('convPrice').value = wish.estNtd || Math.round((wish.jpyPrice || 0) * DEFAULT_JPY_RATE) || 0;
+      toggleConvertGroupFields();
+
+      document.getElementById('convertModal').classList.add('show');
+    }
+
+    function closeConvertModal() {
+      convertingWishId = null;
+      document.getElementById('convertModal').classList.remove('show');
+    }
+
+    function toggleConvertGroupFields() {
+      const cat = document.getElementById('convCategory').value;
+      document.getElementById('convGroupBox').style.display = cat === 'group' ? 'flex' : 'none';
+    }
+
+    function confirmConvertWishlist() {
+      if (!convertingWishId) return;
+      const wish = wishlistItems.find(w => w.id === convertingWishId);
+      if (!wish) return;
+
+      const cat = document.getElementById('convCategory').value;
+      const friendName = document.getElementById('convFriendName').value.trim();
+      const moneyStatus = document.getElementById('convMoneyStatus').value;
+      const price = Math.max(0, parseFloat(document.getElementById('convPrice').value) || 0);
+      const payment = document.getElementById('convPayment').value;
+
+      const jpyHint = wish.jpyPrice > 0 ? `（原價 ¥${wish.jpyPrice}）` : '';
+      const mergedNote = wish.note && wish.note !== '無備註'
+        ? `${wish.note}${jpyHint}`
+        : (jpyHint ? `願望蹲點搶購${jpyHint}` : '無備註');
+
+      const newLedgerItem = {
+        id: Date.now(),
+        category: cat,
+        quantity: Math.max(1, Number(wish.quantity) || 1),
+        friendName: cat === 'group' ? (friendName || '神秘吉友') : '',
+        extraFee: 0,
+        moneyStatus: cat === 'group' ? moneyStatus : 'paid',
+        handoverStatus: cat === 'group' ? 'pending' : 'done',
+        name: wish.name,
+        price: price,
+        payment: payment,
+        status: '已討伐',
+        images: wish.images && wish.images.length > 0 ? [...wish.images] : [defaultPlaceholder],
+        note: mergedNote,
+        isEditing: false,
+        date: new Date().toLocaleDateString()
+      };
+
+      items.unshift(newLedgerItem);
+      wishlistItems = wishlistItems.filter(w => w.id !== convertingWishId);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistItems));
+      } catch (e) {
+        alert('儲存空間不足，請先釋放部分空間！');
+        return;
+      }
+
+      closeConvertModal();
+      updateStorageMeter();
+      renderItems();
+      alert(`🎉 「${newLedgerItem.name}」已成功轉入討伐帳本！`);
     }
 
     function saveAndRender() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        updateStorageMeter();
+        renderItems();
+        return true;
       } catch (e) {
-        alert('儲存空間不足，建議使用圖片網址！');
+        alert('⚠️ 瀏覽器圖片儲存空間已滿（上限 5MB）！\n\n解決方法：\n1. 本次請改用「官網抓圖」或貼圖片網址（不佔空間）\n2. 或點舊卡片的「編輯內容」刪除幾張相簿上傳的照片以釋放空間。');
+        return false;
       }
-      renderItems();
     }
 
-    // 更新吉友名單自動完成與篩選下拉選單
+    function saveWishlistAndRender() {
+      try {
+        localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistItems));
+        updateStorageMeter();
+        renderItems();
+        return true;
+      } catch (e) {
+        alert('⚠️ 瀏覽器儲存空間已滿（上限 5MB），請改用官網抓圖或刪除舊照片！');
+        return false;
+      }
+    }
+
     function syncFriendLists() {
       const friendSet = new Set();
       items.forEach(item => {
@@ -1269,15 +2627,21 @@
       return '💸 尚未收款';
     }
 
-    // 一鍵複製吉友對帳明細
     function copyGroupSummary() {
       const selectedFriend = document.getElementById('filterFriend').value;
       const filterStatus = document.getElementById('filterStatus').value;
+      const keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
 
       const targetItems = items.filter(item => {
         if (item.category !== 'group') return false;
         if (selectedFriend !== '全部吉友' && item.friendName !== selectedFriend) return false;
         if (filterStatus !== '全部' && item.status !== filterStatus) return false;
+        if (filterUnpaidOnly && item.moneyStatus === 'paid') return false;
+        if (filterUndeliveredOnly && item.handoverStatus === 'done') return false;
+        if (keyword) {
+          const hay = `${item.name || ''} ${item.friendName || ''} ${item.note || ''}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
         return true;
       });
 
@@ -1351,25 +2715,142 @@
       syncFriendLists();
 
       const container = document.getElementById('itemGrid');
-      const filter = document.getElementById('filterStatus').value;
-      const friendFilter = document.getElementById('filterFriend').value;
+      const statsLabel = document.getElementById('statsLabel');
       container.innerHTML = '';
 
+      const visibleList = getCurrentVisibleList();
+
+      // 更新批次選取計數與全選按鈕文字
+      if (isBatchMode) {
+        document.getElementById('batchSelectedCount').textContent = selectedIds.size;
+        const allSelected = visibleList.length > 0 && visibleList.every(it => selectedIds.has(it.id));
+        document.getElementById('btnSelectAll').textContent = allSelected ? '取消全選' : '全選本頁';
+      }
+
+      // 分支 A：渲染「🌠 願望清單」
+      if (currentCategoryFilter === 'wishlist') {
+        let wishCount = 0;
+        visibleList.forEach(wish => {
+          const qty = Math.max(1, Number(wish.quantity) || 1);
+          wishCount += qty;
+
+          if (!wish.images || wish.images.length === 0) {
+            wish.images = [defaultPlaceholder];
+          }
+
+          const isChecked = selectedIds.has(wish.id);
+          const card = document.createElement('div');
+          card.className = `item-card${isBatchMode && isChecked ? ' selected' : ''}`;
+
+          const batchCheckHtml = isBatchMode ? `
+            <button type="button" class="batch-check-overlay ${isChecked ? 'checked' : ''}" onclick="toggleSelectItem(${wish.id})">
+              ${isChecked ? '☑ 已選取' : '☐ 選取'}
+            </button>
+          ` : '';
+
+          const imgHtml = `
+            <div class="image-slider-container">
+              ${batchCheckHtml}
+              ${wish.images.length > 1 ? `<span class="image-count-badge">共 ${wish.images.length} 張 (可橫滑)</span>` : ''}
+              ${wish.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(wish.name)}" onerror="this.src='${defaultPlaceholder}'">`).join('')}
+            </div>
+          `;
+
+          let detailsHtml = '';
+
+          if (wish.isEditing) {
+            const thumbsHtml = wish.images.map((img, idx) => `
+              <div class="edit-thumb-wrapper">
+                <img src="${img}">
+                <button type="button" class="btn-remove-thumb" onclick="removeImageFromEdit(${wish.id}, ${idx}, true)">✕</button>
+              </div>
+            `).join('');
+
+            detailsHtml = `
+              <div class="edit-mode-form">
+                <label>商品名稱：</label>
+                <input type="text" id="edit-w-name-${wish.id}" value="${escapeHtml(wish.name)}">
+
+                <label>數量：</label>
+                <input type="number" id="edit-w-qty-${wish.id}" value="${qty}" min="1">
+
+                <label>日幣原價 (JPY ¥)：</label>
+                <input type="number" id="edit-w-jpy-${wish.id}" value="${wish.jpyPrice || 0}" min="0">
+
+                <label>預估台幣預算 (NTD)：</label>
+                <input type="number" id="edit-w-ntd-${wish.id}" value="${wish.estNtd || 0}" min="0">
+
+                <label>開賣時間 / 蹲點目標：</label>
+                <input type="text" id="edit-w-rel-${wish.id}" value="${escapeHtml(wish.releaseNote || '')}">
+
+                <label>官網商品頁連結：</label>
+                <input type="text" id="edit-w-page-${wish.id}" value="${escapeHtml(wish.officialUrl || '')}" placeholder="https://...">
+
+                <label>目前圖片（點 ✕ 刪除）：</label>
+                <div class="edit-thumb-list">${thumbsHtml}</div>
+
+                <label>追加官網網址或圖片網址：</label>
+                <div class="url-fetch-row">
+                  <input type="text" id="edit-new-url-${wish.id}" placeholder="貼官網商品頁或圖片網址...">
+                  <button type="button" class="btn-fetch-url" onclick="handleFetchUrlInEdit(${wish.id}, this, true)">🔍 抓圖</button>
+                </div>
+
+                <label>或 改從相簿追加相片：</label>
+                <input type="file" accept="image/*" multiple onchange="handleAddImageInEdit(${wish.id}, this, true)">
+
+                <label>備註紀錄：</label>
+                <textarea id="edit-w-note-${wish.id}">${escapeHtml(wish.note === '無備註' ? '' : wish.note)}</textarea>
+              </div>
+            `;
+          } else {
+            const jpyText = wish.jpyPrice > 0 ? `¥ ${Number(wish.jpyPrice).toLocaleString()} (JPY)` : '';
+            const ntdText = wish.estNtd > 0 ? `預估 NT$ ${(Number(wish.estNtd) * qty).toLocaleString()}` : '';
+            const priceLine = [jpyText, ntdText].filter(Boolean).join(' ｜ ') || '尚未設定價格';
+
+            const linkHtml = wish.officialUrl
+              ? `<a href="${escapeHtml(wish.officialUrl)}" target="_blank" rel="noopener noreferrer" class="wish-link-btn">🔗 前往官網商品頁</a>`
+              : '';
+
+            detailsHtml = `
+              <div class="tag-row">
+                <span class="badge-wish">🌠 ${escapeHtml(wish.releaseNote || '週五 11:00 JST 蹲點')}</span>
+              </div>
+              <div class="item-name">${escapeHtml(wish.name)}<span class="qty-chip">x${qty}</span></div>
+              <div class="item-price wish-price">${priceLine}</div>
+              ${linkHtml}
+              <div class="note-container">
+                📝 <strong>備註：</strong>${escapeHtml(wish.note)}
+              </div>
+              <button type="button" class="btn-convert-wish" onclick="openConvertModal(${wish.id})">⚔️ 轉入討伐帳本</button>
+            `;
+          }
+
+          card.innerHTML = `
+            ${imgHtml}
+            <div class="item-details">
+              ${detailsHtml}
+              <div class="card-actions">
+                <button type="button" class="btn-edit-item" onclick="toggleEditWishItem(${wish.id})">
+                  ${wish.isEditing ? '💾 儲存修改' : '✏️ 編輯內容'}
+                </button>
+                <button type="button" class="delete-btn" onclick="deleteWishItem(${wish.id})">刪除</button>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        statsLabel.innerHTML = `共 <span id="totalItems">${wishCount}</span> 件願望商品`;
+        return;
+      }
+
+      // 分支 B：渲染「戰利品討伐帳本（全部 / 獨自 / 團體）」
+      const friendFilter = document.getElementById('filterFriend').value;
       let count = 0;
       let groupUnpaidTotal = 0;
       let groupPaidTotal = 0;
 
-      const filteredItems = items.filter(item => {
-        if (currentCategoryFilter === 'personal' && item.category === 'group') return false;
-        if (currentCategoryFilter === 'group') {
-          if (item.category !== 'group') return false;
-          if (friendFilter !== '全部吉友' && item.friendName !== friendFilter) return false;
-        }
-        if (filter === '全部') return true;
-        return item.status === filter;
-      });
-
-      filteredItems.forEach(item => {
+      visibleList.forEach(item => {
         const qty = Math.max(1, Number(item.quantity) || 1);
         count += qty;
 
@@ -1389,13 +2870,21 @@
           }
         }
 
+        const isChecked = selectedIds.has(item.id);
         const card = document.createElement('div');
-        card.className = 'item-card';
+        card.className = `item-card${isBatchMode && isChecked ? ' selected' : ''}`;
+
+        const batchCheckHtml = isBatchMode ? `
+          <button type="button" class="batch-check-overlay ${isChecked ? 'checked' : ''}" onclick="toggleSelectItem(${item.id})">
+            ${isChecked ? '☑ 已選取' : '☐ 選取'}
+          </button>
+        ` : '';
 
         const imgHtml = `
           <div class="image-slider-container">
+            ${batchCheckHtml}
             ${item.images.length > 1 ? `<span class="image-count-badge">共 ${item.images.length} 張 (可橫滑)</span>` : ''}
-            ${item.images.map(src => `<img class="slider-img" src="${src}" alt="${item.name}" onerror="this.src='${defaultPlaceholder}'">`).join('')}
+            ${item.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(item.name)}" onerror="this.src='${defaultPlaceholder}'">`).join('')}
           </div>
         `;
 
@@ -1405,7 +2894,7 @@
           const thumbsHtml = item.images.map((img, idx) => `
             <div class="edit-thumb-wrapper">
               <img src="${img}">
-              <button type="button" class="btn-remove-thumb" onclick="removeImageFromEdit(${item.id}, ${idx})">✕</button>
+              <button type="button" class="btn-remove-thumb" onclick="removeImageFromEdit(${item.id}, ${idx}, false)">✕</button>
             </div>
           `).join('');
 
@@ -1455,14 +2944,17 @@
                 <option value="ATM 轉帳" ${item.payment === 'ATM 轉帳' ? 'selected' : ''}>ATM 轉帳</option>
               </select>
 
-              <label>目前圖片（點 ✕ 刪除）：</label>
+              <label>目前圖片（點 ✕ 可釋放相簿空間）：</label>
               <div class="edit-thumb-list">${thumbsHtml}</div>
 
-              <label>追加相片：</label>
-              <input type="file" accept="image/*" multiple onchange="handleAddImageInEdit(${item.id}, this)">
+              <label>追加官網網址或圖片網址（極省空間）：</label>
+              <div class="url-fetch-row">
+                <input type="text" id="edit-new-url-${item.id}" placeholder="貼官網商品頁或圖片網址...">
+                <button type="button" class="btn-fetch-url" onclick="handleFetchUrlInEdit(${item.id}, this, false)">🔍 抓圖</button>
+              </div>
 
-              <label>或 追加圖片網址：</label>
-              <input type="text" id="edit-new-url-${item.id}" placeholder="https://...（以逗號隔開）">
+              <label>或 改從相簿追加相片：</label>
+              <input type="file" accept="image/*" multiple onchange="handleAddImageInEdit(${item.id}, this, false)">
 
               <label>備註紀錄：</label>
               <textarea id="edit-note-${item.id}">${escapeHtml(item.note === '無備註' ? '' : item.note)}</textarea>
@@ -1530,9 +3022,8 @@
         container.appendChild(card);
       });
 
-      document.getElementById('totalItems').innerText = count;
+      statsLabel.innerHTML = `共 <span id="totalItems">${count}</span> 件戰利品`;
 
-      // 更新團體對帳統計列
       if (currentCategoryFilter === 'group') {
         const who = friendFilter === '全部吉友' ? '全部吉友' : friendFilter;
         document.getElementById('groupDashSummary').innerHTML = `
@@ -1551,6 +3042,9 @@
 
     window.addEventListener('load', () => {
       loadSavedBg();
+      updateStorageMeter();
+      updateFridayCountdown();
+      setInterval(updateFridayCountdown, 1000);
       renderItems();
     });
   </script>
