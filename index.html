@@ -48,7 +48,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 獨立背景層：置底且不阻礙點擊 */
+    /* 獨立背景層 */
     #bg-layer {
       position: fixed;
       top: 0;
@@ -115,7 +115,7 @@
       gap: 16px;
     }
 
-    /* 頂部控制列：空間顯示 + 更換背景 */
+    /* 頂部控制列 */
     .top-utility-bar {
       display: flex;
       justify-content: space-between;
@@ -130,7 +130,7 @@
       background: rgba(255, 255, 255, 0.92);
       border: 1.5px solid var(--border-color);
       color: var(--marron-dark);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 12px;
       font-size: 0.78rem;
       font-weight: 700;
@@ -148,7 +148,8 @@
     .bg-settings-bar {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-left: auto;
     }
 
@@ -156,15 +157,21 @@
       background: rgba(255, 255, 255, 0.95);
       border: 1.5px solid var(--border-color);
       color: var(--marron-brown);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 12px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(0,0,0,0.08);
       display: inline-flex;
       align-items: center;
       gap: 4px;
+    }
+
+    .bg-action-btn.sync-ok {
+      border-color: #81C784;
+      color: #2E7D32;
+      background: #F1F8E9;
     }
 
     .bg-action-btn:active {
@@ -228,15 +235,6 @@
       gap: 6px;
     }
 
-    .label-tag-eco {
-      font-size: 0.72rem;
-      font-weight: 800;
-      background: #E8F5E9;
-      color: #2E7D32;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
     .form-group input,
     .form-group select,
     .form-group textarea {
@@ -285,10 +283,10 @@
       background: #F4FBF6;
       border: 1.5px dashed #A5D6A7;
       border-radius: 14px;
-      padding: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
     }
 
@@ -330,11 +328,19 @@
       line-height: 1.4;
     }
 
+    .fetch-status-msg:empty {
+      display: none;
+    }
+
     .fetched-preview-strip {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-top: 2px;
+    }
+
+    .fetched-preview-strip:empty {
+      display: none;
     }
 
     .fetched-thumb-item {
@@ -604,7 +610,6 @@
       opacity: 0.85;
     }
 
-    /* 催帳 / 交貨快捷篩選按鈕列 */
     .quick-filter-pills {
       display: flex;
       gap: 8px;
@@ -846,7 +851,6 @@
       box-shadow: 0 0 0 3px rgba(245, 175, 56, 0.32);
     }
 
-    /* 批次勾選浮動按鈕 */
     .batch-check-overlay {
       position: absolute;
       top: 10px;
@@ -918,7 +922,6 @@
       width: 100%;
     }
 
-    /* 團體與願望標籤列 */
     .tag-row {
       display: flex;
       align-items: center;
@@ -1033,18 +1036,39 @@
       color: #7A665F;
     }
 
+    .wish-actions-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .wish-link-btn {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: #0277BD;
       text-decoration: none;
       background: #E1F5FE;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
-      align-self: flex-start;
+      border: none;
+      cursor: pointer;
+    }
+
+    .wish-queue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #6D4C41;
+      background: #FFF8E1;
+      border: 1px solid #FFE082;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
     .status-edit-row {
@@ -1210,12 +1234,12 @@
       opacity: 0.75;
     }
 
-    /* 願望轉討伐帳本彈窗 */
+    /* 通用確認彈窗 */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(56, 38, 34, 0.55);
+      background: rgba(56, 38, 34, 0.58);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -1232,7 +1256,7 @@
       border-radius: 20px;
       padding: 20px;
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       max-height: 90vh;
       overflow-y: auto;
       display: flex;
@@ -1257,9 +1281,71 @@
       padding: 11px;
       border-radius: 12px;
       border: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    /* 小幫手匯入列表項目 */
+    .import-preview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #FAF4EF;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .import-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFF;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #EADCD2;
+    }
+
+    .import-row img {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .import-row-info {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.82rem;
+    }
+
+    .import-row-title {
+      font-weight: 800;
+      color: var(--marron-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .import-row-sub {
+      color: #7A665F;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .sync-status-banner {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #F5EFEA;
+      color: var(--marron-dark);
+      line-height: 1.45;
+      white-space: pre-line;
     }
 
     @media (max-width: 600px) {
@@ -1300,13 +1386,16 @@
   </header>
 
   <div class="container">
-    <!-- 頂部工具列：空間狀態 + 更換背景 -->
+    <!-- 頂部工具列：空間狀態 + 雲端同步 + 更換桌布 -->
     <div class="top-utility-bar">
-      <div id="storageBadge" class="storage-pill">💾 空間計算中...</div>
+      <div id="storageBadge" class="storage-pill">💾 空間：0.00 / 5.0 MB</div>
       <div class="bg-settings-bar">
+        <button type="button" class="bg-action-btn" id="btnCloudSync" onclick="openSyncModal()">
+          ☁️ 雲端同步
+        </button>
         <input type="file" id="directBgInput" accept="image/*" style="display:none;">
         <button type="button" class="bg-action-btn" id="btnPickBg">
-          🖼️ 選照片換桌布
+          🖼️ 更換桌布
         </button>
         <button type="button" class="bg-action-btn" id="btnResetBg">
           ↺ 恢復預設
@@ -1320,11 +1409,11 @@
       <h2 id="formHeading">✦ 討伐報酬💵</h2>
       <form id="itemForm" class="form-grid">
         <div class="form-group">
-          <label>紀錄類別</label>
+          <label>類別</label>
           <select id="itemCategory" onchange="toggleCategoryFields()">
             <option value="personal">獨自討伐🗡️</option>
             <option value="group">團體討伐👥</option>
-            <option value="wishlist">🌠 願望蹲點清單</option>
+            <option value="wishlist">🌠 願望清單</option>
           </select>
         </div>
 
@@ -1335,74 +1424,74 @@
 
         <!-- 團體代購專屬欄位 -->
         <div id="groupFields" class="group-fields" style="display:none;">
-          <div class="group-fields-title">👥 吉友代購委託資訊</div>
+          <div class="group-fields-title">👥 吉友代購</div>
           <div class="form-group">
-            <label>委託吉友名字 *</label>
+            <label>吉友名字 *</label>
             <input type="text" id="itemFriendName" list="friendNameHistory" placeholder="例：凱煎✨ / 小八貓">
             <datalist id="friendNameHistory"></datalist>
           </div>
           <div class="form-group">
-            <label>二補 / 國際運費 (NTD)</label>
-            <input type="number" id="itemExtraFee" value="0" min="0" placeholder="到貨後補收可先填 0">
+            <label>二補運費 (NTD)</label>
+            <input type="number" id="itemExtraFee" value="0" min="0" placeholder="可先填 0">
           </div>
           <div class="form-group">
             <label>收款狀態</label>
             <select id="itemMoneyStatus">
-              <option value="unpaid">尚未收款 💸</option>
-              <option value="partial">已收商品款(待二補) 💳</option>
-              <option value="paid">款項已全結清 🪙</option>
+              <option value="unpaid">未收款 💸</option>
+              <option value="partial">待二補 💳</option>
+              <option value="paid">已結清 🪙</option>
             </select>
           </div>
           <div class="form-group">
             <label>交貨狀態</label>
             <select id="itemHandoverStatus">
-              <option value="pending">待交貨 / 未寄出 📦</option>
-              <option value="done">已交給吉友 🤝</option>
+              <option value="pending">待交貨 📦</option>
+              <option value="done">已交貨 🤝</option>
             </select>
           </div>
         </div>
 
         <!-- 願望蹲點專屬欄位 -->
         <div id="wishlistFields" class="wishlist-fields" style="display:none;">
-          <div class="wishlist-fields-title">🌠 願望清單 / 官網蹲點資訊</div>
+          <div class="wishlist-fields-title">🌠 願望清單</div>
           <div class="form-group">
-            <label>日幣原價 (JPY ¥)</label>
+            <label>日幣原價 (¥)</label>
             <input type="number" id="wishJpyPrice" min="0" placeholder="例：1650" oninput="autoEstimateWishNtd()">
           </div>
           <div class="form-group">
-            <label>預估台幣預算 (NTD)</label>
+            <label>預估台幣 (NTD)</label>
             <input type="number" id="wishEstNtd" min="0" placeholder="自動試算或手動填寫">
           </div>
           <div class="form-group full-width">
-            <label>開賣時間 / 蹲點目標</label>
-            <input type="text" id="wishReleaseNote" placeholder="例：本週五 11:00 JST 官網上新 / 等再販通知">
+            <label>開賣時間</label>
+            <input type="text" id="wishReleaseNote" placeholder="例：本週五 11:00 JST 官網上新">
           </div>
         </div>
 
         <div class="form-group">
-          <label>商品名稱 *</label>
+          <label>品名 *</label>
           <input type="text" id="itemName" placeholder="例：栗子秋刀魚鑰匙圈" required>
         </div>
 
         <div id="ledgerPriceGroup" class="form-group">
-          <label>商品單價 (NTD) *</label>
+          <label>單價 (NTD) *</label>
           <input type="number" id="itemPrice" placeholder="例：560" min="0" required>
         </div>
 
         <div id="ledgerPaymentGroup" class="form-group">
-          <label>我的付款方式</label>
+          <label>付款方式</label>
           <select id="itemPayment">
             <option value="信用卡">信用卡</option>
-            <option value="超商取貨付款">7-11 / 超商取貨付款</option>
+            <option value="超商取貨">超商取貨</option>
             <option value="LINE Pay">LINE Pay</option>
-            <option value="代購平台代付">代購平台 (比比昂/代購)</option>
-            <option value="討伐報酬金換算">討伐報酬金 ⚔️</option>
+            <option value="代購平台">代購平台</option>
+            <option value="討伐報酬金 ⚔️">討伐報酬金 ⚔️</option>
             <option value="ATM 轉帳">ATM 轉帳</option>
           </select>
         </div>
 
         <div id="ledgerStatusGroup" class="form-group">
-          <label>貨物運送狀態</label>
+          <label>運送狀態</label>
           <select id="itemStatus">
             <option value="已討伐">已討伐🗡️</option>
             <option value="討伐中">討伐中⛓️</option>
@@ -1410,31 +1499,28 @@
           </select>
         </div>
 
-        <!-- 方式一：優先官網網址抓圖 -->
+        <!-- 方式一：官網抓圖 -->
         <div class="form-group full-width">
-          <label>
-            <span>🌐 官網商品網址 / 圖片網址（優先推薦）</span>
-            <span class="label-tag-eco">✨ 極省空間</span>
-          </label>
+          <label>🌐 官網抓圖</label>
           <div class="url-fetch-box">
             <div class="url-fetch-row">
               <input type="text" id="itemOfficialUrl" placeholder="貼上官網商品頁網址 或 圖片網址...">
-              <button type="button" id="btnFetchOfficialImg" class="btn-fetch-url">🔍 抓官網圖</button>
+              <button type="button" id="btnFetchOfficialImg" class="btn-fetch-url">🔍 抓取</button>
             </div>
-            <div id="fetchStatusMsg" class="fetch-status-msg">貼上官網商品頁網址按「抓官網圖」，或直接貼圖片網址；僅存網址不佔相簿容量。</div>
+            <div id="fetchStatusMsg" class="fetch-status-msg"></div>
             <div id="fetchedPreviewStrip" class="fetched-preview-strip"></div>
           </div>
         </div>
 
-        <!-- 方式二：備用自己從相簿上傳 -->
+        <!-- 方式二：本機上傳 -->
         <div class="form-group full-width">
-          <label>📷 官網沒圖時：改從手機相簿上傳（可複選）</label>
+          <label>📷 本機上傳</label>
           <input type="file" id="itemImageFile" accept="image/*" multiple>
         </div>
 
         <div class="form-group full-width">
-          <label>備註紀錄（可隨時更改）</label>
-          <textarea id="itemNote" placeholder="例如：跟團買的、幫吉友搶到的特典、賣貨便寄出..."></textarea>
+          <label>備註</label>
+          <textarea id="itemNote" placeholder="例如：跟團買的、附送杯墊特典、賣貨便寄出..."></textarea>
         </div>
 
         <button type="submit" id="btnFormSubmit" class="submit-btn">納入討伐帳本 🍺 ハーッ！</button>
@@ -1444,20 +1530,20 @@
     <!-- 工具列與 Tab 分類切換 -->
     <div class="toolbar-container">
       <div class="tab-pills">
-        <button type="button" class="tab-btn active" onclick="switchCategoryTab('all', this)">全部戰利品 📜</button>
+        <button type="button" class="tab-btn active" onclick="switchCategoryTab('all', this)">全部 📜</button>
         <button type="button" class="tab-btn" onclick="switchCategoryTab('personal', this)">獨自討伐🗡️</button>
         <button type="button" class="tab-btn" onclick="switchCategoryTab('group', this)">團體討伐👥</button>
         <button type="button" class="tab-btn wish-tab-btn" onclick="switchCategoryTab('wishlist', this)">🌠 願望清單</button>
       </div>
 
-      <!-- 週五 11:00 JST 開賣倒數橫幅（切換至願望清單時展開） -->
+      <!-- 週五 11:00 JST 開賣倒數橫幅 -->
       <div id="fridayCountdownBox" class="friday-countdown-box">
         <div class="countdown-header">
-          <div class="countdown-title">⏰ 週五 11:00 (JST) 官網開賣倒數</div>
+          <div class="countdown-title">⏰ 週五開賣倒數</div>
           <div class="countdown-sub">日本時間 11:00 ／ 台灣時間 10:00</div>
         </div>
-        <div id="fridayCountdownTimer" class="countdown-timer-display">計算倒數中...</div>
-        <button type="button" class="btn-quick-add-wish" onclick="jumpToWishlistForm()">➕ 新增願望蹲點商品</button>
+        <div id="fridayCountdownTimer" class="countdown-timer-display">計算中...</div>
+        <button type="button" class="btn-quick-add-wish" onclick="jumpToWishlistForm()">➕ 新增願望</button>
       </div>
 
       <!-- 團體討伐專屬對帳面板 -->
@@ -1466,13 +1552,12 @@
           <select id="filterFriend" onchange="renderItems()">
             <option value="全部吉友">👥 全部吉友</option>
           </select>
-          <button type="button" class="btn-copy-bill" onclick="copyGroupSummary()">📋 複製對帳明細</button>
+          <button type="button" class="btn-copy-bill" onclick="copyGroupSummary()">📋 複製明細</button>
         </div>
 
-        <!-- 催帳 / 交貨快捷篩選按鈕 -->
         <div class="quick-filter-pills">
-          <button type="button" id="btnFilterUnpaid" class="quick-filter-btn" onclick="toggleQuickFilter('unpaid')">💸 只看未收款</button>
-          <button type="button" id="btnFilterUndelivered" class="quick-filter-btn" onclick="toggleQuickFilter('undelivered')">📦 只看未交貨</button>
+          <button type="button" id="btnFilterUnpaid" class="quick-filter-btn" onclick="toggleQuickFilter('unpaid')">💸 未收款</button>
+          <button type="button" id="btnFilterUndelivered" class="quick-filter-btn" onclick="toggleQuickFilter('undelivered')">📦 未交貨</button>
         </div>
 
         <div id="groupDashSummary" class="group-dash-summary"></div>
@@ -1480,7 +1565,7 @@
 
       <!-- 關鍵字搜尋列 -->
       <div class="search-bar-box">
-        <input type="text" id="searchInput" placeholder="🔍 搜尋商品名稱、吉友名字、備註..." oninput="handleSearchInput()">
+        <input type="text" id="searchInput" placeholder="🔍 搜尋品名、吉友或備註..." oninput="handleSearchInput()">
         <button type="button" id="btnClearSearch" class="btn-clear-search" onclick="clearSearchInput()">✕</button>
       </div>
 
@@ -1489,10 +1574,10 @@
           共 <span id="totalItems">0</span> 件戰利品
         </div>
         <div class="toolbar-right-actions">
-          <button type="button" id="btnBatchMode" class="btn-batch-toggle" onclick="toggleBatchMode()">☑️ 批次管理</button>
+          <button type="button" id="btnBatchMode" class="btn-batch-toggle" onclick="toggleBatchMode()">☑️ 批次</button>
           <div class="filter-group" id="statusFilterGroup">
             <select id="filterStatus" onchange="renderItems()">
-              <option value="全部">全部運送狀態</option>
+              <option value="全部">全部狀態</option>
               <option value="已討伐">已討伐🗡️</option>
               <option value="討伐中">討伐中⛓️</option>
               <option value="討伐成功">討伐成功✨</option>
@@ -1504,17 +1589,17 @@
       <!-- 批次操作工具列 -->
       <div id="batchActionBar" class="batch-action-bar">
         <div class="batch-bar-top">
-          <span class="batch-count-text">已勾選 <span id="batchSelectedCount">0</span> 筆紀錄</span>
-          <button type="button" id="btnSelectAll" class="btn-select-all" onclick="toggleSelectAll()">全選本頁</button>
+          <span class="batch-count-text">已選 <span id="batchSelectedCount">0</span> 筆</span>
+          <button type="button" id="btnSelectAll" class="btn-select-all" onclick="toggleSelectAll()">全選</button>
         </div>
         <div id="batchLedgerButtons" class="batch-buttons-grid">
-          <button type="button" class="batch-exec-btn" style="background:var(--status-arrived);" onclick="batchUpdateStatus('討伐成功')">✨ 全部改為討伐成功</button>
-          <button type="button" class="batch-exec-btn" style="background:var(--paid-color);" onclick="batchMarkPaid()">🪙 全部標記已結清</button>
-          <button type="button" class="batch-exec-btn" style="background:var(--handover-done-color);" onclick="batchMarkHandedOver()">🤝 全部標記已交貨</button>
-          <button type="button" class="batch-exec-btn" style="background:#D9534F;" onclick="batchDeleteSelected()">🗑️ 刪除所選項目</button>
+          <button type="button" class="batch-exec-btn" style="background:var(--status-arrived);" onclick="batchUpdateStatus('討伐成功')">✨ 討伐成功</button>
+          <button type="button" class="batch-exec-btn" style="background:var(--paid-color);" onclick="batchMarkPaid()">🪙 已結清</button>
+          <button type="button" class="batch-exec-btn" style="background:var(--handover-done-color);" onclick="batchMarkHandedOver()">🤝 已交貨</button>
+          <button type="button" class="batch-exec-btn" style="background:#D9534F;" onclick="batchDeleteSelected()">🗑️ 刪除所選</button>
         </div>
         <div id="batchWishlistButtons" class="batch-buttons-grid" style="display:none;">
-          <button type="button" class="batch-exec-btn" style="background:#D9534F; grid-column: 1 / -1;" onclick="batchDeleteSelected()">🗑️ 刪除所選願望項目</button>
+          <button type="button" class="batch-exec-btn" style="background:#D9534F; grid-column: 1 / -1;" onclick="batchDeleteSelected()">🗑️ 刪除所選</button>
         </div>
       </div>
     </div>
@@ -1523,14 +1608,14 @@
     <div id="itemGrid" class="item-grid"></div>
   </div>
 
-  <!-- 願望轉討伐帳本確認彈窗 -->
+  <!-- 願望轉討伐帳本彈窗 -->
   <div id="convertModal" class="modal-backdrop">
     <div class="modal-card">
-      <h3>⚔️ 搶購成功！轉入討伐帳本</h3>
+      <h3>⚔️ 轉入討伐帳本</h3>
       <div id="convertItemTitle" style="font-size:0.9rem; font-weight:700; color:var(--marron-brown);"></div>
 
       <div class="form-group">
-        <label>歸入討伐類別</label>
+        <label>類別</label>
         <select id="convCategory" onchange="toggleConvertGroupFields()">
           <option value="personal">獨自討伐🗡️</option>
           <option value="group">團體討伐👥</option>
@@ -1539,32 +1624,32 @@
 
       <div id="convGroupBox" style="display:none; flex-direction:column; gap:10px; background:#F6F1FC; padding:12px; border-radius:12px; border:1.5px dashed #B39DDB;">
         <div class="form-group">
-          <label>委託吉友名字 *</label>
+          <label>吉友名字 *</label>
           <input type="text" id="convFriendName" list="friendNameHistory" placeholder="例：凱煎✨ / 小八貓">
         </div>
         <div class="form-group">
           <label>收款狀態</label>
           <select id="convMoneyStatus">
-            <option value="unpaid">尚未收款 💸</option>
-            <option value="partial">已收商品款(待二補) 💳</option>
-            <option value="paid">款項已全結清 🪙</option>
+            <option value="unpaid">未收款 💸</option>
+            <option value="partial">待二補 💳</option>
+            <option value="paid">已結清 🪙</option>
           </select>
         </div>
       </div>
 
       <div class="form-group">
-        <label>實際台幣單價 (NTD) *</label>
+        <label>單價 (NTD) *</label>
         <input type="number" id="convPrice" min="0" required>
       </div>
 
       <div class="form-group">
-        <label>我的付款方式</label>
+        <label>付款方式</label>
         <select id="convPayment">
           <option value="信用卡">信用卡</option>
-          <option value="超商取貨付款">7-11 / 超商取貨付款</option>
+          <option value="超商取貨">超商取貨</option>
           <option value="LINE Pay">LINE Pay</option>
-          <option value="代購平台代付">代購平台 (比比昂/代購)</option>
-          <option value="討伐報酬金換算">討伐報酬金 ⚔️</option>
+          <option value="代購平台">代購平台</option>
+          <option value="討伐報酬金 ⚔️">討伐報酬金 ⚔️</option>
           <option value="ATM 轉帳">ATM 轉帳</option>
         </select>
       </div>
@@ -1576,10 +1661,111 @@
     </div>
   </div>
 
+  <!-- 小幫手戰利品匯入確認彈窗 -->
+  <div id="helperImportModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3>🛒 匯入小幫手戰利品</h3>
+      <div id="importSourceLabel" style="font-size:0.82rem; font-weight:700; color:var(--edamame-green);"></div>
+
+      <div id="importPreviewList" class="import-preview-list"></div>
+
+      <div class="form-grid" style="grid-template-columns: repeat(2, 1fr); gap: 10px;">
+        <div class="form-group">
+          <label>日幣匯率</label>
+          <input type="number" id="impJpyRate" step="0.001" value="0.215" oninput="refreshImportPreviewPrices()">
+        </div>
+        <div class="form-group">
+          <label>類別</label>
+          <select id="impCategory" onchange="toggleImportGroupFields()">
+            <option value="personal">獨自討伐🗡️</option>
+            <option value="group">團體討伐👥</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="impGroupBox" style="display:none; flex-direction:column; gap:10px; background:#F6F1FC; padding:12px; border-radius:12px; border:1.5px dashed #B39DDB;">
+        <div class="form-group">
+          <label>吉友名字 *</label>
+          <input type="text" id="impFriendName" list="friendNameHistory" placeholder="例：凱煎✨ / 小八貓">
+        </div>
+        <div class="form-group">
+          <label>收款狀態</label>
+          <select id="impMoneyStatus">
+            <option value="unpaid">未收款 💸</option>
+            <option value="partial">待二補 💳</option>
+            <option value="paid">已結清 🪙</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: repeat(2, 1fr); gap: 10px;">
+        <div class="form-group">
+          <label>付款方式</label>
+          <select id="impPayment">
+            <option value="信用卡">信用卡</option>
+            <option value="超商取貨">超商取貨</option>
+            <option value="LINE Pay">LINE Pay</option>
+            <option value="代購平台">代購平台</option>
+            <option value="討伐報酬金 ⚔️">討伐報酬金 ⚔️</option>
+            <option value="ATM 轉帳">ATM 轉帳</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>運送狀態</label>
+          <select id="impStatus">
+            <option value="已討伐">已討伐🗡️</option>
+            <option value="討伐中">討伐中⛓️</option>
+            <option value="討伐成功">討伐成功✨</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" style="background:#EEE; color:#555;" onclick="closeHelperImportModal()">取消</button>
+        <button type="button" style="background:linear-gradient(135deg, var(--beer-gold), var(--beer-deep)); color:#FFF;" onclick="confirmHelperImport()">⚔️ 確認匯入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Gist 雲端同步設定彈窗 -->
+  <div id="syncModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3>☁️ GitHub 私人 Gist 雲端同步</h3>
+      <div id="syncModalStatus" class="sync-status-banner">尚未綁定雲端同步金鑰</div>
+
+      <div class="form-group">
+        <label>GitHub Token（需勾選 gist 權限）*</label>
+        <input type="password" id="gistTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+      </div>
+
+      <div class="form-group">
+        <label>Gist ID（首次留白將自動建立）</label>
+        <input type="text" id="gistIdInput" placeholder="自動產生或貼上既有 Gist ID">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" style="background:var(--edamame-green); color:#FFF;" onclick="saveGistSettingsAndSync()">💾 儲存並立即同步</button>
+      </div>
+
+      <div class="modal-actions" style="margin-top:0;">
+        <button type="button" style="background:#E3F2FD; color:#1565C0;" onclick="manualPullGist()">⬇️ 從雲端拉取</button>
+        <button type="button" style="background:#FFF3E0; color:#E65100;" onclick="manualPushGist()">⬆️ 上傳覆蓋雲端</button>
+      </div>
+
+      <div class="modal-actions" style="margin-top:0;">
+        <button type="button" style="background:#EDE7F6; color:#5E35B1;" onclick="copyDevicePairLink()">🔗 複製手機綁定網址</button>
+        <button type="button" style="background:#EEE; color:#555;" onclick="closeSyncModal()">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'chiikawatan_items_data';
     const WISHLIST_KEY = 'chiikawatan_wishlist_data';
     const BG_STORAGE_KEY = 'chiikawatan_custom_bg';
+    const GIST_CFG_KEY = 'chiikawatan_gist_config';
+    const LOCAL_UPDATED_KEY = 'chiikawatan_local_updated_at';
+    const GIST_FILENAME = 'chiikawatan_data.json';
     const DEFAULT_JPY_RATE = 0.215;
     
     const DEFAULT_BG = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='100%25' height='100%25' fill='%23A4D6F4'/%3E%3Cg fill='%23FFFFFF' opacity='0.95'%3E%3Cellipse cx='280' cy='580' rx='130' ry='60'/%3E%3Cellipse cx='780' cy='520' rx='220' ry='90'/%3E%3Cellipse cx='710' cy='890' rx='280' ry='95'/%3E%3Cellipse cx='1380' cy='620' rx='140' ry='65'/%3E%3C/g%3E%3Cg transform='translate(450, 270)'%3E%3Crect x='-25' y='68' width='230' height='14' rx='7' fill='%23FFFFFF' stroke='%23382622' stroke-width='6'/%3E%3Cpath d='M175 42 C165 65 190 70 178 95 C195 82 205 60 175 42 Z' fill='%23F49AA0' stroke='%23382622' stroke-width='5'/%3E%3Cellipse cx='85' cy='65' rx='70' ry='62' fill='%23FFFFFF' stroke='%23382622' stroke-width='6'/%3E%3Cellipse cx='85' cy='6' rx='12' ry='12' fill='%23FFFFFF' stroke='%23382622' stroke-width='5'/%3E%3Cpath d='M45 52 Q 55 42 65 52' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M105 52 Q 115 42 125 52' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(680, 420)'%3E%3Crect x='-25' y='72' width='230' height='14' rx='7' fill='%23FFFFFF' stroke='%23382622' stroke-width='6'/%3E%3Cpath d='M175 48 C165 70 192 75 180 100 C198 86 206 62 175 48 Z' fill='%236BA8E5' stroke='%23382622' stroke-width='5'/%3E%3Cellipse cx='85' cy='65' rx='70' ry='62' fill='%23FFFFFF' stroke='%23382622' stroke-width='6'/%3E%3Cpath d='M35 15 Q 85 45 135 15 C 120 -5 50 -5 35 15 Z' fill='%236BA8E5' stroke='%23382622' stroke-width='5'/%3E%3Cellipse cx='72' cy='-2' rx='12' ry='22' fill='%236BA8E5' stroke='%23382622' stroke-width='5' transform='rotate(-8 72 -2)'/%3E%3Cpath d='M48 56 Q 58 46 68 56' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M102 56 Q 112 46 122 56' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(930, 310)'%3E%3Crect x='-25' y='70' width='250' height='14' rx='7' fill='%23FFFFFF' stroke='%23382622' stroke-width='6'/%3E%3Cellipse cx='100' cy='65' rx='72' ry='62' fill='%23FFF4B8' stroke='%23382622' stroke-width='6'/%3E%3Cellipse cx='100' cy='2' rx='12' ry='12' fill='%23FFF4B8' stroke='%23382622' stroke-width='5'/%3E%3Cpath d='M62 54 Q 72 44 82 54' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M118 54 Q 128 44 138 54' fill='none' stroke='%23382622' stroke-width='6' stroke-linecap='round'/%3E%3Cg stroke='%23382622' stroke-width='5' stroke-linecap='round'%3E%3Cline x1='100' y1='-22' x2='100' y2='-10'/%3E%3Cline x1='80' y1='-16' x2='86' y2='-6'/%3E%3Cline x1='120' y1='-16' x2='114' y2='-6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")";
@@ -1605,8 +1791,17 @@
     let pendingOfficialUrls = [];
     let lastFetchedProductPageUrl = '';
     let convertingWishId = null;
+    let pendingHelperImportData = null;
+    let syncPushTimer = null;
 
-    // 計算並更新儲存空間狀態列
+    function utf8ToB64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function b64ToUtf8(b64) {
+      return decodeURIComponent(escape(atob(b64)));
+    }
+
     function updateStorageMeter() {
       const badge = document.getElementById('storageBadge');
       if (!badge) return;
@@ -1618,19 +1813,383 @@
           totalChars += key.length + val.length;
         }
         const usedMB = (totalChars / (1024 * 1024)).toFixed(2);
-        badge.textContent = `💾 已用空間：${usedMB} / 5.0 MB`;
+        badge.textContent = `💾 空間：${usedMB} / 5.0 MB`;
         if (parseFloat(usedMB) >= 4.0) {
           badge.classList.add('warn');
-          badge.textContent += '（建議改用官網抓圖）';
         } else {
           badge.classList.remove('warn');
         }
       } catch (e) {
-        badge.textContent = '💾 空間狀態正常';
+        badge.textContent = '💾 空間正常';
       }
     }
 
-    // 切換表單類別欄位（獨自 / 團體 / 願望清單）
+    // ==================== GitHub Private Gist 雲端同步 ====================
+    function getGistConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(GIST_CFG_KEY)) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setSyncButtonBadge(text, isOk = false) {
+      const btn = document.getElementById('btnCloudSync');
+      if (!btn) return;
+      btn.textContent = text;
+      btn.classList.toggle('sync-ok', isOk);
+    }
+
+    function openSyncModal() {
+      const cfg = getGistConfig();
+      const tokenInput = document.getElementById('gistTokenInput');
+      const idInput = document.getElementById('gistIdInput');
+      const statusBanner = document.getElementById('syncModalStatus');
+
+      if (cfg && cfg.token) {
+        tokenInput.value = cfg.token;
+        idInput.value = cfg.gistId || '';
+        const lastTs = parseInt(localStorage.getItem(LOCAL_UPDATED_KEY) || '0', 10);
+        const timeStr = lastTs > 0 ? new Date(lastTs).toLocaleString() : '尚未記錄';
+        statusBanner.textContent = `✅ 已綁定雲端同步（Gist ID：${cfg.gistId || '自動建立中'}）\n最近更新：${timeStr}`;
+      } else {
+        tokenInput.value = '';
+        idInput.value = '';
+        statusBanner.textContent = '尚未綁定雲端同步金鑰';
+      }
+      document.getElementById('syncModal').classList.add('show');
+    }
+
+    function closeSyncModal() {
+      document.getElementById('syncModal').classList.remove('show');
+    }
+
+    async function saveGistSettingsAndSync() {
+      const token = document.getElementById('gistTokenInput').value.trim();
+      const gistId = document.getElementById('gistIdInput').value.trim();
+      if (!token) {
+        alert('請先填入 GitHub Token！');
+        return;
+      }
+      localStorage.setItem(GIST_CFG_KEY, JSON.stringify({ token, gistId }));
+      document.getElementById('syncModalStatus').textContent = '⏳ 正在連線至 GitHub Gist...';
+
+      if (gistId) {
+        await pullFromGist(false);
+      } else {
+        await pushToGist(false);
+      }
+      openSyncModal();
+    }
+
+    async function pushToGist(silent = true) {
+      const cfg = getGistConfig();
+      if (!cfg || !cfg.token) return false;
+
+      setSyncButtonBadge('☁️ 同步中...', false);
+      const nowTs = parseInt(localStorage.getItem(LOCAL_UPDATED_KEY) || String(Date.now()), 10);
+
+      const cleanItems = items.map(it => ({ ...it, isEditing: false }));
+      const cleanWish = wishlistItems.map(w => ({ ...w, isEditing: false }));
+
+      const payloadObj = {
+        updatedAt: nowTs,
+        items: cleanItems,
+        wishlistItems: cleanWish
+      };
+
+      const bodyData = {
+        description: '吉派坦討伐紀錄雲端同步資料',
+        public: false,
+        files: {
+          [GIST_FILENAME]: {
+            content: JSON.stringify(payloadObj)
+          }
+        }
+      };
+
+      try {
+        let res;
+        if (!cfg.gistId) {
+          res = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: {
+              'Authorization': `token ${cfg.token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(bodyData)
+          });
+        } else {
+          res = await fetch(`https://api.github.com/gists/${cfg.gistId}`, {
+            method: 'PATCH',
+            headers: {
+              'Authorization': `token ${cfg.token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(bodyData)
+          });
+        }
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        if (data && data.id && data.id !== cfg.gistId) {
+          cfg.gistId = data.id;
+          localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg));
+        }
+
+        setSyncButtonBadge('☁️ 已同步 ✓', true);
+        if (!silent) {
+          alert('✅ 雲端同步上傳成功！');
+        }
+        return true;
+      } catch (err) {
+        setSyncButtonBadge('☁️ 同步失敗', false);
+        if (!silent) {
+          alert(`❌ 雲端同步失敗（${err.message}），請確認 Token 是否有效且勾選 gist 權限。`);
+        }
+        return false;
+      }
+    }
+
+    async function pullFromGist(silent = true) {
+      const cfg = getGistConfig();
+      if (!cfg || !cfg.token || !cfg.gistId) return false;
+
+      setSyncButtonBadge('☁️ 同步中...', false);
+      try {
+        const res = await fetch(`https://api.github.com/gists/${cfg.gistId}?t=${Date.now()}`, {
+          headers: {
+            'Authorization': `token ${cfg.token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const gistData = await res.json();
+        const fileObj = gistData.files && gistData.files[GIST_FILENAME];
+        if (!fileObj) {
+          setSyncButtonBadge('☁️ 已同步 ✓', true);
+          return true;
+        }
+
+        let rawContent = fileObj.content || '';
+        if (fileObj.truncated && fileObj.raw_url) {
+          const rawRes = await fetch(fileObj.raw_url);
+          rawContent = await rawRes.text();
+        }
+
+        const cloudPayload = JSON.parse(rawContent);
+        const cloudUpdated = Number(cloudPayload.updatedAt) || 0;
+        const localUpdated = parseInt(localStorage.getItem(LOCAL_UPDATED_KEY) || '0', 10);
+
+        if (!silent || cloudUpdated > localUpdated || (items.length === 0 && wishlistItems.length === 0)) {
+          if (Array.isArray(cloudPayload.items)) items = cloudPayload.items;
+          if (Array.isArray(cloudPayload.wishlistItems)) wishlistItems = cloudPayload.wishlistItems;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistItems));
+          localStorage.setItem(LOCAL_UPDATED_KEY, String(cloudUpdated || Date.now()));
+          updateStorageMeter();
+          renderItems();
+        } else if (localUpdated > cloudUpdated) {
+          await pushToGist(true);
+        }
+
+        setSyncButtonBadge('☁️ 已同步 ✓', true);
+        if (!silent) {
+          alert('✅ 已從雲端同步最新資料！');
+        }
+        return true;
+      } catch (err) {
+        setSyncButtonBadge('☁️ 同步失敗', false);
+        if (!silent) {
+          alert(`❌ 讀取雲端資料失敗（${err.message}），請檢查 Token 與 Gist ID。`);
+        }
+        return false;
+      }
+    }
+
+    function manualPullGist() {
+      pullFromGist(false).then(() => openSyncModal());
+    }
+
+    function manualPushGist() {
+      localStorage.setItem(LOCAL_UPDATED_KEY, String(Date.now()));
+      pushToGist(false).then(() => openSyncModal());
+    }
+
+    function scheduleAutoPushToGist() {
+      localStorage.setItem(LOCAL_UPDATED_KEY, String(Date.now()));
+      const cfg = getGistConfig();
+      if (!cfg || !cfg.token) return;
+      clearTimeout(syncPushTimer);
+      syncPushTimer = setTimeout(() => {
+        pushToGist(true);
+      }, 1200);
+    }
+
+    function copyDevicePairLink() {
+      const cfg = getGistConfig();
+      if (!cfg || !cfg.token || !cfg.gistId) {
+        alert('請先完成「儲存並立即同步」取得 Gist ID 後，再複製手機綁定網址！');
+        return;
+      }
+      const pairPayload = utf8ToB64(JSON.stringify({ t: cfg.token, g: cfg.gistId }));
+      const baseUrl = window.location.href.split('#')[0].split('?')[0];
+      const pairUrl = `${baseUrl}#sync=${pairPayload}`;
+      copyTextToClipboard(pairUrl, '✅ 已複製手機一鍵綁定網址！傳到手機 Safari 打開即可自動同步 ☁️');
+    }
+
+    // ==================== 處理外部網址參數（手機配對 / 小幫手匯入） ====================
+    async function processIncomingUrlPayload() {
+      const hashStr = window.location.hash || '';
+      const searchStr = window.location.search || '';
+      let handled = false;
+
+      const syncMatch = hashStr.match(/sync=([^&]+)/);
+      if (syncMatch && syncMatch[1]) {
+        try {
+          const decoded = JSON.parse(b64ToUtf8(decodeURIComponent(syncMatch[1])));
+          if (decoded && decoded.t) {
+            localStorage.setItem(GIST_CFG_KEY, JSON.stringify({
+              token: decoded.t,
+              gistId: decoded.g || ''
+            }));
+            handled = true;
+            await pullFromGist(false);
+          }
+        } catch (e) {}
+      }
+
+      const importMatch = hashStr.match(/import=([^&]+)/) || searchStr.match(/import=([^&]+)/);
+      if (importMatch && importMatch[1]) {
+        try {
+          const importedObj = JSON.parse(b64ToUtf8(decodeURIComponent(importMatch[1])));
+          if (importedObj && Array.isArray(importedObj.items) && importedObj.items.length > 0) {
+            pendingHelperImportData = importedObj;
+            handled = true;
+            openHelperImportModal(importedObj);
+          }
+        } catch (e) {
+          alert('小幫手匯入資料解析失敗，請再試一次！');
+        }
+      }
+
+      if (handled && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    }
+
+    function openHelperImportModal(data) {
+      const srcName = data.source === 'pocket' ? '吉伊卡哇手遊周邊商店' : '吉伊卡哇官網 (Chiikawa Market)';
+      document.getElementById('importSourceLabel').textContent = `來源：${srcName}（共 ${data.items.length} 項）`;
+      document.getElementById('impCategory').value = 'personal';
+      document.getElementById('impFriendName').value = '';
+      document.getElementById('impMoneyStatus').value = 'unpaid';
+      toggleImportGroupFields();
+      refreshImportPreviewPrices();
+      document.getElementById('helperImportModal').classList.add('show');
+    }
+
+    function closeHelperImportModal() {
+      pendingHelperImportData = null;
+      document.getElementById('helperImportModal').classList.remove('show');
+    }
+
+    function toggleImportGroupFields() {
+      const cat = document.getElementById('impCategory').value;
+      document.getElementById('impGroupBox').style.display = cat === 'group' ? 'flex' : 'none';
+    }
+
+    function refreshImportPreviewPrices() {
+      if (!pendingHelperImportData) return;
+      const rate = parseFloat(document.getElementById('impJpyRate').value) || DEFAULT_JPY_RATE;
+      const listEl = document.getElementById('importPreviewList');
+      listEl.innerHTML = pendingHelperImportData.items.map(it => {
+        const jpy = Number(it.jpy) || 0;
+        const qty = Math.max(1, Number(it.qty) || 1);
+        const estNtd = jpy > 0 ? Math.round(jpy * rate) : (Number(it.ntd) || 0);
+        const imgSrc = it.img || defaultPlaceholder;
+        return `
+          <div class="import-row">
+            <img src="${escapeHtml(imgSrc)}" onerror="this.src='${defaultPlaceholder}'">
+            <div class="import-row-info">
+              <div class="import-row-title">${escapeHtml(it.name)} x${qty}</div>
+              <div class="import-row-sub">${jpy > 0 ? `¥${jpy.toLocaleString()} ➔ ` : ''}單價 NT$ ${estNtd.toLocaleString()}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function confirmHelperImport() {
+      if (!pendingHelperImportData) return;
+      const rate = parseFloat(document.getElementById('impJpyRate').value) || DEFAULT_JPY_RATE;
+      const cat = document.getElementById('impCategory').value;
+      const friendName = document.getElementById('impFriendName').value.trim();
+      const moneyStatus = document.getElementById('impMoneyStatus').value;
+      const payment = document.getElementById('impPayment').value;
+      const status = document.getElementById('impStatus').value;
+      const todayStr = new Date().toLocaleDateString();
+
+      pendingHelperImportData.items.forEach((it, idx) => {
+        const jpy = Number(it.jpy) || 0;
+        const qty = Math.max(1, Number(it.qty) || 1);
+        const ntdPrice = jpy > 0 ? Math.round(jpy * rate) : (Number(it.ntd) || 0);
+        const noteText = jpy > 0 ? `小幫手匯入（原價 ¥${jpy.toLocaleString()}）` : '小幫手匯入';
+
+        items.unshift({
+          id: Date.now() + idx,
+          category: cat,
+          quantity: qty,
+          friendName: cat === 'group' ? (friendName || '神秘吉友') : '',
+          extraFee: 0,
+          moneyStatus: cat === 'group' ? moneyStatus : 'paid',
+          handoverStatus: cat === 'group' ? 'pending' : 'done',
+          name: it.name || '未命名商品',
+          price: ntdPrice,
+          payment: payment,
+          status: status,
+          images: it.img ? [it.img] : [defaultPlaceholder],
+          note: noteText,
+          isEditing: false,
+          date: todayStr
+        });
+      });
+
+      const importedCount = pendingHelperImportData.items.length;
+      closeHelperImportModal();
+      saveAndRender();
+      alert(`🎉 已成功匯入 ${importedCount} 筆戰利品！`);
+    }
+
+    function sendWishToHelper(id) {
+      const wish = wishlistItems.find(w => w.id === id);
+      if (!wish) return;
+      const trackerBaseUrl = window.location.href.split('#')[0].split('?')[0];
+
+      if (wish.officialUrl && wish.officialUrl.includes('chiikawamarket.jp')) {
+        const queuePayload = utf8ToB64(JSON.stringify({
+          url: wish.officialUrl,
+          qty: Math.max(1, Number(wish.quantity) || 1),
+          name: wish.name,
+          trackerUrl: trackerBaseUrl
+        }));
+        const targetUrl = wish.officialUrl.split('#')[0] + `#cw_queue=${queuePayload}`;
+        window.open(targetUrl, '_blank', 'noopener');
+      } else if (wish.officialUrl) {
+        window.open(wish.officialUrl, '_blank', 'noopener');
+      } else {
+        const searchUrl = `https://chiikawamarket.jp/search?q=${encodeURIComponent(wish.name)}`;
+        window.open(searchUrl, '_blank', 'noopener');
+      }
+    }
+
+    // ==================== 類別與倒數 ====================
     function toggleCategoryFields() {
       const cat = document.getElementById('itemCategory').value;
       const groupDiv = document.getElementById('groupFields');
@@ -1649,7 +2208,7 @@
         ledgerPaymentGroup.style.display = 'none';
         ledgerStatusGroup.style.display = 'none';
         itemPriceInput.removeAttribute('required');
-        heading.textContent = '✦ 新增願望蹲點🌠';
+        heading.textContent = '✦ 新增願望🌠';
         submitBtn.textContent = '加入願望清單 🌠';
         submitBtn.classList.add('wish-mode');
       } else {
@@ -1682,13 +2241,12 @@
       document.getElementById('mainFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    // 週五 11:00 JST (02:00 UTC / 10:00 台灣時間) 開賣倒數計算
     function updateFridayCountdown() {
       const timerEl = document.getElementById('fridayCountdownTimer');
       if (!timerEl) return;
 
       const now = new Date();
-      const dayOfWeek = now.getUTCDay(); // 5 = Friday
+      const dayOfWeek = now.getUTCDay();
       const daysUntilFri = (5 - dayOfWeek + 7) % 7;
 
       const thisFriLaunchUtc = Date.UTC(
@@ -1698,9 +2256,8 @@
         2, 0, 0, 0
       );
 
-      // 若今天是週五且剛過 11:00 JST 一小時內，顯示剛開賣提醒
       if (daysUntilFri === 0 && now.getTime() >= thisFriLaunchUtc && now.getTime() < thisFriLaunchUtc + 3600000) {
-        timerEl.textContent = '🔥 本週五 11:00 (JST) 剛開賣！快去官網搶購！';
+        timerEl.textContent = '🔥 官網已開賣！快去搶購！';
         return;
       }
 
@@ -1746,7 +2303,6 @@
       renderItems();
     }
 
-    // 快捷篩選切換（未收款 / 未交貨）
     function toggleQuickFilter(type) {
       if (type === 'unpaid') {
         filterUnpaidOnly = !filterUnpaidOnly;
@@ -1758,7 +2314,6 @@
       renderItems();
     }
 
-    // 搜尋輸入控制
     function handleSearchInput() {
       const val = document.getElementById('searchInput').value;
       const clearBtn = document.getElementById('btnClearSearch');
@@ -1838,50 +2393,44 @@
 
     function batchUpdateStatus(newStatus) {
       if (selectedIds.size === 0) {
-        alert('請先勾選至少一筆戰利品喔！');
+        alert('請先勾選至少一筆紀錄！');
         return;
       }
       items.forEach(item => {
-        if (selectedIds.has(item.id)) {
-          item.status = newStatus;
-        }
+        if (selectedIds.has(item.id)) item.status = newStatus;
       });
       const count = selectedIds.size;
       selectedIds.clear();
       saveAndRender();
-      alert(`✨ 已將 ${count} 筆戰利品改為「${newStatus}」！`);
+      alert(`✨ 已將 ${count} 筆改為「${newStatus}」！`);
     }
 
     function batchMarkPaid() {
       if (selectedIds.size === 0) {
-        alert('請先勾選至少一筆戰利品喔！');
+        alert('請先勾選至少一筆紀錄！');
         return;
       }
       items.forEach(item => {
-        if (selectedIds.has(item.id)) {
-          item.moneyStatus = 'paid';
-        }
+        if (selectedIds.has(item.id)) item.moneyStatus = 'paid';
       });
       const count = selectedIds.size;
       selectedIds.clear();
       saveAndRender();
-      alert(`🪙 已將 ${count} 筆紀錄標記為「款項已全結清」！`);
+      alert(`🪙 已將 ${count} 筆標記為「已結清」！`);
     }
 
     function batchMarkHandedOver() {
       if (selectedIds.size === 0) {
-        alert('請先勾選至少一筆戰利品喔！');
+        alert('請先勾選至少一筆紀錄！');
         return;
       }
       items.forEach(item => {
-        if (selectedIds.has(item.id)) {
-          item.handoverStatus = 'done';
-        }
+        if (selectedIds.has(item.id)) item.handoverStatus = 'done';
       });
       const count = selectedIds.size;
       selectedIds.clear();
       saveAndRender();
-      alert(`🤝 已將 ${count} 筆紀錄標記為「已交給吉友」！`);
+      alert(`🤝 已將 ${count} 筆標記為「已交貨」！`);
     }
 
     function batchDeleteSelected() {
@@ -1966,10 +2515,10 @@
             localStorage.setItem(BG_STORAGE_KEY, compressed);
             applyBg(compressed);
             updateStorageMeter();
-            alert('✨ 桌布背景更換成功！');
+            alert('✨ 桌布更換成功！');
           }
         } catch (e) {
-          alert('儲存空間已滿！請先刪除部分舊照片，或恢復預設背景釋放空間。');
+          alert('儲存空間已滿，請先刪除舊照片或恢復預設桌布！');
         }
       }
     });
@@ -1981,7 +2530,7 @@
       } catch (e) {}
       applyBg(DEFAULT_BG);
       updateStorageMeter();
-      alert('↺ 已恢復為預設飛天背景（已釋放背景空間）！');
+      alert('↺ 已恢復預設桌布！');
     });
 
     // ==================== 官網抓圖功能 ====================
@@ -2009,7 +2558,7 @@
       }
       strip.innerHTML = pendingOfficialUrls.map((u, idx) => `
         <div class="fetched-thumb-item">
-          <img src="${escapeHtml(u)}" alt="官網預覽">
+          <img src="${escapeHtml(u)}" alt="預覽">
           <button type="button" class="fetched-thumb-del" onclick="removePendingUrl(${idx})">✕</button>
         </div>
       `).join('');
@@ -2113,7 +2662,7 @@
       const rawInput = inputEl.value.trim();
 
       if (!rawInput) {
-        statusEl.textContent = '⚠️ 請先貼上官網商品網址或圖片網址！';
+        statusEl.textContent = '⚠️ 請先貼上網址！';
         return;
       }
 
@@ -2121,7 +2670,7 @@
       const btn = this;
       btn.disabled = true;
       btn.textContent = '抓取中...';
-      statusEl.textContent = '🔍 正在從官網擷取商品圖片中...';
+      statusEl.textContent = '🔍 正在擷取圖片...';
 
       let addedCount = 0;
 
@@ -2155,20 +2704,19 @@
       }
 
       btn.disabled = false;
-      btn.textContent = '🔍 抓官網圖';
+      btn.textContent = '🔍 抓取';
       renderFetchedPreviews();
 
       if (addedCount > 0) {
         inputEl.value = '';
-        statusEl.textContent = `✅ 成功取得 ${addedCount} 張官網圖片網址（幾乎不佔儲存空間）！`;
+        statusEl.textContent = `✅ 已取得 ${addedCount} 張圖片`;
       } else {
-        statusEl.textContent = '❌ 抓不到圖片（官網商品可能已下架 404 或網址不支援），請改用下方「從手機相簿上傳」即可！';
+        statusEl.textContent = '❌ 抓不到圖片，請改用「📷 本機上傳」';
       }
     });
 
     const defaultPlaceholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='200' viewBox='0 0 220 200'%3E%3Crect fill='%23FBF6F0' width='220' height='200'/%3E%3Ctext fill='%238D5B4C' font-size='15' font-family='sans-serif' font-weight='bold' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle'%3E🍢 暫無商品圖片%3C/text%3E%3C/svg%3E";
 
-    // 表單送出新增（支援討伐帳本 + 願望清單）
     document.getElementById('itemForm').addEventListener('submit', async function(e) {
       e.preventDefault();
 
@@ -2271,14 +2819,13 @@
       pendingOfficialUrls = [];
       lastFetchedProductPageUrl = '';
       renderFetchedPreviews();
-      document.getElementById('fetchStatusMsg').textContent = '貼上官網商品頁網址按「抓官網圖」，或直接貼圖片網址；僅存網址不佔相簿容量。';
+      document.getElementById('fetchStatusMsg').textContent = '';
       document.getElementById('itemQuantity').value = 1;
       document.getElementById('itemExtraFee').value = 0;
       document.getElementById('itemCategory').value = prevCat;
       toggleCategoryFields();
     });
 
-    // 循環切換收款狀態
     function cycleMoneyStatus(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -2292,7 +2839,6 @@
       saveAndRender();
     }
 
-    // 切換交貨狀態
     function toggleHandoverStatus(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -2366,12 +2912,12 @@
       }
 
       btnEl.disabled = false;
-      btnEl.textContent = '🔍 抓圖';
+      btnEl.textContent = '🔍 抓取';
       urlInput.value = '';
       if (added > 0) {
         renderItems();
       } else {
-        alert('抓不到該網址的圖片，請確認網址或改用相簿上傳！');
+        alert('抓不到圖片，請改用本機上傳！');
       }
     }
 
@@ -2482,7 +3028,6 @@
       }
     }
 
-    // ==================== 願望轉討伐帳本彈窗 ====================
     function openConvertModal(id) {
       const wish = wishlistItems.find(w => w.id === id);
       if (!wish) return;
@@ -2555,18 +3100,20 @@
 
       closeConvertModal();
       updateStorageMeter();
+      scheduleAutoPushToGist();
       renderItems();
-      alert(`🎉 「${newLedgerItem.name}」已成功轉入討伐帳本！`);
+      alert(`🎉 「${newLedgerItem.name}」已轉入討伐帳本！`);
     }
 
     function saveAndRender() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
         updateStorageMeter();
+        scheduleAutoPushToGist();
         renderItems();
         return true;
       } catch (e) {
-        alert('⚠️ 瀏覽器圖片儲存空間已滿（上限 5MB）！\n\n解決方法：\n1. 本次請改用「官網抓圖」或貼圖片網址（不佔空間）\n2. 或點舊卡片的「編輯內容」刪除幾張相簿上傳的照片以釋放空間。');
+        alert('⚠️ 瀏覽器儲存空間已滿（上限 5MB）！請改用「🌐 官網抓圖」或刪除舊照片釋放空間。');
         return false;
       }
     }
@@ -2575,10 +3122,11 @@
       try {
         localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistItems));
         updateStorageMeter();
+        scheduleAutoPushToGist();
         renderItems();
         return true;
       } catch (e) {
-        alert('⚠️ 瀏覽器儲存空間已滿（上限 5MB），請改用官網抓圖或刪除舊照片！');
+        alert('⚠️ 瀏覽器儲存空間已滿（上限 5MB），請改用「🌐 官網抓圖」或刪除舊照片！');
         return false;
       }
     }
@@ -2622,9 +3170,9 @@
     }
 
     function getMoneyLabel(status) {
-      if (status === 'paid') return '🪙 已全額結清';
-      if (status === 'partial') return '💳 已收商品款(待二補)';
-      return '💸 尚未收款';
+      if (status === 'paid') return '🪙 已結清';
+      if (status === 'partial') return '💳 待二補';
+      return '💸 未收款';
     }
 
     function copyGroupSummary() {
@@ -2651,7 +3199,7 @@
       }
 
       const titleHeader = selectedFriend === '全部吉友'
-        ? '⚔️ 吉派坦・團體討伐對帳明細 ⚔️'
+        ? '⚔️ 吉派坦・團體討伐明細 ⚔️'
         : `⚔️ ${selectedFriend} 的吉伊卡哇代購明細 ⚔️`;
 
       let totalAll = 0;
@@ -2682,20 +3230,20 @@
         `💸 待結清金額：NT$ ${totalUnpaid.toLocaleString()}`
       ].join('\n');
 
-      copyTextToClipboard(summaryText);
+      copyTextToClipboard(summaryText, '✅ 已複製明細！可直接貼給吉友囉 🍺');
     }
 
-    function copyTextToClipboard(text) {
+    function copyTextToClipboard(text, successMsg) {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => {
-          alert('✅ 已複製對帳明細！可直接貼給吉友囉 🍺');
-        }).catch(() => fallbackCopy(text));
+          alert(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
       } else {
-        fallbackCopy(text);
+        fallbackCopy(text, successMsg);
       }
     }
 
-    function fallbackCopy(text) {
+    function fallbackCopy(text, successMsg) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -2704,9 +3252,9 @@
       ta.select();
       try {
         document.execCommand('copy');
-        alert('✅ 已複製對帳明細！可直接貼給吉友囉 🍺');
+        alert(successMsg);
       } catch (e) {
-        alert('複製失敗，請手動截圖或複製畫面內容');
+        alert('複製失敗，請手動複製畫面內容');
       }
       document.body.removeChild(ta);
     }
@@ -2720,14 +3268,12 @@
 
       const visibleList = getCurrentVisibleList();
 
-      // 更新批次選取計數與全選按鈕文字
       if (isBatchMode) {
         document.getElementById('batchSelectedCount').textContent = selectedIds.size;
         const allSelected = visibleList.length > 0 && visibleList.every(it => selectedIds.has(it.id));
-        document.getElementById('btnSelectAll').textContent = allSelected ? '取消全選' : '全選本頁';
+        document.getElementById('btnSelectAll').textContent = allSelected ? '取消全選' : '全選';
       }
 
-      // 分支 A：渲染「🌠 願望清單」
       if (currentCategoryFilter === 'wishlist') {
         let wishCount = 0;
         visibleList.forEach(wish => {
@@ -2744,14 +3290,14 @@
 
           const batchCheckHtml = isBatchMode ? `
             <button type="button" class="batch-check-overlay ${isChecked ? 'checked' : ''}" onclick="toggleSelectItem(${wish.id})">
-              ${isChecked ? '☑ 已選取' : '☐ 選取'}
+              ${isChecked ? '☑ 已選' : '☐ 選取'}
             </button>
           ` : '';
 
           const imgHtml = `
             <div class="image-slider-container">
               ${batchCheckHtml}
-              ${wish.images.length > 1 ? `<span class="image-count-badge">共 ${wish.images.length} 張 (可橫滑)</span>` : ''}
+              ${wish.images.length > 1 ? `<span class="image-count-badge">${wish.images.length} 張（可橫滑）</span>` : ''}
               ${wish.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(wish.name)}" onerror="this.src='${defaultPlaceholder}'">`).join('')}
             </div>
           `;
@@ -2768,19 +3314,19 @@
 
             detailsHtml = `
               <div class="edit-mode-form">
-                <label>商品名稱：</label>
+                <label>品名：</label>
                 <input type="text" id="edit-w-name-${wish.id}" value="${escapeHtml(wish.name)}">
 
                 <label>數量：</label>
                 <input type="number" id="edit-w-qty-${wish.id}" value="${qty}" min="1">
 
-                <label>日幣原價 (JPY ¥)：</label>
+                <label>日幣原價 (¥)：</label>
                 <input type="number" id="edit-w-jpy-${wish.id}" value="${wish.jpyPrice || 0}" min="0">
 
-                <label>預估台幣預算 (NTD)：</label>
+                <label>預估台幣 (NTD)：</label>
                 <input type="number" id="edit-w-ntd-${wish.id}" value="${wish.estNtd || 0}" min="0">
 
-                <label>開賣時間 / 蹲點目標：</label>
+                <label>開賣時間：</label>
                 <input type="text" id="edit-w-rel-${wish.id}" value="${escapeHtml(wish.releaseNote || '')}">
 
                 <label>官網商品頁連結：</label>
@@ -2789,26 +3335,26 @@
                 <label>目前圖片（點 ✕ 刪除）：</label>
                 <div class="edit-thumb-list">${thumbsHtml}</div>
 
-                <label>追加官網網址或圖片網址：</label>
+                <label>追加官網抓圖：</label>
                 <div class="url-fetch-row">
                   <input type="text" id="edit-new-url-${wish.id}" placeholder="貼官網商品頁或圖片網址...">
-                  <button type="button" class="btn-fetch-url" onclick="handleFetchUrlInEdit(${wish.id}, this, true)">🔍 抓圖</button>
+                  <button type="button" class="btn-fetch-url" onclick="handleFetchUrlInEdit(${wish.id}, this, true)">🔍 抓取</button>
                 </div>
 
-                <label>或 改從相簿追加相片：</label>
+                <label>追加本機上傳：</label>
                 <input type="file" accept="image/*" multiple onchange="handleAddImageInEdit(${wish.id}, this, true)">
 
-                <label>備註紀錄：</label>
+                <label>備註：</label>
                 <textarea id="edit-w-note-${wish.id}">${escapeHtml(wish.note === '無備註' ? '' : wish.note)}</textarea>
               </div>
             `;
           } else {
-            const jpyText = wish.jpyPrice > 0 ? `¥ ${Number(wish.jpyPrice).toLocaleString()} (JPY)` : '';
+            const jpyText = wish.jpyPrice > 0 ? `¥ ${Number(wish.jpyPrice).toLocaleString()}` : '';
             const ntdText = wish.estNtd > 0 ? `預估 NT$ ${(Number(wish.estNtd) * qty).toLocaleString()}` : '';
             const priceLine = [jpyText, ntdText].filter(Boolean).join(' ｜ ') || '尚未設定價格';
 
             const linkHtml = wish.officialUrl
-              ? `<a href="${escapeHtml(wish.officialUrl)}" target="_blank" rel="noopener noreferrer" class="wish-link-btn">🔗 前往官網商品頁</a>`
+              ? `<a href="${escapeHtml(wish.officialUrl)}" target="_blank" rel="noopener noreferrer" class="wish-link-btn">🔗 官網連結</a>`
               : '';
 
             detailsHtml = `
@@ -2817,7 +3363,10 @@
               </div>
               <div class="item-name">${escapeHtml(wish.name)}<span class="qty-chip">x${qty}</span></div>
               <div class="item-price wish-price">${priceLine}</div>
-              ${linkHtml}
+              <div class="wish-actions-row">
+                ${linkHtml}
+                <button type="button" class="wish-queue-btn" onclick="sendWishToHelper(${wish.id})">🍺 送去小幫手排隊</button>
+              </div>
               <div class="note-container">
                 📝 <strong>備註：</strong>${escapeHtml(wish.note)}
               </div>
@@ -2831,7 +3380,7 @@
               ${detailsHtml}
               <div class="card-actions">
                 <button type="button" class="btn-edit-item" onclick="toggleEditWishItem(${wish.id})">
-                  ${wish.isEditing ? '💾 儲存修改' : '✏️ 編輯內容'}
+                  ${wish.isEditing ? '💾 儲存' : '✏️ 編輯'}
                 </button>
                 <button type="button" class="delete-btn" onclick="deleteWishItem(${wish.id})">刪除</button>
               </div>
@@ -2844,7 +3393,6 @@
         return;
       }
 
-      // 分支 B：渲染「戰利品討伐帳本（全部 / 獨自 / 團體）」
       const friendFilter = document.getElementById('filterFriend').value;
       let count = 0;
       let groupUnpaidTotal = 0;
@@ -2876,14 +3424,14 @@
 
         const batchCheckHtml = isBatchMode ? `
           <button type="button" class="batch-check-overlay ${isChecked ? 'checked' : ''}" onclick="toggleSelectItem(${item.id})">
-            ${isChecked ? '☑ 已選取' : '☐ 選取'}
+            ${isChecked ? '☑ 已選' : '☐ 選取'}
           </button>
         ` : '';
 
         const imgHtml = `
           <div class="image-slider-container">
             ${batchCheckHtml}
-            ${item.images.length > 1 ? `<span class="image-count-badge">共 ${item.images.length} 張 (可橫滑)</span>` : ''}
+            ${item.images.length > 1 ? `<span class="image-count-badge">${item.images.length} 張（可橫滑）</span>` : ''}
             ${item.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(item.name)}" onerror="this.src='${defaultPlaceholder}'">`).join('')}
           </div>
         `;
@@ -2900,7 +3448,7 @@
 
           detailsHtml = `
             <div class="edit-mode-form">
-              <label>討伐類別：</label>
+              <label>類別：</label>
               <select id="edit-cat-${item.id}">
                 <option value="personal" ${!isGroup ? 'selected' : ''}>獨自討伐🗡️</option>
                 <option value="group" ${isGroup ? 'selected' : ''}>團體討伐👥</option>
@@ -2909,54 +3457,54 @@
               <label>數量：</label>
               <input type="number" id="edit-qty-${item.id}" value="${qty}" min="1">
 
-              <label>委託吉友名稱（若是團體）：</label>
+              <label>吉友名字：</label>
               <input type="text" id="edit-friend-${item.id}" list="friendNameHistory" value="${escapeHtml(item.friendName || '')}">
 
-              <label>二補 / 國際運費 (NTD)：</label>
+              <label>二補運費 (NTD)：</label>
               <input type="number" id="edit-extra-${item.id}" value="${extra}" min="0">
 
               <label>收款狀態：</label>
               <select id="edit-money-${item.id}">
-                <option value="unpaid" ${item.moneyStatus === 'unpaid' ? 'selected' : ''}>尚未收款 💸</option>
-                <option value="partial" ${item.moneyStatus === 'partial' ? 'selected' : ''}>已收商品款(待二補) 💳</option>
-                <option value="paid" ${item.moneyStatus === 'paid' ? 'selected' : ''}>款項已全結清 🪙</option>
+                <option value="unpaid" ${item.moneyStatus === 'unpaid' ? 'selected' : ''}>未收款 💸</option>
+                <option value="partial" ${item.moneyStatus === 'partial' ? 'selected' : ''}>待二補 💳</option>
+                <option value="paid" ${item.moneyStatus === 'paid' ? 'selected' : ''}>已結清 🪙</option>
               </select>
 
               <label>交貨狀態：</label>
               <select id="edit-handover-${item.id}">
-                <option value="pending" ${item.handoverStatus !== 'done' ? 'selected' : ''}>待交貨 / 未寄出 📦</option>
-                <option value="done" ${item.handoverStatus === 'done' ? 'selected' : ''}>已交給吉友 🤝</option>
+                <option value="pending" ${item.handoverStatus !== 'done' ? 'selected' : ''}>待交貨 📦</option>
+                <option value="done" ${item.handoverStatus === 'done' ? 'selected' : ''}>已交貨 🤝</option>
               </select>
 
-              <label>商品名稱：</label>
+              <label>品名：</label>
               <input type="text" id="edit-name-${item.id}" value="${escapeHtml(item.name)}">
 
-              <label>商品單價 (NTD)：</label>
+              <label>單價 (NTD)：</label>
               <input type="number" id="edit-price-${item.id}" value="${item.price}" min="0">
 
-              <label>我的付款方式：</label>
+              <label>付款方式：</label>
               <select id="edit-payment-${item.id}">
                 <option value="信用卡" ${item.payment === '信用卡' ? 'selected' : ''}>信用卡</option>
-                <option value="超商取貨付款" ${item.payment === '超商取貨付款' ? 'selected' : ''}>7-11 / 超商取貨付款</option>
+                <option value="超商取貨" ${item.payment === '超商取貨' ? 'selected' : ''}>超商取貨</option>
                 <option value="LINE Pay" ${item.payment === 'LINE Pay' ? 'selected' : ''}>LINE Pay</option>
-                <option value="代購平台代付" ${item.payment === '代購平台代付' ? 'selected' : ''}>代購平台 (比比昂/代購)</option>
-                <option value="討伐報酬金換算" ${item.payment === '討伐報酬金換算' ? 'selected' : ''}>討伐報酬金 ⚔️</option>
+                <option value="代購平台" ${item.payment === '代購平台' ? 'selected' : ''}>代購平台</option>
+                <option value="討伐報酬金 ⚔️" ${item.payment === '討伐報酬金 ⚔️' ? 'selected' : ''}>討伐報酬金 ⚔️</option>
                 <option value="ATM 轉帳" ${item.payment === 'ATM 轉帳' ? 'selected' : ''}>ATM 轉帳</option>
               </select>
 
-              <label>目前圖片（點 ✕ 可釋放相簿空間）：</label>
+              <label>目前圖片（點 ✕ 刪除）：</label>
               <div class="edit-thumb-list">${thumbsHtml}</div>
 
-              <label>追加官網網址或圖片網址（極省空間）：</label>
+              <label>追加官網抓圖：</label>
               <div class="url-fetch-row">
                 <input type="text" id="edit-new-url-${item.id}" placeholder="貼官網商品頁或圖片網址...">
-                <button type="button" class="btn-fetch-url" onclick="handleFetchUrlInEdit(${item.id}, this, false)">🔍 抓圖</button>
+                <button type="button" class="btn-fetch-url" onclick="handleFetchUrlInEdit(${item.id}, this, false)">🔍 抓取</button>
               </div>
 
-              <label>或 改從相簿追加相片：</label>
+              <label>追加本機上傳：</label>
               <input type="file" accept="image/*" multiple onchange="handleAddImageInEdit(${item.id}, this, false)">
 
-              <label>備註紀錄：</label>
+              <label>備註：</label>
               <textarea id="edit-note-${item.id}">${escapeHtml(item.note === '無備註' ? '' : item.note)}</textarea>
             </div>
           `;
@@ -2967,10 +3515,10 @@
           const groupTagHtml = isGroup ? `
             <div class="tag-row">
               <span class="badge-friend">👥 吉友：${escapeHtml(item.friendName || '神秘吉友')}</span>
-              <button type="button" class="badge-pill-btn badge-money ${mStatus}" onclick="cycleMoneyStatus(${item.id})" title="點擊切換收款進度">
+              <button type="button" class="badge-pill-btn badge-money ${mStatus}" onclick="cycleMoneyStatus(${item.id})">
                 ${getMoneyLabel(mStatus)}
               </button>
-              <button type="button" class="badge-pill-btn badge-handover ${hStatus}" onclick="toggleHandoverStatus(${item.id})" title="點擊切換交貨狀態">
+              <button type="button" class="badge-pill-btn badge-handover ${hStatus}" onclick="toggleHandoverStatus(${item.id})">
                 ${hStatus === 'done' ? '🤝 已交貨' : '📦 待交貨'}
               </button>
             </div>
@@ -2978,7 +3526,7 @@
 
           const showBreakdown = qty > 1 || extra > 0;
           const breakdownHtml = showBreakdown
-            ? `<div class="price-breakdown">單價 $${item.price.toLocaleString()} × ${qty}${extra > 0 ? ` ＋ 二補運費 $${extra.toLocaleString()}` : ''}</div>`
+            ? `<div class="price-breakdown">單價 $${item.price.toLocaleString()} × ${qty}${extra > 0 ? ` ＋ 二補 $${extra.toLocaleString()}` : ''}</div>`
             : '';
 
           detailsHtml = `
@@ -3013,7 +3561,7 @@
             ${detailsHtml}
             <div class="card-actions">
               <button type="button" class="btn-edit-item" onclick="toggleEditItem(${item.id})">
-                ${item.isEditing ? '💾 儲存修改' : '✏️ 編輯內容'}
+                ${item.isEditing ? '💾 儲存' : '✏️ 編輯'}
               </button>
               <button type="button" class="delete-btn" onclick="deleteItem(${item.id})">刪除</button>
             </div>
@@ -3028,7 +3576,7 @@
         const who = friendFilter === '全部吉友' ? '全部吉友' : friendFilter;
         document.getElementById('groupDashSummary').innerHTML = `
           <span>對象：<b>${escapeHtml(who)}</b></span>
-          <span>待收款：<span class="unpaid-num">NT$ ${groupUnpaidTotal.toLocaleString()}</span></span>
+          <span>未收款：<span class="unpaid-num">NT$ ${groupUnpaidTotal.toLocaleString()}</span></span>
           <span>已結清：<span class="paid-num">NT$ ${groupPaidTotal.toLocaleString()}</span></span>
         `;
       }
@@ -3040,12 +3588,18 @@
       });
     }
 
-    window.addEventListener('load', () => {
+    window.addEventListener('load', async () => {
       loadSavedBg();
       updateStorageMeter();
       updateFridayCountdown();
       setInterval(updateFridayCountdown, 1000);
       renderItems();
+
+      await processIncomingUrlPayload();
+      const cfg = getGistConfig();
+      if (cfg && cfg.token && cfg.gistId) {
+        pullFromGist(true);
+      }
     });
   </script>
 </body>
