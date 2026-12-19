@@ -1140,8 +1140,32 @@
       font-size: 0.85rem;
       color: #5C4A42;
       margin-top: 4px;
-      line-height: 1.45;
+      line-height: 1.5;
       word-break: break-word;
+    }
+
+    .note-label {
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .note-line {
+      margin-bottom: 4px;
+    }
+
+    .note-bullet-list {
+      margin: 2px 0 0;
+      padding-left: 16px;
+      list-style: disc;
+    }
+
+    .note-bullet-list li {
+      margin-bottom: 5px;
+      line-height: 1.45;
+    }
+
+    .note-bullet-list li:last-child {
+      margin-bottom: 0;
     }
 
     .btn-convert-wish {
@@ -1431,6 +1455,22 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
+    }
+
+    .imp-thumbs-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 2px;
+    }
+
+    .imp-thumbs-strip img {
+      width: 42px;
+      height: 42px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #EADCD2;
     }
 
     .imp-item-top img {
@@ -2296,7 +2336,7 @@
       // 檢查是否已匯入過同一筆訂單編號
       const dupWarnEl = document.getElementById('importDupWarn');
       if (data.orderNo) {
-        const hasDup = items.some(it => String(it.note || '').includes(`#${data.orderNo}`));
+        const hasDup = items.some(it => String(it.note || '').includes(`#${data.orderNo}`) || String(it.name || '').includes(`#${data.orderNo}`));
         dupWarnEl.classList.toggle('show', hasDup);
       } else {
         dupWarnEl.classList.remove('show');
@@ -2313,19 +2353,30 @@
       setSelectIfValid(document.getElementById('impPayment'), data.payment);
       setSelectIfValid(document.getElementById('impStatus'), data.status);
 
-      pendingImportRows = data.items.map(it => ({
-        name: it.name || '未命名商品',
-        jpy: Number(it.jpy) || 0,
-        ntd: Number(it.ntd) || 0,
-        qty: Math.max(1, Number(it.qty) || 1),
-        img: it.img || '',
-        category: it.category === 'group' ? 'group' : 'personal',
-        friendName: it.friendName || '',
-        extraFee: Math.max(0, Number(it.extraFee) || 0),
-        moneyStatus: it.moneyStatus || 'unpaid',
-        handoverStatus: it.handoverStatus || 'pending',
-        note: it.note || ''
-      }));
+      pendingImportRows = data.items.map(it => {
+        const rawImgs = Array.isArray(it.images) && it.images.length > 0
+          ? it.images.map(u => String(u || '').trim()).filter(Boolean)
+          : (it.img ? [String(it.img).trim()] : []);
+        const uniqueImgs = Array.from(new Set(rawImgs));
+        const qtyNum = Math.max(1, Number(it.qty) || 1);
+        const isBundle = !!it.isOrderBundle;
+        return {
+          name: it.name || '未命名商品',
+          jpy: Number(it.jpy) || 0,
+          ntd: Number(it.ntd) || 0,
+          qty: isBundle ? 1 : qtyNum,
+          isOrderBundle: isBundle,
+          pieceCount: isBundle ? Math.max(1, Number(it.pieceCount) || qtyNum) : qtyNum,
+          img: uniqueImgs[0] || '',
+          images: uniqueImgs,
+          category: it.category === 'group' ? 'group' : 'personal',
+          friendName: it.friendName || '',
+          extraFee: Math.max(0, Number(it.extraFee) || 0),
+          moneyStatus: it.moneyStatus || 'unpaid',
+          handoverStatus: it.handoverStatus || 'pending',
+          note: it.note || ''
+        };
+      });
 
       refreshImportPreviewPrices();
       document.getElementById('helperImportModal').classList.add('show');
@@ -2350,17 +2401,22 @@
 
       pendingImportRows.forEach((row, idx) => {
         const estUnit = row.jpy > 0 ? Math.round(row.jpy * rate) : row.ntd;
+        const pieces = row.isOrderBundle ? row.pieceCount : row.qty;
         const lbl = document.getElementById(`imp-price-lbl-${idx}`);
         if (lbl) {
-          lbl.textContent = `${row.jpy > 0 ? `¥${row.jpy.toLocaleString()} ➔ ` : ''}單價 NT$ ${estUnit.toLocaleString()}` +
-            (row.qty > 1 ? `（小計 $${(estUnit * row.qty).toLocaleString()}）` : '');
+          if (row.isOrderBundle) {
+            lbl.textContent = `${row.jpy > 0 ? `¥${row.jpy.toLocaleString()} ➔ ` : ''}總金額 NT$ ${estUnit.toLocaleString()}`;
+          } else {
+            lbl.textContent = `${row.jpy > 0 ? `¥${row.jpy.toLocaleString()} ➔ ` : ''}單價 NT$ ${estUnit.toLocaleString()}` +
+              (row.qty > 1 ? `（小計 $${(estUnit * row.qty).toLocaleString()}）` : '');
+          }
         }
-        totalQty += row.qty;
+        totalQty += pieces;
         if (row.category === 'group') {
-          groupQty += row.qty;
+          groupQty += pieces;
           groupNtd += estUnit * row.qty + row.extraFee;
         } else {
-          personalQty += row.qty;
+          personalQty += pieces;
         }
       });
 
@@ -2393,6 +2449,18 @@
         const isGroup = row.category === 'group';
         const estUnit = row.jpy > 0 ? Math.round(row.jpy * rate) : row.ntd;
         const imgSrc = row.img || defaultPlaceholder;
+        const multiStripHtml = row.images && row.images.length > 1
+          ? `<div class="imp-thumbs-strip">${row.images.map(u => `<img src="${escapeHtml(u)}" onerror="this.onerror=null;this.src=defaultPlaceholder">`).join('')}</div>`
+          : '';
+        const imgCountBadge = row.images && row.images.length > 1
+          ? `共 ${row.images.length} 張圖片`
+          : '';
+        const titleDisplay = row.isOrderBundle
+          ? escapeHtml(row.name)
+          : `${escapeHtml(row.name)} x${row.qty}`;
+        const priceDisplay = row.isOrderBundle
+          ? `${row.jpy > 0 ? `¥${row.jpy.toLocaleString()} ➔ ` : ''}總金額 NT$ ${estUnit.toLocaleString()}`
+          : `${row.jpy > 0 ? `¥${row.jpy.toLocaleString()} ➔ ` : ''}單價 NT$ ${estUnit.toLocaleString()}${row.qty > 1 ? `（小計 $${(estUnit * row.qty).toLocaleString()}）` : ''}`;
         const chipsHtml = allFriends.map(fn =>
           `<button type="button" class="friend-chip-btn" data-idx="${idx}" data-name="${escapeHtml(fn)}" onclick="setImportRowFriend(Number(this.dataset.idx), this.dataset.name)">👤 ${escapeHtml(fn)}</button>`
         ).join('');
@@ -2402,12 +2470,12 @@
             <div class="imp-item-top">
               <img src="${escapeHtml(imgSrc)}" onerror="this.onerror=null;this.src=defaultPlaceholder">
               <div class="import-row-info">
-                <div class="import-row-title">${escapeHtml(row.name)} x${row.qty}</div>
-                <div class="import-row-sub" id="imp-price-lbl-${idx}">
-                  ${row.jpy > 0 ? `¥${row.jpy.toLocaleString()} ➔ ` : ''}單價 NT$ ${estUnit.toLocaleString()}${row.qty > 1 ? `（小計 $${(estUnit * row.qty).toLocaleString()}）` : ''}
-                </div>
+                <div class="import-row-title">${titleDisplay}</div>
+                <div class="import-row-sub" id="imp-price-lbl-${idx}">${priceDisplay}</div>
+                ${imgCountBadge ? `<div class="import-row-sub" style="color:var(--edamame-green);">${imgCountBadge}</div>` : ''}
               </div>
             </div>
+            ${multiStripHtml}
 
             <div class="imp-cat-toggle">
               <button type="button" class="imp-cat-btn ${!isGroup ? 'active-personal' : ''}" onclick="setImportRowCategory(${idx}, 'personal')">🗡️ 獨自討伐</button>
@@ -2464,15 +2532,34 @@
         }
 
         const ntdPrice = row.jpy > 0 ? Math.round(row.jpy * rate) : row.ntd;
-        const noteParts = [];
-        noteParts.push(orderNo ? `${srcTag} #${orderNo}` : srcTag);
-        if (row.jpy > 0) noteParts.push(`原價 ¥${row.jpy.toLocaleString()} (匯率 ${rate})`);
-        if (row.note) noteParts.push(row.note);
+        const hasBulletNote = row.isOrderBundle || /(^|\n)\s*[•・\-]\s/.test(row.note || '');
+        const metaLineParts = [];
+        if (!row.isOrderBundle || (orderNo && !String(row.name || '').includes(`#${orderNo}`))) {
+          metaLineParts.push(orderNo ? `${srcTag} #${orderNo}` : srcTag);
+        }
+        if (row.jpy > 0) metaLineParts.push(`原價 ¥${row.jpy.toLocaleString()}（匯率 ${rate}）`);
+
+        let finalNote = '';
+        if (hasBulletNote) {
+          const cleanBody = String(row.note || '').trim();
+          finalNote = metaLineParts.length > 0
+            ? (cleanBody ? `${metaLineParts.join('｜')}\n${cleanBody}` : metaLineParts.join('｜'))
+            : cleanBody;
+        } else {
+          if (row.note) metaLineParts.push(row.note);
+          finalNote = metaLineParts.join('｜');
+        }
+
+        const savedImgs = row.images && row.images.length > 0
+          ? [...row.images]
+          : (row.img ? [row.img] : [defaultPlaceholder]);
 
         items.unshift({
           id: Date.now() + idx,
           category: isGroup ? 'group' : 'personal',
-          quantity: row.qty,
+          quantity: row.isOrderBundle ? 1 : row.qty,
+          isOrderBundle: !!row.isOrderBundle,
+          pieceCount: row.isOrderBundle ? row.pieceCount : row.qty,
           friendName: isGroup ? (cleanFriend || '神秘吉友') : '',
           extraFee: isGroup ? row.extraFee : 0,
           moneyStatus: isGroup ? row.moneyStatus : 'paid',
@@ -2481,8 +2568,8 @@
           price: ntdPrice,
           payment: payment,
           status: status,
-          images: row.img ? [row.img] : [defaultPlaceholder],
-          note: noteParts.join('｜'),
+          images: savedImgs,
+          note: finalNote || '無備註',
           isEditing: false,
           date: orderDate
         });
@@ -3269,7 +3356,12 @@
 
         const catVal = document.getElementById(`edit-cat-${id}`).value;
         item.category = catVal;
-        item.quantity = qtyVal;
+        if (item.isOrderBundle) {
+          item.quantity = 1;
+          item.pieceCount = qtyVal;
+        } else {
+          item.quantity = qtyVal;
+        }
 
         if (catVal === 'group') {
           const editedFriend = document.getElementById(`edit-friend-${id}`).value.trim();
@@ -3513,10 +3605,20 @@
       }
     }
 
+    function getItemPieceCount(item) {
+      if (item.isOrderBundle) {
+        return Math.max(1, Number(item.pieceCount) || 1);
+      }
+      return Math.max(1, Number(item.quantity) || 1);
+    }
+
     function getItemTotal(item) {
-      const qty = Math.max(1, Number(item.quantity) || 1);
       const unitPrice = Number(item.price) || 0;
       const extra = item.category === 'group' ? (Number(item.extraFee) || 0) : 0;
+      if (item.isOrderBundle) {
+        return unitPrice + extra;
+      }
+      const qty = Math.max(1, Number(item.quantity) || 1);
       return unitPrice * qty + extra;
     }
 
@@ -3557,7 +3659,7 @@
       let totalUnpaid = 0;
 
       const lines = targetItems.map((item, idx) => {
-        const qty = Math.max(1, Number(item.quantity) || 1);
+        const pieces = getItemPieceCount(item);
         const extra = Number(item.extraFee) || 0;
         const subTotal = getItemTotal(item);
         totalAll += subTotal;
@@ -3568,7 +3670,11 @@
         const friendPrefix = selectedFriend === '全部吉友' ? `[${item.friendName}] ` : '';
         const extraStr = extra > 0 ? ` + 二補NT$${extra}` : '';
         const moneyText = getMoneyLabel(item.moneyStatus);
-        return `${idx + 1}. ${friendPrefix}${item.name} x${qty}\n   金額：NT$${subTotal.toLocaleString()} (單價$${item.price}${extraStr})\n   狀態：${item.status} ｜ ${moneyText}`;
+        if (item.isOrderBundle) {
+          const detailLines = String(item.note || '').split('\n').filter(l => /^\s*[•・\-]\s/.test(l)).map(l => `   ${l.trim()}`).join('\n');
+          return `${idx + 1}. ${friendPrefix}${item.name}${detailLines ? '\n' + detailLines : ''}\n   金額：NT$${subTotal.toLocaleString()} (商品$${item.price}${extraStr})\n   狀態：${item.status} ｜ ${moneyText}`;
+        }
+        return `${idx + 1}. ${friendPrefix}${item.name} x${pieces}\n   金額：NT$${subTotal.toLocaleString()} (單價$${item.price}${extraStr})\n   狀態：${item.status} ｜ ${moneyText}`;
       });
 
       const summaryText = [
@@ -3576,7 +3682,7 @@
         '------------------------',
         ...lines,
         '------------------------',
-        `📦 總計件數：${targetItems.reduce((acc, cur) => acc + (Number(cur.quantity) || 1), 0)} 件`,
+        `📦 總計件數：${targetItems.reduce((acc, cur) => acc + getItemPieceCount(cur), 0)} 件`,
         `💰 總金額：NT$ ${totalAll.toLocaleString()}`,
         `💸 待結清金額：NT$ ${totalUnpaid.toLocaleString()}`
       ].join('\n');
@@ -3719,9 +3825,7 @@
                 ${linkHtml}
                 <button type="button" class="wish-queue-btn" onclick="sendWishToHelper(${wish.id})">🍺 送去小幫手排隊</button>
               </div>
-              <div class="note-container">
-                📝 <strong>備註：</strong>${escapeHtml(wish.note)}
-              </div>
+              ${renderNoteContainer(wish.note)}
               <button type="button" class="btn-convert-wish" onclick="openConvertModal(${wish.id})">⚔️ 轉入討伐帳本</button>
             `;
           }
@@ -3751,8 +3855,10 @@
       let groupPaidTotal = 0;
 
       visibleList.forEach(item => {
+        const isBundle = !!item.isOrderBundle;
         const qty = Math.max(1, Number(item.quantity) || 1);
-        count += qty;
+        const pieces = getItemPieceCount(item);
+        count += pieces;
 
         if (!item.images || item.images.length === 0) {
           item.images = item.image ? [item.image] : [defaultPlaceholder];
@@ -3808,8 +3914,8 @@
                 <option value="group" ${isGroup ? 'selected' : ''}>團體討伐👥</option>
               </select>
 
-              <label>數量：</label>
-              <input type="number" id="edit-qty-${item.id}" value="${qty}" min="1">
+              <label>${isBundle ? '總件數：' : '數量：'}</label>
+              <input type="number" id="edit-qty-${item.id}" value="${pieces}" min="1">
 
               <label>吉友名字：</label>
               <input type="text" id="edit-friend-${item.id}" list="friendNameHistory" value="${escapeHtml(item.friendName || '')}">
@@ -3834,7 +3940,7 @@
               <label>品名：</label>
               <input type="text" id="edit-name-${item.id}" value="${escapeHtml(item.name)}">
 
-              <label>單價 (NTD)：</label>
+              <label>${isBundle ? '商品總額 (NTD)：' : '單價 (NTD)：'}</label>
               <input type="number" id="edit-price-${item.id}" value="${item.price}" min="0">
 
               <label>付款方式：</label>
@@ -3879,14 +3985,13 @@
             </div>
           ` : '';
 
-          const showBreakdown = qty > 1 || extra > 0;
-          const breakdownHtml = showBreakdown
-            ? `<div class="price-breakdown">單價 $${item.price.toLocaleString()} × ${qty}${extra > 0 ? ` ＋ 二補 $${extra.toLocaleString()}` : ''}</div>`
-            : '';
+          const breakdownHtml = isBundle
+            ? (isGroup && extra > 0 ? `<div class="price-breakdown">商品 $${item.price.toLocaleString()} ＋ 二補 $${extra.toLocaleString()}</div>` : '')
+            : ((qty > 1 || extra > 0) ? `<div class="price-breakdown">單價 $${item.price.toLocaleString()} × ${qty}${extra > 0 ? ` ＋ 二補 $${extra.toLocaleString()}` : ''}</div>` : '');
 
           detailsHtml = `
             ${groupTagHtml}
-            <div class="item-name">${escapeHtml(item.name)}<span class="qty-chip">x${qty}</span></div>
+            <div class="item-name">${escapeHtml(item.name)}${isBundle ? '' : `<span class="qty-chip">x${qty}</span>`}</div>
             <div>
               <div class="item-price">NT$ ${totalItemPrice.toLocaleString()}</div>
               ${breakdownHtml}
@@ -3904,9 +4009,7 @@
               </select>
             </div>
 
-            <div class="note-container">
-              📝 <strong>備註：</strong>${escapeHtml(item.note)}
-            </div>
+            ${renderNoteContainer(item.note)}
           `;
         }
 
@@ -3941,6 +4044,45 @@
       return String(text || '').replace(/[&<>"']/g, function(m) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
       });
+    }
+
+    function renderNoteContainer(rawNote) {
+      const text = String(rawNote || '').trim();
+      if (!text) {
+        return '<div class="note-container">📝 <strong>備註：</strong>無備註</div>';
+      }
+      // 兼容舊版匯入（以「 • 」接在同一行的明細），自動切分成清楚的條列項目
+      const normalized = text
+        .replace(/\s*｜\s*明細\s*#[^\n•]+/g, '')
+        .replace(/\s+•\s+/g, '\n• ');
+
+      const lines = normalized.split('\n').map(l => l.trim()).filter(Boolean);
+      const hasBullets = lines.some(l => /^[•・\-]\s*/.test(l));
+
+      if (!hasBullets && lines.length <= 1) {
+        return `<div class="note-container">📝 <strong>備註：</strong>${escapeHtml(lines[0])}</div>`;
+      }
+
+      let bodyHtml = '';
+      let bullets = [];
+      const flushBullets = () => {
+        if (bullets.length > 0) {
+          bodyHtml += `<ul class="note-bullet-list">${bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`;
+          bullets = [];
+        }
+      };
+
+      lines.forEach(line => {
+        if (/^[•・\-]\s*/.test(line)) {
+          bullets.push(line.replace(/^[•・\-]\s*/, ''));
+        } else {
+          flushBullets();
+          bodyHtml += `<div class="note-line">${escapeHtml(line)}</div>`;
+        }
+      });
+      flushBullets();
+
+      return `<div class="note-container"><div class="note-label">📝 備註：</div>${bodyHtml}</div>`;
     }
 
     window.addEventListener('load', async () => {
