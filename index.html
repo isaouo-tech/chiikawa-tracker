@@ -1323,7 +1323,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 220px;
+      max-height: 300px;
       overflow-y: auto;
       background: #FAF4EF;
       padding: 10px;
@@ -1380,6 +1380,118 @@
       white-space: pre-line;
     }
 
+    /* 匯入彈窗逐筆代購與訂單資訊樣式 */
+    .imp-top-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .imp-order-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--marron-dark);
+      background: #FAF0DC;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .imp-order-meta:empty { display: none; }
+
+    .imp-warn-banner {
+      display: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #E65100;
+      background: #FFF3E0;
+      border: 1.5px solid #FFB74D;
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+
+    .imp-warn-banner.show { display: block; }
+
+    .imp-item-card {
+      background: #FFF;
+      border: 1.5px solid #EADCD2;
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .imp-item-card.is-group {
+      border-color: #B39DDB;
+      background: #FCFAFF;
+    }
+
+    .imp-item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .imp-item-top img {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .imp-cat-toggle {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .imp-cat-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      background: #FFF;
+      color: var(--marron-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .imp-cat-btn.active-personal {
+      background: var(--marron-brown);
+      border-color: var(--marron-brown);
+      color: #FFF;
+    }
+
+    .imp-cat-btn.active-group {
+      background: var(--group-tag-color);
+      border-color: var(--group-tag-color);
+      color: #FFF;
+    }
+
+    .imp-group-sub {
+      background: #F6F1FC;
+      border: 1.5px dashed #B39DDB;
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .imp-group-sub input,
+    .imp-group-sub select {
+      padding: 6px 8px;
+      border: 1.5px solid #B39DDB;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #FFF;
+      color: var(--primary-text);
+      outline: none;
+    }
+
     @media (max-width: 600px) {
       body {
         padding: 16px 10px 40px;
@@ -1391,6 +1503,12 @@
         grid-template-columns: 1fr;
         gap: 10px;
         width: 100%;
+      }
+      .imp-top-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .imp-top-grid .form-group:first-child {
+        grid-column: 1 / -1;
       }
       .group-fields,
       .wishlist-fields {
@@ -1695,45 +1813,19 @@
     </div>
   </div>
 
-  <!-- 小幫手戰利品匯入確認彈窗 -->
+  <!-- 小幫手戰利品匯入確認彈窗（支援逐筆設定代購與匯率記憶） -->
   <div id="helperImportModal" class="modal-backdrop">
-    <div class="modal-card">
-      <h3>🛒 匯入小幫手戰利品</h3>
+    <div class="modal-card" style="max-width: 540px;">
+      <h3>🛒 匯入小幫手／訂單明細</h3>
       <div id="importSourceLabel" style="font-size:0.82rem; font-weight:700; color:var(--edamame-green);"></div>
+      <div id="importOrderMeta" class="imp-order-meta"></div>
+      <div id="importDupWarn" class="imp-warn-banner">⚠️ 帳本中已存在相同訂單編號的紀錄，請確認是否重複匯入。</div>
 
-      <div id="importPreviewList" class="import-preview-list"></div>
-
-      <div class="form-grid" style="grid-template-columns: repeat(2, 1fr); gap: 10px;">
+      <div class="imp-top-grid">
         <div class="form-group">
           <label>日幣匯率</label>
-          <input type="number" id="impJpyRate" step="0.001" value="0.215" oninput="refreshImportPreviewPrices()">
+          <input type="number" id="impJpyRate" step="0.001" value="0.215" oninput="handleImpRateChange()">
         </div>
-        <div class="form-group">
-          <label>類別</label>
-          <select id="impCategory" onchange="toggleImportGroupFields()">
-            <option value="personal">獨自討伐🗡️</option>
-            <option value="group">團體討伐👥</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="impGroupBox" style="display:none; flex-direction:column; gap:10px; background:#F6F1FC; padding:12px; border-radius:12px; border:1.5px dashed #B39DDB;">
-        <div class="form-group">
-          <label>吉友名字 *</label>
-          <input type="text" id="impFriendName" list="friendNameHistory" placeholder="例：凱煎✨ / 小八貓">
-          <div id="impFriendQuickChips" class="friend-quick-chips"></div>
-        </div>
-        <div class="form-group">
-          <label>收款狀態</label>
-          <select id="impMoneyStatus">
-            <option value="unpaid">未收款 💸</option>
-            <option value="partial">待二補 💳</option>
-            <option value="paid">已結清 🪙</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-grid" style="grid-template-columns: repeat(2, 1fr); gap: 10px;">
         <div class="form-group">
           <label>付款方式</label>
           <select id="impPayment">
@@ -1754,6 +1846,9 @@
           </select>
         </div>
       </div>
+
+      <div id="importPreviewList" class="import-preview-list"></div>
+      <div id="importSummaryBar" style="font-size:0.8rem; font-weight:800; color:var(--marron-brown); text-align:center;"></div>
 
       <div class="modal-actions">
         <button type="button" style="background:#EEE; color:#555;" onclick="closeHelperImportModal()">取消</button>
@@ -1798,6 +1893,7 @@
     const STORAGE_KEY = 'chiikawatan_items_data';
     const WISHLIST_KEY = 'chiikawatan_wishlist_data';
     const SAVED_FRIENDS_KEY = 'chiikawatan_saved_friends';
+    const JPY_RATE_KEY = 'chiikawatan_jpy_rate';
     const BG_STORAGE_KEY = 'chiikawatan_custom_bg';
     const GIST_CFG_KEY = 'chiikawatan_gist_config';
     const LOCAL_UPDATED_KEY = 'chiikawatan_local_updated_at';
@@ -1834,6 +1930,7 @@
     let lastFetchedProductPageUrl = '';
     let convertingWishId = null;
     let pendingHelperImportData = null;
+    let pendingImportRows = [];
     let syncPushTimer = null;
 
     function utf8ToB64(str) {
@@ -2173,92 +2270,228 @@
       }
     }
 
+    function getImportSourceName(src) {
+      if (src === 'pocket') return '手遊周邊商店 (Chiikawa Pocket)';
+      if (src === 'mogumogu') return 'ちいかわもぐもぐ本舖';
+      return '吉伊卡哇官網 (Chiikawa Market)';
+    }
+
+    function setSelectIfValid(selectEl, value) {
+      if (!selectEl || !value) return;
+      if (Array.from(selectEl.options).some(opt => opt.value === value)) {
+        selectEl.value = value;
+      }
+    }
+
     function openHelperImportModal(data) {
       syncFriendLists();
-      const srcName = data.source === 'pocket' ? '吉伊卡哇手遊周邊商店' : '吉伊卡哇官網 (Chiikawa Market)';
+      const srcName = getImportSourceName(data.source);
       document.getElementById('importSourceLabel').textContent = `來源：${srcName}（共 ${data.items.length} 項）`;
-      document.getElementById('impCategory').value = 'personal';
-      document.getElementById('impFriendName').value = '';
-      document.getElementById('impMoneyStatus').value = 'unpaid';
-      toggleImportGroupFields();
+
+      const metaParts = [];
+      if (data.orderNo) metaParts.push(`訂單編號：#${data.orderNo}`);
+      if (data.orderDate) metaParts.push(`日期：${data.orderDate}`);
+      document.getElementById('importOrderMeta').textContent = metaParts.join(' ｜ ');
+
+      // 檢查是否已匯入過同一筆訂單編號
+      const dupWarnEl = document.getElementById('importDupWarn');
+      if (data.orderNo) {
+        const hasDup = items.some(it => String(it.note || '').includes(`#${data.orderNo}`));
+        dupWarnEl.classList.toggle('show', hasDup);
+      } else {
+        dupWarnEl.classList.remove('show');
+      }
+
+      // 匯率優先順序：腳本傳入 > 本機記憶 > 預設 0.215
+      const savedRate = parseFloat(localStorage.getItem(JPY_RATE_KEY));
+      const initialRate = Number(data.rate) > 0
+        ? Number(data.rate)
+        : ((!isNaN(savedRate) && savedRate > 0) ? savedRate : DEFAULT_JPY_RATE);
+      document.getElementById('impJpyRate').value = initialRate;
+      localStorage.setItem(JPY_RATE_KEY, String(initialRate));
+
+      setSelectIfValid(document.getElementById('impPayment'), data.payment);
+      setSelectIfValid(document.getElementById('impStatus'), data.status);
+
+      pendingImportRows = data.items.map(it => ({
+        name: it.name || '未命名商品',
+        jpy: Number(it.jpy) || 0,
+        ntd: Number(it.ntd) || 0,
+        qty: Math.max(1, Number(it.qty) || 1),
+        img: it.img || '',
+        category: it.category === 'group' ? 'group' : 'personal',
+        friendName: it.friendName || '',
+        extraFee: Math.max(0, Number(it.extraFee) || 0),
+        moneyStatus: it.moneyStatus || 'unpaid',
+        handoverStatus: it.handoverStatus || 'pending',
+        note: it.note || ''
+      }));
+
       refreshImportPreviewPrices();
       document.getElementById('helperImportModal').classList.add('show');
     }
 
     function closeHelperImportModal() {
       pendingHelperImportData = null;
+      pendingImportRows = [];
       document.getElementById('helperImportModal').classList.remove('show');
     }
 
-    function toggleImportGroupFields() {
-      const cat = document.getElementById('impCategory').value;
-      document.getElementById('impGroupBox').style.display = cat === 'group' ? 'flex' : 'none';
+    function handleImpRateChange() {
+      const rate = parseFloat(document.getElementById('impJpyRate').value);
+      if (isNaN(rate) || rate <= 0) return;
+      localStorage.setItem(JPY_RATE_KEY, String(rate));
+      updateImportLiveLabels();
+    }
+
+    function updateImportLiveLabels() {
+      const rate = parseFloat(document.getElementById('impJpyRate').value) || DEFAULT_JPY_RATE;
+      let totalQty = 0, personalQty = 0, groupQty = 0, groupNtd = 0;
+
+      pendingImportRows.forEach((row, idx) => {
+        const estUnit = row.jpy > 0 ? Math.round(row.jpy * rate) : row.ntd;
+        const lbl = document.getElementById(`imp-price-lbl-${idx}`);
+        if (lbl) {
+          lbl.textContent = `${row.jpy > 0 ? `¥${row.jpy.toLocaleString()} ➔ ` : ''}單價 NT$ ${estUnit.toLocaleString()}` +
+            (row.qty > 1 ? `（小計 $${(estUnit * row.qty).toLocaleString()}）` : '');
+        }
+        totalQty += row.qty;
+        if (row.category === 'group') {
+          groupQty += row.qty;
+          groupNtd += estUnit * row.qty + row.extraFee;
+        } else {
+          personalQty += row.qty;
+        }
+      });
+
+      const sumEl = document.getElementById('importSummaryBar');
+      if (sumEl) {
+        sumEl.textContent = `共 ${totalQty} 件｜獨自 ${personalQty}・代購 ${groupQty}` +
+          (groupQty > 0 ? `（代購金額約 NT$ ${groupNtd.toLocaleString()}）` : '');
+      }
+    }
+
+    function setImportRowCategory(idx, cat) {
+      if (!pendingImportRows[idx]) return;
+      pendingImportRows[idx].category = cat;
+      refreshImportPreviewPrices();
+    }
+
+    function setImportRowFriend(idx, name) {
+      if (!pendingImportRows[idx]) return;
+      pendingImportRows[idx].friendName = name;
+      const el = document.getElementById(`imp-friend-input-${idx}`);
+      if (el) el.value = name;
     }
 
     function refreshImportPreviewPrices() {
-      if (!pendingHelperImportData) return;
       const rate = parseFloat(document.getElementById('impJpyRate').value) || DEFAULT_JPY_RATE;
+      const allFriends = getAllKnownFriends();
       const listEl = document.getElementById('importPreviewList');
-      listEl.innerHTML = pendingHelperImportData.items.map(it => {
-        const jpy = Number(it.jpy) || 0;
-        const qty = Math.max(1, Number(it.qty) || 1);
-        const estNtd = jpy > 0 ? Math.round(jpy * rate) : (Number(it.ntd) || 0);
-        const imgSrc = it.img || defaultPlaceholder;
+
+      listEl.innerHTML = pendingImportRows.map((row, idx) => {
+        const isGroup = row.category === 'group';
+        const estUnit = row.jpy > 0 ? Math.round(row.jpy * rate) : row.ntd;
+        const imgSrc = row.img || defaultPlaceholder;
+        const chipsHtml = allFriends.map(fn =>
+          `<button type="button" class="friend-chip-btn" data-idx="${idx}" data-name="${escapeHtml(fn)}" onclick="setImportRowFriend(Number(this.dataset.idx), this.dataset.name)">👤 ${escapeHtml(fn)}</button>`
+        ).join('');
+
         return `
-          <div class="import-row">
-            <img src="${escapeHtml(imgSrc)}" onerror="this.src='${defaultPlaceholder}'">
-            <div class="import-row-info">
-              <div class="import-row-title">${escapeHtml(it.name)} x${qty}</div>
-              <div class="import-row-sub">${jpy > 0 ? `¥${jpy.toLocaleString()} ➔ ` : ''}單價 NT$ ${estNtd.toLocaleString()}</div>
+          <div class="imp-item-card ${isGroup ? 'is-group' : ''}">
+            <div class="imp-item-top">
+              <img src="${escapeHtml(imgSrc)}" onerror="this.onerror=null;this.src=defaultPlaceholder">
+              <div class="import-row-info">
+                <div class="import-row-title">${escapeHtml(row.name)} x${row.qty}</div>
+                <div class="import-row-sub" id="imp-price-lbl-${idx}">
+                  ${row.jpy > 0 ? `¥${row.jpy.toLocaleString()} ➔ ` : ''}單價 NT$ ${estUnit.toLocaleString()}${row.qty > 1 ? `（小計 $${(estUnit * row.qty).toLocaleString()}）` : ''}
+                </div>
+              </div>
             </div>
+
+            <div class="imp-cat-toggle">
+              <button type="button" class="imp-cat-btn ${!isGroup ? 'active-personal' : ''}" onclick="setImportRowCategory(${idx}, 'personal')">🗡️ 獨自討伐</button>
+              <button type="button" class="imp-cat-btn ${isGroup ? 'active-group' : ''}" onclick="setImportRowCategory(${idx}, 'group')">👥 團體代購</button>
+            </div>
+
+            ${isGroup ? `
+              <div class="imp-group-sub">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input type="text" id="imp-friend-input-${idx}" value="${escapeHtml(row.friendName)}" placeholder="吉友名字 *" style="flex:1;min-width:110px;" oninput="pendingImportRows[${idx}].friendName = this.value">
+                  <input type="number" value="${row.extraFee}" min="0" placeholder="二補運費" style="width:76px;" oninput="pendingImportRows[${idx}].extraFee = Math.max(0, Number(this.value) || 0); updateImportLiveLabels()">
+                </div>
+                ${chipsHtml ? `<div class="friend-quick-chips">${chipsHtml}</div>` : ''}
+                <div style="display:flex;gap:6px;">
+                  <select style="flex:1;" onchange="pendingImportRows[${idx}].moneyStatus = this.value">
+                    <option value="unpaid" ${row.moneyStatus === 'unpaid' ? 'selected' : ''}>未收款 💸</option>
+                    <option value="partial" ${row.moneyStatus === 'partial' ? 'selected' : ''}>待二補 💳</option>
+                    <option value="paid" ${row.moneyStatus === 'paid' ? 'selected' : ''}>已結清 🪙</option>
+                  </select>
+                  <select style="flex:1;" onchange="pendingImportRows[${idx}].handoverStatus = this.value">
+                    <option value="pending" ${row.handoverStatus !== 'done' ? 'selected' : ''}>待交貨 📦</option>
+                    <option value="done" ${row.handoverStatus === 'done' ? 'selected' : ''}>已交貨 🤝</option>
+                  </select>
+                </div>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
+
+      updateImportLiveLabels();
     }
 
     function confirmHelperImport() {
-      if (!pendingHelperImportData) return;
+      if (!pendingHelperImportData || pendingImportRows.length === 0) return;
       const rate = parseFloat(document.getElementById('impJpyRate').value) || DEFAULT_JPY_RATE;
-      const cat = document.getElementById('impCategory').value;
-      const friendName = document.getElementById('impFriendName').value.trim();
-      const moneyStatus = document.getElementById('impMoneyStatus').value;
+      localStorage.setItem(JPY_RATE_KEY, String(rate));
+
       const payment = document.getElementById('impPayment').value;
       const status = document.getElementById('impStatus').value;
-      const todayStr = new Date().toLocaleDateString();
+      const orderNo = pendingHelperImportData.orderNo || '';
+      const orderDate = pendingHelperImportData.orderDate || new Date().toLocaleDateString();
+      const srcTag = pendingHelperImportData.source === 'pocket'
+        ? '手遊訂單'
+        : pendingHelperImportData.source === 'mogumogu'
+          ? '本舖訂單'
+          : '官網訂單';
 
-      if (cat === 'group') {
-        rememberFriendName(friendName);
-      }
+      pendingImportRows.forEach((row, idx) => {
+        const isGroup = row.category === 'group';
+        const cleanFriend = row.friendName.trim();
+        if (isGroup && cleanFriend) {
+          rememberFriendName(cleanFriend);
+        }
 
-      pendingHelperImportData.items.forEach((it, idx) => {
-        const jpy = Number(it.jpy) || 0;
-        const qty = Math.max(1, Number(it.qty) || 1);
-        const ntdPrice = jpy > 0 ? Math.round(jpy * rate) : (Number(it.ntd) || 0);
-        const noteText = jpy > 0 ? `小幫手匯入（原價 ¥${jpy.toLocaleString()}）` : '小幫手匯入';
+        const ntdPrice = row.jpy > 0 ? Math.round(row.jpy * rate) : row.ntd;
+        const noteParts = [];
+        noteParts.push(orderNo ? `${srcTag} #${orderNo}` : srcTag);
+        if (row.jpy > 0) noteParts.push(`原價 ¥${row.jpy.toLocaleString()} (匯率 ${rate})`);
+        if (row.note) noteParts.push(row.note);
 
         items.unshift({
           id: Date.now() + idx,
-          category: cat,
-          quantity: qty,
-          friendName: cat === 'group' ? (friendName || '神秘吉友') : '',
-          extraFee: 0,
-          moneyStatus: cat === 'group' ? moneyStatus : 'paid',
-          handoverStatus: cat === 'group' ? 'pending' : 'done',
-          name: it.name || '未命名商品',
+          category: isGroup ? 'group' : 'personal',
+          quantity: row.qty,
+          friendName: isGroup ? (cleanFriend || '神秘吉友') : '',
+          extraFee: isGroup ? row.extraFee : 0,
+          moneyStatus: isGroup ? row.moneyStatus : 'paid',
+          handoverStatus: isGroup ? row.handoverStatus : 'done',
+          name: row.name,
           price: ntdPrice,
           payment: payment,
           status: status,
-          images: it.img ? [it.img] : [defaultPlaceholder],
-          note: noteText,
+          images: row.img ? [row.img] : [defaultPlaceholder],
+          note: noteParts.join('｜'),
           isEditing: false,
-          date: todayStr
+          date: orderDate
         });
       });
 
-      const importedCount = pendingHelperImportData.items.length;
+      const importedCount = pendingImportRows.length;
       closeHelperImportModal();
       saveAndRender();
-      alert(`🎉 已成功匯入 ${importedCount} 筆戰利品！`);
+      alert(`🎉 已成功匯入 ${importedCount} 筆紀錄！`);
     }
 
     function sendWishToHelper(id) {
@@ -2323,7 +2556,9 @@
       const jpy = parseFloat(document.getElementById('wishJpyPrice').value);
       const ntdInput = document.getElementById('wishEstNtd');
       if (!isNaN(jpy) && jpy > 0) {
-        ntdInput.value = Math.round(jpy * DEFAULT_JPY_RATE);
+        const savedRate = parseFloat(localStorage.getItem(JPY_RATE_KEY));
+        const rate = (!isNaN(savedRate) && savedRate > 0) ? savedRate : DEFAULT_JPY_RATE;
+        ntdInput.value = Math.round(jpy * rate);
       } else {
         ntdInput.value = '';
       }
@@ -3135,11 +3370,14 @@
       convertingWishId = id;
       syncFriendLists();
 
+      const savedRate = parseFloat(localStorage.getItem(JPY_RATE_KEY));
+      const rate = (!isNaN(savedRate) && savedRate > 0) ? savedRate : DEFAULT_JPY_RATE;
+
       document.getElementById('convertItemTitle').textContent = `${wish.name} (x${wish.quantity || 1})`;
       document.getElementById('convCategory').value = 'personal';
       document.getElementById('convFriendName').value = '';
       document.getElementById('convMoneyStatus').value = 'unpaid';
-      document.getElementById('convPrice').value = wish.estNtd || Math.round((wish.jpyPrice || 0) * DEFAULT_JPY_RATE) || 0;
+      document.getElementById('convPrice').value = wish.estNtd || Math.round((wish.jpyPrice || 0) * rate) || 0;
       toggleConvertGroupFields();
 
       document.getElementById('convertModal').classList.add('show');
@@ -3248,14 +3486,13 @@
       }
 
       // 同步更新各處的常用吉友快速點選標籤（手機版直接點選免打字）
-      ['friendQuickChips', 'impFriendQuickChips', 'convFriendQuickChips'].forEach(chipBoxId => {
+      const targetMap = {
+        friendQuickChips: 'itemFriendName',
+        convFriendQuickChips: 'convFriendName'
+      };
+      Object.keys(targetMap).forEach(chipBoxId => {
         const box = document.getElementById(chipBoxId);
         if (box) {
-          const targetMap = {
-            friendQuickChips: 'itemFriendName',
-            impFriendQuickChips: 'impFriendName',
-            convFriendQuickChips: 'convFriendName'
-          };
           box.innerHTML = buildFriendChipsHtml(targetMap[chipBoxId], friendList);
         }
       });
@@ -3413,7 +3650,7 @@
             <div class="image-slider-container">
               ${batchCheckHtml}
               ${wish.images.length > 1 ? `<span class="image-count-badge">${wish.images.length} 張（可橫滑）</span>` : ''}
-              ${wish.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(wish.name)}" onerror="this.src='${defaultPlaceholder}'">`).join('')}
+              ${wish.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(wish.name)}" onerror="this.onerror=null;this.src=defaultPlaceholder">`).join('')}
             </div>
           `;
 
@@ -3547,7 +3784,7 @@
           <div class="image-slider-container">
             ${batchCheckHtml}
             ${item.images.length > 1 ? `<span class="image-count-badge">${item.images.length} 張（可橫滑）</span>` : ''}
-            ${item.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(item.name)}" onerror="this.src='${defaultPlaceholder}'">`).join('')}
+            ${item.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src=defaultPlaceholder">`).join('')}
           </div>
         `;
 
