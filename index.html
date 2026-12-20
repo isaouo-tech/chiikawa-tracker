@@ -1168,6 +1168,34 @@
       color: var(--handover-done-color);
     }
 
+    .badge-extra.unpaid {
+      background: #FFF3E0;
+      color: #E65100;
+      border: 1px solid #FFCC80;
+    }
+
+    .badge-extra.paid {
+      background: #E0F2F1;
+      color: #00695C;
+      border: 1px solid #80CBC4;
+    }
+
+    .edit-extra-box {
+      background: #EBF7F6;
+      border: 1.5px dashed #4DB6AC;
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .edit-extra-box-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ship-color);
+    }
+
     .item-name {
       font-size: 1.15rem;
       font-weight: 800;
@@ -1840,15 +1868,22 @@
             <datalist id="friendNameHistory"></datalist>
           </div>
           <div class="form-group">
-            <label>二補運費 (NTD)</label>
-            <input type="number" id="itemExtraFee" value="0" min="0" placeholder="可先填 0">
-          </div>
-          <div class="form-group">
-            <label>收款狀態</label>
+            <label>商品收款狀態</label>
             <select id="itemMoneyStatus">
               <option value="unpaid">未收款 💸</option>
               <option value="partial">待二補 💳</option>
               <option value="paid">已結清 🪙</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>二補運費 (NTD)</label>
+            <input type="number" id="itemExtraFee" value="0" min="0" placeholder="可先填 0">
+          </div>
+          <div class="form-group">
+            <label>二補收款狀態</label>
+            <select id="itemExtraMoneyStatus">
+              <option value="unpaid">未收二補 💸</option>
+              <option value="paid">已收二補 ✅</option>
             </select>
           </div>
           <div class="form-group">
@@ -3707,7 +3742,7 @@
         if (currentCategoryFilter === 'group') {
           if (!isGroupLike(item)) return false;
           if (friendFilter !== '全部吉友' && item.friendName !== friendFilter) return false;
-          if (filterUnpaidOnly && item.moneyStatus === 'paid') return false;
+          if (filterUnpaidOnly && isItemFullyPaid(item)) return false;
           if (filterUndeliveredOnly && item.handoverStatus === 'done') return false;
         }
         if (currentCategoryFilter === 'shipping') {
@@ -3762,6 +3797,7 @@
       items.forEach(item => {
         if (selectedIds.has(item.id) && isGroupLike(item)) {
           item.moneyStatus = 'paid';
+          if (item.category === 'group') item.extraMoneyStatus = 'paid';
           touchItem(item);
         }
       });
@@ -4186,6 +4222,7 @@
       } else {
         const friendName = document.getElementById('itemFriendName').value.trim();
         const extraFee = Math.max(0, parseFloat(document.getElementById('itemExtraFee').value) || 0);
+        const extraMoneyStatus = document.getElementById('itemExtraMoneyStatus').value;
         const moneyStatus = document.getElementById('itemMoneyStatus').value;
         const handoverStatus = document.getElementById('itemHandoverStatus').value;
         const price = parseFloat(document.getElementById('itemPrice').value) || 0;
@@ -4202,6 +4239,7 @@
           quantity: quantity,
           friendName: category === 'group' ? (friendName || '神秘吉友') : '',
           extraFee: category === 'group' ? extraFee : 0,
+          extraMoneyStatus: category === 'group' ? extraMoneyStatus : 'paid',
           moneyStatus: category === 'group' ? moneyStatus : 'paid',
           handoverStatus: category === 'group' ? handoverStatus : 'done',
           name,
@@ -4236,6 +4274,41 @@
       toggleCategoryFields();
     });
 
+    function getEffectiveExtraMoneyStatus(item) {
+      if (!item || item.category !== 'group') return 'paid';
+      if (item.extraMoneyStatus === 'paid' || item.extraMoneyStatus === 'unpaid') {
+        return item.extraMoneyStatus;
+      }
+      // 相容舊資料：未設定過二補狀態時，若原收款狀態為已結清則視為已收二補
+      return item.moneyStatus === 'paid' ? 'paid' : 'unpaid';
+    }
+
+    function isItemFullyPaid(item) {
+      if (!item) return true;
+      const mainPaid = item.moneyStatus === 'paid';
+      if (item.category === 'group' && (Number(item.extraFee) || 0) > 0) {
+        return mainPaid && getEffectiveExtraMoneyStatus(item) === 'paid';
+      }
+      return mainPaid;
+    }
+
+    function getItemPaidUnpaid(item) {
+      const extra = item.category === 'group' ? (Number(item.extraFee) || 0) : 0;
+      const total = getItemTotal(item);
+      const productPart = Math.max(0, total - extra);
+
+      let paid = 0;
+      let unpaid = 0;
+      if (item.moneyStatus === 'paid') paid += productPart;
+      else unpaid += productPart;
+
+      if (extra > 0) {
+        if (getEffectiveExtraMoneyStatus(item) === 'paid') paid += extra;
+        else unpaid += extra;
+      }
+      return { paid, unpaid, productPart, extra };
+    }
+
     function cycleMoneyStatus(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -4246,6 +4319,14 @@
       } else {
         item.moneyStatus = 'unpaid';
       }
+      touchItem(item);
+      saveAndRender();
+    }
+
+    function toggleExtraMoneyStatus(id) {
+      const item = items.find(i => i.id === id);
+      if (!item || item.category !== 'group') return;
+      item.extraMoneyStatus = getEffectiveExtraMoneyStatus(item) === 'paid' ? 'unpaid' : 'paid';
       touchItem(item);
       saveAndRender();
     }
@@ -4418,6 +4499,8 @@
             rememberFriendName(editedFriend);
             item.friendName = editedFriend || '神秘吉友';
             item.extraFee = Math.max(0, parseFloat(document.getElementById(`edit-extra-${id}`).value) || 0);
+            const extraStatusEl = document.getElementById(`edit-extra-money-${id}`);
+            item.extraMoneyStatus = extraStatusEl ? extraStatusEl.value : 'unpaid';
             item.moneyStatus = document.getElementById(`edit-money-${id}`).value;
             item.handoverStatus = document.getElementById(`edit-handover-${id}`).value;
           } else {
@@ -4710,7 +4793,7 @@
         if (!isGroupLike(item)) return false;
         if (selectedFriend !== '全部吉友' && item.friendName !== selectedFriend) return false;
         if (filterStatus !== '全部' && item.status !== filterStatus) return false;
-        if (filterUnpaidOnly && item.moneyStatus === 'paid') return false;
+        if (filterUnpaidOnly && isItemFullyPaid(item)) return false;
         if (filterUndeliveredOnly && item.handoverStatus === 'done') return false;
         if (keyword) {
           const hay = `${item.name || ''} ${item.friendName || ''} ${item.note || ''} ${item.shipMethod || ''} ${item.shipTracking || ''}`.toLowerCase();
@@ -4735,13 +4818,13 @@
         const pieces = getItemPieceCount(item);
         const extra = Number(item.extraFee) || 0;
         const subTotal = getItemTotal(item);
+        const split = getItemPaidUnpaid(item);
         totalAll += subTotal;
-        if (item.moneyStatus !== 'paid') {
-          totalUnpaid += subTotal;
-        }
+        totalUnpaid += split.unpaid;
 
         const friendPrefix = selectedFriend === '全部吉友' ? `[${item.friendName}] ` : '';
-        const extraStr = extra > 0 ? ` + 二補NT$${extra}` : '';
+        const extraMoneyText = getEffectiveExtraMoneyStatus(item) === 'paid' ? '已收二補 ✅' : '未收二補 💸';
+        const extraStr = extra > 0 ? ` + 二補NT$${extra}（${extraMoneyText}）` : '';
         const moneyText = getMoneyLabel(item.moneyStatus);
         if (isShippingItem(item)) {
           const methodTag = item.shipMethod ? `（${item.shipMethod}）` : '';
@@ -4750,9 +4833,9 @@
         }
         if (item.isOrderBundle) {
           const detailLines = String(item.note || '').split('\n').filter(l => /^\s*[•・\-]\s/.test(l)).map(l => `   ${l.trim()}`).join('\n');
-          return `${idx + 1}. ${friendPrefix}${item.name}${detailLines ? '\n' + detailLines : ''}\n   金額：NT$${subTotal.toLocaleString()} (商品$${item.price}${extraStr})\n   狀態：${item.status} ｜ ${moneyText}`;
+          return `${idx + 1}. ${friendPrefix}${item.name}${detailLines ? '\n' + detailLines : ''}\n   金額：NT$${subTotal.toLocaleString()} (商品$${item.price}${extraStr})\n   狀態：${item.status} ｜ 商品：${moneyText}`;
         }
-        return `${idx + 1}. ${friendPrefix}${item.name} x${pieces}\n   金額：NT$${subTotal.toLocaleString()} (單價$${item.price}${extraStr})\n   狀態：${item.status} ｜ ${moneyText}`;
+        return `${idx + 1}. ${friendPrefix}${item.name} x${pieces}\n   金額：NT$${subTotal.toLocaleString()} (單價$${item.price}${extraStr})\n   狀態：${item.status} ｜ 商品：${moneyText}`;
       });
 
       const summaryText = [
@@ -4958,11 +5041,9 @@
         const totalItemPrice = getItemTotal(item);
 
         if (isFriendRecord) {
-          if (item.moneyStatus === 'paid') {
-            groupPaidTotal += totalItemPrice;
-          } else {
-            groupUnpaidTotal += totalItemPrice;
-          }
+          const split = getItemPaidUnpaid(item);
+          groupPaidTotal += split.paid;
+          groupUnpaidTotal += split.unpaid;
         }
         if (isShipFriend) {
           shipFriendCount++;
@@ -5038,7 +5119,7 @@
                 <input type="text" id="edit-friend-${item.id}" list="friendNameHistory" value="${escapeHtml(item.friendName || '')}">
                 <div class="friend-quick-chips">${editChipsHtml}</div>
 
-                <label>收款狀態：</label>
+                <label>商品收款狀態：</label>
                 <select id="edit-money-${item.id}">
                   <option value="unpaid" ${item.moneyStatus === 'unpaid' ? 'selected' : ''}>未收款 💸</option>
                   <option value="partial" ${item.moneyStatus === 'partial' ? 'selected' : ''}>待二補 💳</option>
@@ -5052,9 +5133,15 @@
                 </select>
               </div>
 
-              <div id="edit-extra-wrap-${item.id}" style="display:${isGroup ? 'flex' : 'none'}; flex-direction:column; gap:5px;">
+              <div id="edit-extra-wrap-${item.id}" class="edit-extra-box" style="display:${isGroup ? 'flex' : 'none'};">
+                <div class="edit-extra-box-title">✈️ 二補國際運費（獨立收款狀態）</div>
                 <label>二補運費 (NTD)：</label>
                 <input type="number" id="edit-extra-${item.id}" value="${extra}" min="0">
+                <label>二補收款狀態：</label>
+                <select id="edit-extra-money-${item.id}">
+                  <option value="unpaid" ${getEffectiveExtraMoneyStatus(item) !== 'paid' ? 'selected' : ''}>未收二補 💸</option>
+                  <option value="paid" ${getEffectiveExtraMoneyStatus(item) === 'paid' ? 'selected' : ''}>已收二補 ✅</option>
+                </select>
               </div>
 
               <label>品名 / 標題：</label>
@@ -5098,11 +5185,19 @@
             ${item.shipMethod ? `<span class="badge-ship-method">${escapeHtml(item.shipMethod)}</span>` : ''}
           ` : '';
 
+          const extraMStatus = getEffectiveExtraMoneyStatus(item);
+          const extraBadgeHtml = (isGroup && extra > 0) ? `
+            <button type="button" class="badge-pill-btn badge-extra ${extraMStatus}" onclick="toggleExtraMoneyStatus(${item.id})">
+              ${extraMStatus === 'paid' ? `✈️ 二補 $${extra.toLocaleString()} 已收` : `✈️ 二補 $${extra.toLocaleString()} 未收`}
+            </button>
+          ` : '';
+
           const friendControlsHtml = isFriendRecord ? `
             <span class="badge-friend">👥 吉友：${escapeHtml(item.friendName || '神秘吉友')}</span>
             <button type="button" class="badge-pill-btn badge-money ${mStatus}" onclick="cycleMoneyStatus(${item.id})">
               ${getMoneyLabel(mStatus)}
             </button>
+            ${extraBadgeHtml}
             <button type="button" class="badge-pill-btn badge-handover ${hStatus}" onclick="toggleHandoverStatus(${item.id})">
               ${hStatus === 'done' ? '🤝 已交貨' : '📦 待交貨'}
             </button>
