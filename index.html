@@ -38,9 +38,7 @@
       --handover-done-color: #7B1FA2;
       --wish-bg: #E1F5FE;
       --wish-color: #0277BD;
-      --ship-bg: #E0F2F1;
       --ship-color: #00695C;
-      --ship-accent: #00897B;
     }
 
     *, *::before, *::after {
@@ -434,115 +432,7 @@
       gap: 4px;
     }
 
-    /* 二補國際運費專屬動態區塊 */
-    .shipping-fields {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      grid-column: 1 / -1;
-      background: #EBF7F6;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1.5px dashed #4DB6AC;
-      width: 100%;
-    }
-
-    .shipping-fields-title {
-      grid-column: 1 / -1;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--ship-color);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .ship-friend-box {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      grid-column: 1 / -1;
-      background: rgba(255, 255, 255, 0.72);
-      padding: 10px;
-      border-radius: 12px;
-      border: 1.5px dashed #B39DDB;
-    }
-
-    .shipping-dashboard {
-      display: none;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid #80CBC4;
-      border-radius: 16px;
-      padding: 12px 14px;
-      gap: 10px;
-      flex-direction: column;
-      box-shadow: 0 4px 12px rgba(0, 105, 92, 0.08);
-      width: 100%;
-    }
-
-    .shipping-dashboard.show {
-      display: flex;
-    }
-
-    .shipping-dash-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .shipping-dash-title {
-      font-size: 0.92rem;
-      font-weight: 900;
-      color: var(--ship-color);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-quick-add-ship {
-      padding: 6px 12px;
-      border-radius: 10px;
-      border: none;
-      background: var(--ship-accent);
-      color: white;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .quick-filter-btn.active-ship {
-      background: var(--ship-bg);
-      border-color: #4DB6AC;
-      color: var(--ship-color);
-    }
-
-    .ship-tracking-row {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ship-color);
-      background: #F1FBF9;
-      border: 1px solid #B2DFDB;
-      padding: 5px 9px;
-      border-radius: 8px;
-      word-break: break-all;
-    }
-
-    .btn-group-add-ship {
-      padding: 8px 11px;
-      border-radius: 10px;
-      border: 1.5px solid #4DB6AC;
-      background: #E0F2F1;
-      color: var(--ship-color);
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* 願望蹲點專屬動態區塊 */
+/* 願望蹲點專屬動態區塊 */
     .wishlist-fields {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -586,10 +476,6 @@
       box-shadow: 0 4px 14px rgba(2, 136, 209, 0.28);
     }
 
-    .submit-btn.shipping-mode {
-      background: linear-gradient(135deg, #26A69A, #00695C);
-      box-shadow: 0 4px 14px rgba(0, 105, 92, 0.28);
-    }
 
     .submit-btn:active {
       opacity: 0.85;
@@ -639,10 +525,6 @@
       box-shadow: 0 2px 6px rgba(2, 136, 209, 0.3);
     }
 
-    .tab-btn.active.shipping-tab {
-      background: var(--ship-accent);
-      box-shadow: 0 2px 6px rgba(0, 137, 123, 0.3);
-    }
 
     /* 週五 11:00 JST 開賣倒數橫幅 */
     .friday-countdown-box {
@@ -1106,28 +988,6 @@
       gap: 4px;
     }
 
-    .badge-shipping {
-      background: var(--ship-bg);
-      color: var(--ship-color);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .badge-ship-method {
-      background: #FFF3E0;
-      color: #BF360C;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-    }
 
     .badge-pill-btn {
       font-size: 0.75rem;
@@ -1794,9 +1654,7 @@
         grid-column: 1 / -1;
       }
       .group-fields,
-      .wishlist-fields,
-      .shipping-fields,
-      .ship-friend-box {
+      .wishlist-fields {
         grid-template-columns: 1fr;
       }
       .form-card {
@@ -1848,7 +1706,6 @@
           <select id="itemCategory" onchange="toggleCategoryFields()">
             <option value="personal">獨自討伐🗡️</option>
             <option value="group">團體討伐👥</option>
-            <option value="shipping">✈️ 二補國際運費</option>
             <option value="wishlist">🌠 願望清單</option>
           </select>
         </div>
@@ -1871,7 +1728,6 @@
             <label>商品收款狀態</label>
             <select id="itemMoneyStatus">
               <option value="unpaid">未收款 💸</option>
-              <option value="partial">待二補 💳</option>
               <option value="paid">已結清 🪙</option>
             </select>
           </div>
@@ -1895,57 +1751,7 @@
           </div>
         </div>
 
-        <!-- 二補國際運費專屬欄位 -->
-        <div id="shippingFields" class="shipping-fields" style="display:none;">
-          <div class="shipping-fields-title">✈️ 二補國際運費資訊</div>
-          <div class="form-group">
-            <label>負擔對象</label>
-            <select id="shipOwner" onchange="toggleShippingOwnerFields()">
-              <option value="personal">獨自負擔🗡️</option>
-              <option value="group">吉友負擔👥（納入對帳）</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>集運 / 寄送方式</label>
-            <select id="shipMethod">
-              <option value="空運包稅">空運包稅</option>
-              <option value="海運包稅">海運包稅</option>
-              <option value="EMS / 國際包裹">EMS / 國際包裹</option>
-              <option value="台灣國內二補">台灣國內二補（賣貨便/郵局）</option>
-              <option value="其他集運">其他集運</option>
-            </select>
-          </div>
-
-          <div id="shipFriendBox" class="ship-friend-box" style="display:none;">
-            <div class="form-group full-width">
-              <label>吉友名字 *</label>
-              <input type="text" id="shipFriendName" list="friendNameHistory" placeholder="例：凱煎✨ / 小八貓">
-              <div id="shipFriendQuickChips" class="friend-quick-chips"></div>
-            </div>
-            <div class="form-group">
-              <label>收款狀態</label>
-              <select id="shipMoneyStatus">
-                <option value="unpaid">未收款 💸</option>
-                <option value="partial">待二補 💳</option>
-                <option value="paid">已結清 🪙</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>交貨狀態</label>
-              <select id="shipHandoverStatus">
-                <option value="pending">待交貨 📦</option>
-                <option value="done">已交貨 🤝</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group full-width">
-            <label>重量 / 追蹤單號（選填）</label>
-            <input type="text" id="shipTracking" placeholder="例：0.8kg / 集運單號 #12345">
-          </div>
-        </div>
-
-        <!-- 願望蹲點專屬欄位 -->
+<!-- 願望蹲點專屬欄位 -->
         <div id="wishlistFields" class="wishlist-fields" style="display:none;">
           <div class="wishlist-fields-title">🌠 願望清單</div>
           <div class="form-group">
@@ -2027,7 +1833,6 @@
         <button type="button" class="tab-btn active" onclick="switchCategoryTab('all', this)">全部 📜</button>
         <button type="button" class="tab-btn" onclick="switchCategoryTab('personal', this)">獨自討伐🗡️</button>
         <button type="button" class="tab-btn" onclick="switchCategoryTab('group', this)">團體討伐👥</button>
-        <button type="button" class="tab-btn shipping-tab-btn" onclick="switchCategoryTab('shipping', this)">✈️ 二補運費</button>
         <button type="button" class="tab-btn wish-tab-btn" onclick="switchCategoryTab('wishlist', this)">🌠 願望清單</button>
       </div>
 
@@ -2041,28 +1846,12 @@
         <button type="button" class="btn-quick-add-wish" onclick="jumpToWishlistForm()">➕ 新增願望</button>
       </div>
 
-      <!-- 二補國際運費專屬控制列 -->
-      <div id="shippingDashboard" class="shipping-dashboard">
-        <div class="shipping-dash-top">
-          <div class="shipping-dash-title">✈️ 二補國際運費</div>
-          <button type="button" class="btn-quick-add-ship" onclick="jumpToShippingForm(false)">➕ 新增運費</button>
-        </div>
-        <div class="quick-filter-pills">
-          <button type="button" id="btnShipFilterAll" class="quick-filter-btn active-ship" onclick="setShipOwnerFilter('all')">全部</button>
-          <button type="button" id="btnShipFilterPersonal" class="quick-filter-btn" onclick="setShipOwnerFilter('personal')">🗡️ 獨自</button>
-          <button type="button" id="btnShipFilterGroup" class="quick-filter-btn" onclick="setShipOwnerFilter('group')">👥 吉友</button>
-          <button type="button" id="btnShipFilterUnpaid" class="quick-filter-btn" onclick="toggleShipUnpaidFilter()">💸 未收款</button>
-        </div>
-        <div id="shippingDashSummary" class="group-dash-summary" style="background:#F1FBF9;"></div>
-      </div>
-
-      <!-- 團體討伐專屬對帳面板 -->
+<!-- 團體討伐專屬對帳面板 -->
       <div id="groupDashboard" class="group-dashboard">
         <div class="group-dash-top">
           <select id="filterFriend" onchange="renderItems()">
             <option value="全部吉友">👥 全部吉友</option>
           </select>
-          <button type="button" class="btn-group-add-ship" onclick="jumpToShippingForm(true)">✈️ 記二補</button>
           <button type="button" class="btn-copy-bill" onclick="copyGroupSummary()">📋 複製明細</button>
         </div>
 
@@ -2143,7 +1932,6 @@
           <label>收款狀態</label>
           <select id="convMoneyStatus">
             <option value="unpaid">未收款 💸</option>
-            <option value="partial">待二補 💳</option>
             <option value="paid">已結清 🪙</option>
           </select>
         </div>
@@ -2314,8 +2102,6 @@
     let currentCategoryFilter = 'all';
     let filterUnpaidOnly = false;
     let filterUndeliveredOnly = false;
-    let shipOwnerFilter = 'all';
-    let shipUnpaidOnly = false;
     let isBatchMode = false;
     let selectedIds = new Set();
     let pendingOfficialUrls = [];
@@ -2346,16 +2132,8 @@
       }
     }
 
-    function isShippingItem(item) {
-      return !!item && item.category === 'shipping';
-    }
-
-    function isFriendShipping(item) {
-      return isShippingItem(item) && item.shipOwner === 'group';
-    }
-
     function isGroupLike(item) {
-      return !!item && (item.category === 'group' || isFriendShipping(item));
+      return !!item && item.category === 'group';
     }
 
     function getAllKnownFriends() {
@@ -3366,8 +3144,7 @@
                 ${chipsHtml ? `<div class="friend-quick-chips">${chipsHtml}</div>` : ''}
                 <div style="display:flex;gap:6px;">
                   <select style="flex:1;" onchange="pendingImportRows[${idx}].moneyStatus = this.value">
-                    <option value="unpaid" ${row.moneyStatus === 'unpaid' ? 'selected' : ''}>未收款 💸</option>
-                    <option value="partial" ${row.moneyStatus === 'partial' ? 'selected' : ''}>待二補 💳</option>
+                    <option value="unpaid" ${row.moneyStatus !== 'paid' ? 'selected' : ''}>未收款 💸</option>
                     <option value="paid" ${row.moneyStatus === 'paid' ? 'selected' : ''}>已結清 🪙</option>
                   </select>
                   <select style="flex:1;" onchange="pendingImportRows[${idx}].handoverStatus = this.value">
@@ -3482,25 +3259,10 @@
     }
 
     // ==================== 類別與倒數 ====================
-    function toggleShippingOwnerFields() {
-      const ownerSel = document.getElementById('shipOwner');
-      const box = document.getElementById('shipFriendBox');
-      if (!ownerSel || !box) return;
-      const isGrp = ownerSel.value === 'group';
-      box.style.display = isGrp ? 'grid' : 'none';
-      if (isGrp) syncFriendLists();
-    }
-
     function toggleCategoryFields() {
       const cat = document.getElementById('itemCategory').value;
       const groupDiv = document.getElementById('groupFields');
-      const shipDiv = document.getElementById('shippingFields');
       const wishDiv = document.getElementById('wishlistFields');
-      const qtyGroup = document.getElementById('itemQuantityGroup');
-      const qtyInput = document.getElementById('itemQuantity');
-      const nameLabel = document.getElementById('itemNameLabel');
-      const nameInput = document.getElementById('itemName');
-      const priceLabel = document.getElementById('itemPriceLabel');
       const ledgerPriceGroup = document.getElementById('ledgerPriceGroup');
       const ledgerPaymentGroup = document.getElementById('ledgerPaymentGroup');
       const ledgerStatusGroup = document.getElementById('ledgerStatusGroup');
@@ -3508,17 +3270,9 @@
       const submitBtn = document.getElementById('btnFormSubmit');
       const heading = document.getElementById('formHeading');
 
-      submitBtn.classList.remove('wish-mode', 'shipping-mode');
-
       if (cat === 'wishlist') {
         groupDiv.style.display = 'none';
-        shipDiv.style.display = 'none';
         wishDiv.style.display = 'grid';
-        qtyGroup.style.display = 'flex';
-        qtyInput.setAttribute('required', 'required');
-        nameLabel.textContent = '品名 *';
-        nameInput.placeholder = '例：栗子秋刀魚鑰匙圈';
-        nameInput.setAttribute('required', 'required');
         ledgerPriceGroup.style.display = 'none';
         ledgerPaymentGroup.style.display = 'none';
         ledgerStatusGroup.style.display = 'none';
@@ -3526,73 +3280,18 @@
         heading.textContent = '✦ 新增願望🌠';
         submitBtn.textContent = '加入願望清單 🌠';
         submitBtn.classList.add('wish-mode');
-      } else if (cat === 'shipping') {
-        groupDiv.style.display = 'none';
-        wishDiv.style.display = 'none';
-        shipDiv.style.display = 'grid';
-        qtyGroup.style.display = 'none';
-        qtyInput.removeAttribute('required');
-        nameLabel.textContent = '運費標題（選填）';
-        nameInput.placeholder = '留白預設：二補國際運費（例：12月海運箱 #3）';
-        nameInput.removeAttribute('required');
-        priceLabel.textContent = '運費金額 (NTD) *';
-        itemPriceInput.placeholder = '例：320';
-        ledgerPriceGroup.style.display = 'flex';
-        ledgerPaymentGroup.style.display = 'flex';
-        ledgerStatusGroup.style.display = 'flex';
-        itemPriceInput.setAttribute('required', 'required');
-        heading.textContent = '✦ 二補國際運費✈️';
-        submitBtn.textContent = '記錄二補國際運費 ✈️';
-        submitBtn.classList.add('shipping-mode');
-        toggleShippingOwnerFields();
-        syncFriendLists();
       } else {
         wishDiv.style.display = 'none';
-        shipDiv.style.display = 'none';
         groupDiv.style.display = cat === 'group' ? 'grid' : 'none';
-        qtyGroup.style.display = 'flex';
-        qtyInput.setAttribute('required', 'required');
-        nameLabel.textContent = '品名 *';
-        nameInput.placeholder = '例：栗子秋刀魚鑰匙圈';
-        nameInput.setAttribute('required', 'required');
-        priceLabel.textContent = '單價 (NTD) *';
-        itemPriceInput.placeholder = '例：560';
         ledgerPriceGroup.style.display = 'flex';
         ledgerPaymentGroup.style.display = 'flex';
         ledgerStatusGroup.style.display = 'flex';
         itemPriceInput.setAttribute('required', 'required');
         heading.textContent = '✦ 討伐報酬💵';
         submitBtn.textContent = '納入討伐帳本 🍺 ハーッ！';
+        submitBtn.classList.remove('wish-mode');
         if (cat === 'group') syncFriendLists();
       }
-    }
-
-    function jumpToShippingForm(forCurrentGroupFriend = false) {
-      const catSelect = document.getElementById('itemCategory');
-      catSelect.value = 'shipping';
-      if (forCurrentGroupFriend) {
-        document.getElementById('shipOwner').value = 'group';
-        const selFriend = document.getElementById('filterFriend').value;
-        if (selFriend && selFriend !== '全部吉友') {
-          document.getElementById('shipFriendName').value = selFriend;
-        }
-      }
-      toggleCategoryFields();
-      document.getElementById('mainFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function setShipOwnerFilter(mode) {
-      shipOwnerFilter = mode;
-      document.getElementById('btnShipFilterAll').classList.toggle('active-ship', mode === 'all');
-      document.getElementById('btnShipFilterPersonal').classList.toggle('active-ship', mode === 'personal');
-      document.getElementById('btnShipFilterGroup').classList.toggle('active-ship', mode === 'group');
-      renderItems();
-    }
-
-    function toggleShipUnpaidFilter() {
-      shipUnpaidOnly = !shipUnpaidOnly;
-      document.getElementById('btnShipFilterUnpaid').classList.toggle('active-unpaid', shipUnpaidOnly);
-      renderItems();
     }
 
     function autoEstimateWishNtd() {
@@ -3652,24 +3351,20 @@
       selectedIds.clear();
 
       document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.remove('active', 'wish-tab', 'shipping-tab');
+        b.classList.remove('active', 'wish-tab');
       });
       btn.classList.add('active');
       if (cat === 'wishlist') {
         btn.classList.add('wish-tab');
-      } else if (cat === 'shipping') {
-        btn.classList.add('shipping-tab');
       }
 
       const dash = document.getElementById('groupDashboard');
-      const shipDash = document.getElementById('shippingDashboard');
       const countdownBox = document.getElementById('fridayCountdownBox');
       const statusFilterGroup = document.getElementById('statusFilterGroup');
       const batchLedgerBtns = document.getElementById('batchLedgerButtons');
       const batchWishBtns = document.getElementById('batchWishlistButtons');
 
       dash.classList.toggle('show', cat === 'group');
-      shipDash.classList.toggle('show', cat === 'shipping');
       countdownBox.classList.toggle('show', cat === 'wishlist');
       statusFilterGroup.style.display = cat === 'wishlist' ? 'none' : 'block';
       batchLedgerBtns.style.display = cat === 'wishlist' ? 'none' : 'grid';
@@ -3745,15 +3440,9 @@
           if (filterUnpaidOnly && isItemFullyPaid(item)) return false;
           if (filterUndeliveredOnly && item.handoverStatus === 'done') return false;
         }
-        if (currentCategoryFilter === 'shipping') {
-          if (!isShippingItem(item)) return false;
-          const owner = item.shipOwner === 'group' ? 'group' : 'personal';
-          if (shipOwnerFilter !== 'all' && owner !== shipOwnerFilter) return false;
-          if (shipUnpaidOnly && (owner !== 'group' || item.moneyStatus === 'paid')) return false;
-        }
         if (filter !== '全部' && item.status !== filter) return false;
         if (keyword) {
-          const hay = `${item.name || ''} ${item.friendName || ''} ${item.note || ''} ${item.payment || ''} ${item.shipMethod || ''} ${item.shipTracking || ''}`.toLowerCase();
+          const hay = `${item.name || ''} ${item.friendName || ''} ${item.note || ''} ${item.payment || ''}`.toLowerCase();
           if (!hay.includes(keyword)) return false;
         }
         return true;
@@ -4109,7 +3798,6 @@
     });
 
     const defaultPlaceholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='200' viewBox='0 0 220 200'%3E%3Crect fill='%23FBF6F0' width='220' height='200'/%3E%3Ctext fill='%238D5B4C' font-size='15' font-family='sans-serif' font-weight='bold' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle'%3E🍢 暫無商品圖片%3C/text%3E%3C/svg%3E";
-    const shippingPlaceholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='200' viewBox='0 0 220 200'%3E%3Crect fill='%23E6F4F3' width='220' height='200'/%3E%3Ctext fill='%2300695C' font-size='44' x='50%25' y='44%25' dominant-baseline='middle' text-anchor='middle'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3Ctext fill='%2300695C' font-size='15' font-family='sans-serif' font-weight='bold' x='50%25' y='69%25' dominant-baseline='middle' text-anchor='middle'%3E%E4%BA%8C%E8%A3%9C%E5%9C%8B%E9%9A%9B%E9%81%8B%E8%B2%BB%3C/text%3E%3C/svg%3E";
 
     document.getElementById('itemForm').addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -4143,7 +3831,7 @@
       }
 
       if (images.length === 0) {
-        images = [category === 'shipping' ? shippingPlaceholder : defaultPlaceholder];
+        images = [defaultPlaceholder];
       }
 
       if (category === 'wishlist') {
@@ -4170,52 +3858,6 @@
         const savedOk = saveWishlistAndRender();
         if (!savedOk) {
           wishlistItems.shift();
-          renderItems();
-          return;
-        }
-      } else if (category === 'shipping') {
-        const shipOwner = document.getElementById('shipOwner').value === 'group' ? 'group' : 'personal';
-        const shipMethod = document.getElementById('shipMethod').value;
-        const shipTracking = document.getElementById('shipTracking').value.trim();
-        const shipFriendName = document.getElementById('shipFriendName').value.trim();
-        const shipMoneyStatus = document.getElementById('shipMoneyStatus').value;
-        const shipHandoverStatus = document.getElementById('shipHandoverStatus').value;
-        const price = parseFloat(document.getElementById('itemPrice').value) || 0;
-        const payment = document.getElementById('itemPayment').value;
-        const status = document.getElementById('itemStatus').value;
-
-        if (shipOwner === 'group') {
-          rememberFriendName(shipFriendName);
-        }
-
-        const finalName = name || '二補國際運費';
-        const newItem = {
-          id: Date.now(),
-          category: 'shipping',
-          shipOwner,
-          shipMethod,
-          shipTracking,
-          quantity: 1,
-          pieceCount: 0,
-          friendName: shipOwner === 'group' ? (shipFriendName || '神秘吉友') : '',
-          extraFee: 0,
-          moneyStatus: shipOwner === 'group' ? shipMoneyStatus : 'paid',
-          handoverStatus: shipOwner === 'group' ? shipHandoverStatus : 'done',
-          name: finalName,
-          price,
-          payment,
-          status,
-          images: images,
-          note: note || '無備註',
-          isEditing: false,
-          date: new Date().toLocaleDateString(),
-          updatedAt: Date.now()
-        };
-
-        items.unshift(newItem);
-        const savedOk = saveAndRender();
-        if (!savedOk) {
-          items.shift();
           renderItems();
           return;
         }
@@ -4312,13 +3954,7 @@
     function cycleMoneyStatus(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
-      if (item.moneyStatus === 'unpaid') {
-        item.moneyStatus = 'partial';
-      } else if (item.moneyStatus === 'partial') {
-        item.moneyStatus = 'paid';
-      } else {
-        item.moneyStatus = 'unpaid';
-      }
+      item.moneyStatus = item.moneyStatus === 'paid' ? 'unpaid' : 'paid';
       touchItem(item);
       saveAndRender();
     }
@@ -4353,7 +3989,7 @@
       if (!item || !item.images) return;
       item.images.splice(imgIndex, 1);
       if (item.images.length === 0) {
-        item.images = [isShippingItem(item) ? shippingPlaceholder : defaultPlaceholder];
+        item.images = [defaultPlaceholder];
       }
       touchItem(item);
       renderItems();
@@ -4419,29 +4055,11 @@
     function toggleEditCardFields(id) {
       const catEl = document.getElementById(`edit-cat-${id}`);
       if (!catEl) return;
-      const cat = catEl.value;
-      const qtyBox = document.getElementById(`edit-qty-wrap-${id}`);
-      const shipBox = document.getElementById(`edit-ship-wrap-${id}`);
+      const isGrp = catEl.value === 'group';
       const extraBox = document.getElementById(`edit-extra-wrap-${id}`);
       const friendBox = document.getElementById(`edit-friend-wrap-${id}`);
-      const priceLbl = document.getElementById(`edit-price-lbl-${id}`);
-      const ownerEl = document.getElementById(`edit-ship-owner-${id}`);
-
-      const isShip = cat === 'shipping';
-      const isGrp = cat === 'group';
-      const isShipGrp = isShip && ownerEl && ownerEl.value === 'group';
-
-      if (qtyBox) qtyBox.style.display = isShip ? 'none' : 'flex';
-      if (shipBox) shipBox.style.display = isShip ? 'flex' : 'none';
       if (extraBox) extraBox.style.display = isGrp ? 'flex' : 'none';
-      if (friendBox) friendBox.style.display = (isGrp || isShipGrp) ? 'flex' : 'none';
-      if (priceLbl) {
-        if (isShip) priceLbl.textContent = '運費金額 (NTD)：';
-        else {
-          const targetItem = items.find(i => i.id === id);
-          priceLbl.textContent = (targetItem && targetItem.isOrderBundle) ? '商品總額 (NTD)：' : '單價 (NTD)：';
-        }
-      }
+      if (friendBox) friendBox.style.display = isGrp ? 'flex' : 'none';
     }
 
     function toggleEditItem(id) {
@@ -4459,63 +4077,31 @@
         const catVal = document.getElementById(`edit-cat-${id}`).value;
         item.category = catVal;
 
-        if (catVal === 'shipping') {
+        if (item.isOrderBundle) {
           item.quantity = 1;
-          item.pieceCount = 0;
-          item.isOrderBundle = false;
-          const shipOwner = document.getElementById(`edit-ship-owner-${id}`).value === 'group' ? 'group' : 'personal';
-          item.shipOwner = shipOwner;
-          item.shipMethod = document.getElementById(`edit-ship-method-${id}`).value;
-          item.shipTracking = document.getElementById(`edit-ship-tracking-${id}`).value.trim();
-          item.extraFee = 0;
-          if (shipOwner === 'group') {
-            const editedFriend = document.getElementById(`edit-friend-${id}`).value.trim();
-            rememberFriendName(editedFriend);
-            item.friendName = editedFriend || '神秘吉友';
-            item.moneyStatus = document.getElementById(`edit-money-${id}`).value;
-            item.handoverStatus = document.getElementById(`edit-handover-${id}`).value;
-          } else {
-            item.friendName = '';
-            item.moneyStatus = 'paid';
-            item.handoverStatus = 'done';
-          }
-          item.name = nameVal || '二補國際運費';
-          if (item.images.length === 1 && item.images[0] === defaultPlaceholder) {
-            item.images = [shippingPlaceholder];
-          }
+          item.pieceCount = qtyVal;
         } else {
-          item.shipOwner = '';
-          item.shipMethod = '';
-          item.shipTracking = '';
-          if (item.isOrderBundle) {
-            item.quantity = 1;
-            item.pieceCount = qtyVal;
-          } else {
-            item.quantity = qtyVal;
-          }
-
-          if (catVal === 'group') {
-            const editedFriend = document.getElementById(`edit-friend-${id}`).value.trim();
-            rememberFriendName(editedFriend);
-            item.friendName = editedFriend || '神秘吉友';
-            item.extraFee = Math.max(0, parseFloat(document.getElementById(`edit-extra-${id}`).value) || 0);
-            const extraStatusEl = document.getElementById(`edit-extra-money-${id}`);
-            item.extraMoneyStatus = extraStatusEl ? extraStatusEl.value : 'unpaid';
-            item.moneyStatus = document.getElementById(`edit-money-${id}`).value;
-            item.handoverStatus = document.getElementById(`edit-handover-${id}`).value;
-          } else {
-            item.friendName = '';
-            item.extraFee = 0;
-            item.moneyStatus = 'paid';
-            item.handoverStatus = 'done';
-          }
-
-          if (nameVal) item.name = nameVal;
-          if (item.images.length === 1 && item.images[0] === shippingPlaceholder) {
-            item.images = [defaultPlaceholder];
-          }
+          item.quantity = qtyVal;
         }
 
+        if (catVal === 'group') {
+          const editedFriend = document.getElementById(`edit-friend-${id}`).value.trim();
+          rememberFriendName(editedFriend);
+          item.friendName = editedFriend || '神秘吉友';
+          item.extraFee = Math.max(0, parseFloat(document.getElementById(`edit-extra-${id}`).value) || 0);
+          const extraStatusEl = document.getElementById(`edit-extra-money-${id}`);
+          item.extraMoneyStatus = extraStatusEl ? extraStatusEl.value : 'unpaid';
+          item.moneyStatus = document.getElementById(`edit-money-${id}`).value;
+          item.handoverStatus = document.getElementById(`edit-handover-${id}`).value;
+        } else {
+          item.friendName = '';
+          item.extraFee = 0;
+          item.extraMoneyStatus = 'paid';
+          item.moneyStatus = 'paid';
+          item.handoverStatus = 'done';
+        }
+
+        if (nameVal) item.name = nameVal;
         item.price = priceVal;
         item.payment = paymentVal;
         item.note = noteVal || '無備註';
@@ -4523,7 +4109,7 @@
         if (newUrlVal) {
           const extraUrls = newUrlVal.split(',').map(u => u.trim()).filter(u => u.startsWith('http'));
           if (extraUrls.length > 0) {
-            if (item.images.length === 1 && (item.images[0] === defaultPlaceholder || item.images[0] === shippingPlaceholder)) {
+            if (item.images.length === 1 && item.images[0] === defaultPlaceholder) {
               item.images = extraUrls;
             } else {
               item.images = item.images.concat(extraUrls);
@@ -4731,7 +4317,6 @@
       // 同步更新各處的常用吉友快速點選標籤（手機版直接點選免打字）
       const targetMap = {
         friendQuickChips: 'itemFriendName',
-        shipFriendQuickChips: 'shipFriendName',
         convFriendQuickChips: 'convFriendName'
       };
       Object.keys(targetMap).forEach(chipBoxId => {
@@ -4758,7 +4343,6 @@
     }
 
     function getItemPieceCount(item) {
-      if (isShippingItem(item)) return 0;
       if (item.isOrderBundle) {
         return Math.max(1, Number(item.pieceCount) || 1);
       }
@@ -4767,9 +4351,6 @@
 
     function getItemTotal(item) {
       const unitPrice = Number(item.price) || 0;
-      if (isShippingItem(item)) {
-        return unitPrice;
-      }
       const extra = item.category === 'group' ? (Number(item.extraFee) || 0) : 0;
       if (item.isOrderBundle) {
         return unitPrice + extra;
@@ -4780,7 +4361,6 @@
 
     function getMoneyLabel(status) {
       if (status === 'paid') return '🪙 已結清';
-      if (status === 'partial') return '💳 待二補';
       return '💸 未收款';
     }
 
@@ -4826,11 +4406,6 @@
         const extraMoneyText = getEffectiveExtraMoneyStatus(item) === 'paid' ? '已收二補 ✅' : '未收二補 💸';
         const extraStr = extra > 0 ? ` + 二補NT$${extra}（${extraMoneyText}）` : '';
         const moneyText = getMoneyLabel(item.moneyStatus);
-        if (isShippingItem(item)) {
-          const methodTag = item.shipMethod ? `（${item.shipMethod}）` : '';
-          const trackStr = item.shipTracking ? `｜${item.shipTracking}` : '';
-          return `${idx + 1}. ${friendPrefix}[✈️ 二補國際運費] ${item.name}${methodTag}${trackStr}\n   金額：NT$${subTotal.toLocaleString()}\n   狀態：${item.status} ｜ ${moneyText}`;
-        }
         if (item.isOrderBundle) {
           const detailLines = String(item.note || '').split('\n').filter(l => /^\s*[•・\-]\s/.test(l)).map(l => `   ${l.trim()}`).join('\n');
           return `${idx + 1}. ${friendPrefix}${item.name}${detailLines ? '\n' + detailLines : ''}\n   金額：NT$${subTotal.toLocaleString()} (商品$${item.price}${extraStr})\n   狀態：${item.status} ｜ 商品：${moneyText}`;
@@ -5012,44 +4587,27 @@
 
       const friendFilter = document.getElementById('filterFriend').value;
       let count = 0;
-      let shippingCount = 0;
       let groupUnpaidTotal = 0;
       let groupPaidTotal = 0;
-      let shipFriendUnpaid = 0;
-      let shipFriendCount = 0;
 
       visibleList.forEach(item => {
-        const isShip = isShippingItem(item);
         const isBundle = !!item.isOrderBundle;
         const qty = Math.max(1, Number(item.quantity) || 1);
         const pieces = getItemPieceCount(item);
-        if (isShip) {
-          shippingCount++;
-        } else {
-          count += pieces;
-        }
+        count += pieces;
 
-        const fallbackImg = isShip ? shippingPlaceholder : defaultPlaceholder;
         if (!item.images || item.images.length === 0) {
-          item.images = item.image ? [item.image] : [fallbackImg];
+          item.images = item.image ? [item.image] : [defaultPlaceholder];
         }
 
         const isGroup = item.category === 'group';
-        const isShipFriend = isFriendShipping(item);
-        const isFriendRecord = isGroup || isShipFriend;
         const extra = isGroup ? (Number(item.extraFee) || 0) : 0;
         const totalItemPrice = getItemTotal(item);
 
-        if (isFriendRecord) {
+        if (isGroup) {
           const split = getItemPaidUnpaid(item);
           groupPaidTotal += split.paid;
           groupUnpaidTotal += split.unpaid;
-        }
-        if (isShipFriend) {
-          shipFriendCount++;
-          if (item.moneyStatus !== 'paid') {
-            shipFriendUnpaid += totalItemPrice;
-          }
         }
 
         const isChecked = selectedIds.has(item.id);
@@ -5066,7 +4624,7 @@
           <div class="image-slider-container">
             ${batchCheckHtml}
             ${item.images.length > 1 ? `<span class="image-count-badge">${item.images.length} 張（可橫滑）</span>` : ''}
-            ${item.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src=${isShip ? 'shippingPlaceholder' : 'defaultPlaceholder'}">`).join('')}
+            ${item.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src=defaultPlaceholder">`).join('')}
           </div>
         `;
 
@@ -5082,47 +4640,25 @@
 
           const editChipsHtml = buildFriendChipsHtml(`edit-friend-${item.id}`, allFriends);
 
-          const curShipOwner = isShipFriend ? 'group' : 'personal';
-          const curShipMethod = item.shipMethod || '空運包稅';
           detailsHtml = `
             <div class="edit-mode-form">
               <label>類別：</label>
               <select id="edit-cat-${item.id}" onchange="toggleEditCardFields(${item.id})">
-                <option value="personal" ${(!isGroup && !isShip) ? 'selected' : ''}>獨自討伐🗡️</option>
+                <option value="personal" ${!isGroup ? 'selected' : ''}>獨自討伐🗡️</option>
                 <option value="group" ${isGroup ? 'selected' : ''}>團體討伐👥</option>
-                <option value="shipping" ${isShip ? 'selected' : ''}>✈️ 二補國際運費</option>
               </select>
 
-              <div id="edit-qty-wrap-${item.id}" style="display:${isShip ? 'none' : 'flex'}; flex-direction:column; gap:5px;">
-                <label>${isBundle ? '總件數：' : '數量：'}</label>
-                <input type="number" id="edit-qty-${item.id}" value="${isShip ? 1 : pieces}" min="1">
-              </div>
+              <label>${isBundle ? '總件數：' : '數量：'}</label>
+              <input type="number" id="edit-qty-${item.id}" value="${pieces}" min="1">
 
-              <div id="edit-ship-wrap-${item.id}" style="display:${isShip ? 'flex' : 'none'}; flex-direction:column; gap:6px; background:#EBF7F6; padding:9px; border-radius:10px; border:1.5px dashed #4DB6AC;">
-                <label>負擔對象：</label>
-                <select id="edit-ship-owner-${item.id}" onchange="toggleEditCardFields(${item.id})">
-                  <option value="personal" ${curShipOwner === 'personal' ? 'selected' : ''}>獨自負擔🗡️</option>
-                  <option value="group" ${curShipOwner === 'group' ? 'selected' : ''}>吉友負擔👥（納入對帳）</option>
-                </select>
-                <label>集運 / 寄送方式：</label>
-                <select id="edit-ship-method-${item.id}">
-                  ${['空運包稅', '海運包稅', 'EMS / 國際包裹', '台灣國內二補', '其他集運'].map(m =>
-                    `<option value="${m}" ${curShipMethod === m ? 'selected' : ''}>${m}</option>`
-                  ).join('')}
-                </select>
-                <label>重量 / 追蹤單號：</label>
-                <input type="text" id="edit-ship-tracking-${item.id}" value="${escapeHtml(item.shipTracking || '')}" placeholder="選填">
-              </div>
-
-              <div id="edit-friend-wrap-${item.id}" style="display:${isFriendRecord ? 'flex' : 'none'}; flex-direction:column; gap:6px;">
+              <div id="edit-friend-wrap-${item.id}" style="display:${isGroup ? 'flex' : 'none'}; flex-direction:column; gap:6px;">
                 <label>吉友名字：</label>
                 <input type="text" id="edit-friend-${item.id}" list="friendNameHistory" value="${escapeHtml(item.friendName || '')}">
                 <div class="friend-quick-chips">${editChipsHtml}</div>
 
                 <label>商品收款狀態：</label>
                 <select id="edit-money-${item.id}">
-                  <option value="unpaid" ${item.moneyStatus === 'unpaid' ? 'selected' : ''}>未收款 💸</option>
-                  <option value="partial" ${item.moneyStatus === 'partial' ? 'selected' : ''}>待二補 💳</option>
+                  <option value="unpaid" ${item.moneyStatus !== 'paid' ? 'selected' : ''}>未收款 💸</option>
                   <option value="paid" ${item.moneyStatus === 'paid' ? 'selected' : ''}>已結清 🪙</option>
                 </select>
 
@@ -5147,7 +4683,7 @@
               <label>品名 / 標題：</label>
               <input type="text" id="edit-name-${item.id}" value="${escapeHtml(item.name)}">
 
-              <label id="edit-price-lbl-${item.id}">${isShip ? '運費金額 (NTD)：' : (isBundle ? '商品總額 (NTD)：' : '單價 (NTD)：')}</label>
+              <label id="edit-price-lbl-${item.id}">${isBundle ? '商品總額 (NTD)：' : '單價 (NTD)：'}</label>
               <input type="number" id="edit-price-${item.id}" value="${item.price}" min="0">
 
               <label>付款方式：</label>
@@ -5177,54 +4713,39 @@
             </div>
           `;
         } else {
-          const mStatus = item.moneyStatus || 'unpaid';
+          const mStatus = item.moneyStatus === 'paid' ? 'paid' : 'unpaid';
           const hStatus = item.handoverStatus || 'pending';
-
-          const shipBadgeHtml = isShip ? `
-            <span class="badge-shipping">✈️ 二補國際運費</span>
-            ${item.shipMethod ? `<span class="badge-ship-method">${escapeHtml(item.shipMethod)}</span>` : ''}
-          ` : '';
-
           const extraMStatus = getEffectiveExtraMoneyStatus(item);
-          const extraBadgeHtml = (isGroup && extra > 0) ? `
-            <button type="button" class="badge-pill-btn badge-extra ${extraMStatus}" onclick="toggleExtraMoneyStatus(${item.id})">
-              ${extraMStatus === 'paid' ? `✈️ 二補 $${extra.toLocaleString()} 已收` : `✈️ 二補 $${extra.toLocaleString()} 未收`}
-            </button>
+          const extraBadgeText = extra > 0
+            ? (extraMStatus === 'paid' ? `✈️ 二補 $${extra.toLocaleString()} 已收` : `✈️ 二補 $${extra.toLocaleString()} 未收`)
+            : (extraMStatus === 'paid' ? '✈️ 已收二補' : '✈️ 未收二補');
+
+          const tagRowHtml = isGroup ? `
+            <div class="tag-row">
+              <span class="badge-friend">👥 吉友：${escapeHtml(item.friendName || '神秘吉友')}</span>
+              <button type="button" class="badge-pill-btn badge-money ${mStatus}" onclick="cycleMoneyStatus(${item.id})">
+                ${getMoneyLabel(mStatus)}
+              </button>
+              <button type="button" class="badge-pill-btn badge-extra ${extraMStatus}" onclick="toggleExtraMoneyStatus(${item.id})">
+                ${extraBadgeText}
+              </button>
+              <button type="button" class="badge-pill-btn badge-handover ${hStatus}" onclick="toggleHandoverStatus(${item.id})">
+                ${hStatus === 'done' ? '🤝 已交貨' : '📦 待交貨'}
+              </button>
+            </div>
           ` : '';
 
-          const friendControlsHtml = isFriendRecord ? `
-            <span class="badge-friend">👥 吉友：${escapeHtml(item.friendName || '神秘吉友')}</span>
-            <button type="button" class="badge-pill-btn badge-money ${mStatus}" onclick="cycleMoneyStatus(${item.id})">
-              ${getMoneyLabel(mStatus)}
-            </button>
-            ${extraBadgeHtml}
-            <button type="button" class="badge-pill-btn badge-handover ${hStatus}" onclick="toggleHandoverStatus(${item.id})">
-              ${hStatus === 'done' ? '🤝 已交貨' : '📦 待交貨'}
-            </button>
-          ` : '';
-
-          const tagRowHtml = (shipBadgeHtml || friendControlsHtml)
-            ? `<div class="tag-row">${shipBadgeHtml}${friendControlsHtml}</div>`
-            : '';
-
-          const breakdownHtml = isShip
-            ? ''
-            : (isBundle
-                ? (isGroup && extra > 0 ? `<div class="price-breakdown">商品 $${item.price.toLocaleString()} ＋ 二補 $${extra.toLocaleString()}</div>` : '')
-                : ((qty > 1 || extra > 0) ? `<div class="price-breakdown">單價 $${item.price.toLocaleString()} × ${qty}${extra > 0 ? ` ＋ 二補 $${extra.toLocaleString()}` : ''}</div>` : ''));
-
-          const trackingHtml = (isShip && item.shipTracking)
-            ? `<div class="ship-tracking-row">📦 ${escapeHtml(item.shipTracking)}</div>`
-            : '';
+          const breakdownHtml = isBundle
+            ? (isGroup && extra > 0 ? `<div class="price-breakdown">商品 $${item.price.toLocaleString()} ＋ 二補 $${extra.toLocaleString()}</div>` : '')
+            : ((qty > 1 || extra > 0) ? `<div class="price-breakdown">單價 $${item.price.toLocaleString()} × ${qty}${extra > 0 ? ` ＋ 二補 $${extra.toLocaleString()}` : ''}</div>` : '');
 
           detailsHtml = `
             ${tagRowHtml}
-            <div class="item-name">${escapeHtml(item.name)}${(isBundle || isShip) ? '' : `<span class="qty-chip">x${qty}</span>`}</div>
+            <div class="item-name">${escapeHtml(item.name)}${isBundle ? '' : `<span class="qty-chip">x${qty}</span>`}</div>
             <div>
-              <div class="item-price" style="${isShip ? 'color:var(--ship-color);' : ''}">NT$ ${totalItemPrice.toLocaleString()}</div>
+              <div class="item-price">NT$ ${totalItemPrice.toLocaleString()}</div>
               ${breakdownHtml}
             </div>
-            ${trackingHtml}
             <div class="item-info-row">
               <span>💳 ${escapeHtml(item.payment)}</span>
               <span>📅 ${item.date}</span>
@@ -5257,25 +4778,7 @@
         container.appendChild(card);
       });
 
-      if (currentCategoryFilter === 'shipping') {
-        statsLabel.innerHTML = `共 <span id="totalItems">${shippingCount}</span> 筆二補運費`;
-      } else {
-        const shipSuffix = shippingCount > 0 ? `（另含 ${shippingCount} 筆運費）` : '';
-        statsLabel.innerHTML = `共 <span id="totalItems">${count}</span> 件戰利品${shipSuffix}`;
-      }
-
-      if (currentCategoryFilter === 'shipping') {
-        const personalShipCount = shippingCount - shipFriendCount;
-        // 僅顯示筆數與吉友未收款金額，不顯示個人總花費
-        const unpaidHtml = shipFriendUnpaid > 0
-          ? `<span>吉友未收款：<span class="unpaid-num">NT$ ${shipFriendUnpaid.toLocaleString()}</span></span>`
-          : '';
-        document.getElementById('shippingDashSummary').innerHTML = `
-          <span>獨自：<b>${personalShipCount} 筆</b></span>
-          <span>吉友：<b>${shipFriendCount} 筆</b></span>
-          ${unpaidHtml}
-        `;
-      }
+      statsLabel.innerHTML = `共 <span id="totalItems">${count}</span> 件戰利品`;
 
       if (currentCategoryFilter === 'group') {
         const who = friendFilter === '全部吉友' ? '全部吉友' : friendFilter;
