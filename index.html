@@ -38,6 +38,9 @@
       --handover-done-color: #7B1FA2;
       --wish-bg: #E1F5FE;
       --wish-color: #0277BD;
+      --ship-bg: #E0F2F1;
+      --ship-color: #00695C;
+      --ship-accent: #00897B;
     }
 
     *, *::before, *::after {
@@ -431,6 +434,114 @@
       gap: 4px;
     }
 
+    /* 二補國際運費專屬動態區塊 */
+    .shipping-fields {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      grid-column: 1 / -1;
+      background: #EBF7F6;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px dashed #4DB6AC;
+      width: 100%;
+    }
+
+    .shipping-fields-title {
+      grid-column: 1 / -1;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ship-color);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ship-friend-box {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px dashed #B39DDB;
+    }
+
+    .shipping-dashboard {
+      display: none;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #80CBC4;
+      border-radius: 16px;
+      padding: 12px 14px;
+      gap: 10px;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0, 105, 92, 0.08);
+      width: 100%;
+    }
+
+    .shipping-dashboard.show {
+      display: flex;
+    }
+
+    .shipping-dash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shipping-dash-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--ship-color);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-quick-add-ship {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ship-accent);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .quick-filter-btn.active-ship {
+      background: var(--ship-bg);
+      border-color: #4DB6AC;
+      color: var(--ship-color);
+    }
+
+    .ship-tracking-row {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ship-color);
+      background: #F1FBF9;
+      border: 1px solid #B2DFDB;
+      padding: 5px 9px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    .btn-group-add-ship {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #4DB6AC;
+      background: #E0F2F1;
+      color: var(--ship-color);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     /* 願望蹲點專屬動態區塊 */
     .wishlist-fields {
       display: grid;
@@ -473,6 +584,11 @@
     .submit-btn.wish-mode {
       background: linear-gradient(135deg, #29B6F6, #0288D1);
       box-shadow: 0 4px 14px rgba(2, 136, 209, 0.28);
+    }
+
+    .submit-btn.shipping-mode {
+      background: linear-gradient(135deg, #26A69A, #00695C);
+      box-shadow: 0 4px 14px rgba(0, 105, 92, 0.28);
     }
 
     .submit-btn:active {
@@ -521,6 +637,11 @@
     .tab-btn.active.wish-tab {
       background: #0288D1;
       box-shadow: 0 2px 6px rgba(2, 136, 209, 0.3);
+    }
+
+    .tab-btn.active.shipping-tab {
+      background: var(--ship-accent);
+      box-shadow: 0 2px 6px rgba(0, 137, 123, 0.3);
     }
 
     /* 週五 11:00 JST 開賣倒數橫幅 */
@@ -985,6 +1106,29 @@
       gap: 4px;
     }
 
+    .badge-shipping {
+      background: var(--ship-bg);
+      color: var(--ship-color);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-ship-method {
+      background: #FFF3E0;
+      color: #BF360C;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+
     .badge-pill-btn {
       font-size: 0.75rem;
       font-weight: 800;
@@ -1400,8 +1544,79 @@
       border-radius: 10px;
       background: #F5EFEA;
       color: var(--marron-dark);
-      line-height: 1.45;
+      line-height: 1.5;
       white-space: pre-line;
+    }
+
+    .sync-section-box {
+      background: #FAF6F2;
+      border: 1.5px dashed var(--border-color);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sync-section-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--marron-dark);
+    }
+
+    .sync-hint-text {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #7A665F;
+      line-height: 1.4;
+    }
+
+    .sync-adv-details {
+      border: 1px solid #E6D7CE;
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: #FFF;
+    }
+
+    .sync-adv-details summary {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #8D6E63;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sync-adv-details[open] summary {
+      margin-bottom: 8px;
+    }
+
+    .backup-import-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .backup-import-row select {
+      flex: 1;
+      min-width: 140px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: #FFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--marron-dark);
+    }
+
+    .btn-backup {
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: none;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     /* 匯入彈窗逐筆代購與訂單資訊樣式 */
@@ -1551,7 +1766,9 @@
         grid-column: 1 / -1;
       }
       .group-fields,
-      .wishlist-fields {
+      .wishlist-fields,
+      .shipping-fields,
+      .ship-friend-box {
         grid-template-columns: 1fr;
       }
       .form-card {
@@ -1581,7 +1798,7 @@
       <div id="storageBadge" class="storage-pill">💾 空間：0.00 / 5.0 MB</div>
       <div class="bg-settings-bar">
         <button type="button" class="bg-action-btn" id="btnCloudSync" onclick="openSyncModal()">
-          ☁️ 雲端同步
+          ☁️ 同步備份
         </button>
         <input type="file" id="directBgInput" accept="image/*" style="display:none;">
         <button type="button" class="bg-action-btn" id="btnPickBg">
@@ -1603,11 +1820,12 @@
           <select id="itemCategory" onchange="toggleCategoryFields()">
             <option value="personal">獨自討伐🗡️</option>
             <option value="group">團體討伐👥</option>
+            <option value="shipping">✈️ 二補國際運費</option>
             <option value="wishlist">🌠 願望清單</option>
           </select>
         </div>
 
-        <div class="form-group">
+        <div id="itemQuantityGroup" class="form-group">
           <label>數量</label>
           <input type="number" id="itemQuantity" value="1" min="1" required>
         </div>
@@ -1642,6 +1860,56 @@
           </div>
         </div>
 
+        <!-- 二補國際運費專屬欄位 -->
+        <div id="shippingFields" class="shipping-fields" style="display:none;">
+          <div class="shipping-fields-title">✈️ 二補國際運費資訊</div>
+          <div class="form-group">
+            <label>負擔對象</label>
+            <select id="shipOwner" onchange="toggleShippingOwnerFields()">
+              <option value="personal">獨自負擔🗡️</option>
+              <option value="group">吉友負擔👥（納入對帳）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>集運 / 寄送方式</label>
+            <select id="shipMethod">
+              <option value="空運包稅">空運包稅</option>
+              <option value="海運包稅">海運包稅</option>
+              <option value="EMS / 國際包裹">EMS / 國際包裹</option>
+              <option value="台灣國內二補">台灣國內二補（賣貨便/郵局）</option>
+              <option value="其他集運">其他集運</option>
+            </select>
+          </div>
+
+          <div id="shipFriendBox" class="ship-friend-box" style="display:none;">
+            <div class="form-group full-width">
+              <label>吉友名字 *</label>
+              <input type="text" id="shipFriendName" list="friendNameHistory" placeholder="例：凱煎✨ / 小八貓">
+              <div id="shipFriendQuickChips" class="friend-quick-chips"></div>
+            </div>
+            <div class="form-group">
+              <label>收款狀態</label>
+              <select id="shipMoneyStatus">
+                <option value="unpaid">未收款 💸</option>
+                <option value="partial">待二補 💳</option>
+                <option value="paid">已結清 🪙</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>交貨狀態</label>
+              <select id="shipHandoverStatus">
+                <option value="pending">待交貨 📦</option>
+                <option value="done">已交貨 🤝</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label>重量 / 追蹤單號（選填）</label>
+            <input type="text" id="shipTracking" placeholder="例：0.8kg / 集運單號 #12345">
+          </div>
+        </div>
+
         <!-- 願望蹲點專屬欄位 -->
         <div id="wishlistFields" class="wishlist-fields" style="display:none;">
           <div class="wishlist-fields-title">🌠 願望清單</div>
@@ -1660,12 +1928,12 @@
         </div>
 
         <div class="form-group">
-          <label>品名 *</label>
+          <label id="itemNameLabel">品名 *</label>
           <input type="text" id="itemName" placeholder="例：栗子秋刀魚鑰匙圈" required>
         </div>
 
         <div id="ledgerPriceGroup" class="form-group">
-          <label>單價 (NTD) *</label>
+          <label id="itemPriceLabel">單價 (NTD) *</label>
           <input type="number" id="itemPrice" placeholder="例：560" min="0" required>
         </div>
 
@@ -1724,6 +1992,7 @@
         <button type="button" class="tab-btn active" onclick="switchCategoryTab('all', this)">全部 📜</button>
         <button type="button" class="tab-btn" onclick="switchCategoryTab('personal', this)">獨自討伐🗡️</button>
         <button type="button" class="tab-btn" onclick="switchCategoryTab('group', this)">團體討伐👥</button>
+        <button type="button" class="tab-btn shipping-tab-btn" onclick="switchCategoryTab('shipping', this)">✈️ 二補運費</button>
         <button type="button" class="tab-btn wish-tab-btn" onclick="switchCategoryTab('wishlist', this)">🌠 願望清單</button>
       </div>
 
@@ -1737,12 +2006,28 @@
         <button type="button" class="btn-quick-add-wish" onclick="jumpToWishlistForm()">➕ 新增願望</button>
       </div>
 
+      <!-- 二補國際運費專屬控制列 -->
+      <div id="shippingDashboard" class="shipping-dashboard">
+        <div class="shipping-dash-top">
+          <div class="shipping-dash-title">✈️ 二補國際運費</div>
+          <button type="button" class="btn-quick-add-ship" onclick="jumpToShippingForm(false)">➕ 新增運費</button>
+        </div>
+        <div class="quick-filter-pills">
+          <button type="button" id="btnShipFilterAll" class="quick-filter-btn active-ship" onclick="setShipOwnerFilter('all')">全部</button>
+          <button type="button" id="btnShipFilterPersonal" class="quick-filter-btn" onclick="setShipOwnerFilter('personal')">🗡️ 獨自</button>
+          <button type="button" id="btnShipFilterGroup" class="quick-filter-btn" onclick="setShipOwnerFilter('group')">👥 吉友</button>
+          <button type="button" id="btnShipFilterUnpaid" class="quick-filter-btn" onclick="toggleShipUnpaidFilter()">💸 未收款</button>
+        </div>
+        <div id="shippingDashSummary" class="group-dash-summary" style="background:#F1FBF9;"></div>
+      </div>
+
       <!-- 團體討伐專屬對帳面板 -->
       <div id="groupDashboard" class="group-dashboard">
         <div class="group-dash-top">
           <select id="filterFriend" onchange="renderItems()">
             <option value="全部吉友">👥 全部吉友</option>
           </select>
+          <button type="button" class="btn-group-add-ship" onclick="jumpToShippingForm(true)">✈️ 記二補</button>
           <button type="button" class="btn-copy-bill" onclick="copyGroupSummary()">📋 複製明細</button>
         </div>
 
@@ -1897,10 +2182,10 @@
     </div>
   </div>
 
-  <!-- GitHub Gist 雲端同步設定彈窗 -->
+  <!-- GitHub Gist 雲端同步與本機備份彈窗 -->
   <div id="syncModal" class="modal-backdrop">
     <div class="modal-card">
-      <h3>☁️ GitHub 私人 Gist 雲端同步</h3>
+      <h3>☁️ 雲端同步 ＆ 本機備份</h3>
       <div id="syncModalStatus" class="sync-status-banner">尚未綁定雲端同步金鑰</div>
 
       <div class="form-group">
@@ -1913,17 +2198,42 @@
         <input type="text" id="gistIdInput" placeholder="自動產生或貼上既有 Gist ID">
       </div>
 
-      <div class="modal-actions">
-        <button type="button" style="background:var(--edamame-green); color:#FFF;" onclick="saveGistSettingsAndSync()">💾 儲存並立即同步</button>
+      <div class="form-group">
+        <label>預設日幣匯率（同步至所有裝置）</label>
+        <input type="number" id="syncJpyRateInput" step="0.001" min="0.001" placeholder="0.215" onchange="handleSyncModalRateChange()">
       </div>
 
-      <div class="modal-actions" style="margin-top:0;">
-        <button type="button" style="background:#E3F2FD; color:#1565C0;" onclick="manualPullGist()">⬇️ 從雲端拉取</button>
-        <button type="button" style="background:#FFF3E0; color:#E65100;" onclick="manualPushGist()">⬆️ 上傳覆蓋雲端</button>
+      <div class="modal-actions">
+        <button type="button" style="background:var(--edamame-green); color:#FFF;" onclick="saveGistSettingsAndSync()">🔄 儲存並合併同步</button>
       </div>
 
       <div class="modal-actions" style="margin-top:0;">
         <button type="button" style="background:#EDE7F6; color:#5E35B1;" onclick="copyDevicePairLink()">🔗 複製手機綁定網址</button>
+      </div>
+
+      <details class="sync-adv-details">
+        <summary>⚠️ 進階：手動強制覆蓋（一般情況免按）</summary>
+        <div class="modal-actions" style="margin-top:0;">
+          <button type="button" style="background:#E3F2FD; color:#1565C0;" onclick="forcePullGist()">⬇️ 覆蓋本機</button>
+          <button type="button" style="background:#FFF3E0; color:#E65100;" onclick="forcePushGist()">⬆️ 覆蓋雲端</button>
+        </div>
+      </details>
+
+      <div class="sync-section-box">
+        <div class="sync-section-title">💾 本機 JSON 備份（不含桌布與金鑰）</div>
+        <button type="button" class="btn-backup" style="background:var(--marron-brown); color:#FFF; width:100%;" onclick="exportJsonBackup()">⬇️ 匯出備份檔 (.json)</button>
+        <div class="backup-import-row">
+          <select id="backupImportMode">
+            <option value="merge">合併匯入（推薦）</option>
+            <option value="replace">完全覆蓋還原</option>
+          </select>
+          <input type="file" id="backupJsonInput" accept=".json,application/json" style="display:none;" onchange="handleImportJsonBackup(this)">
+          <button type="button" class="btn-backup" style="background:#FFF3E0; color:#E65100; border:1.5px solid #FFB74D;" onclick="document.getElementById('backupJsonInput').click()">⬆️ 匯入備份</button>
+        </div>
+        <div class="sync-hint-text">建議每次大改或換裝置前先匯出 1 份；合併模式會保留兩邊最新資料與刪除紀錄。</div>
+      </div>
+
+      <div class="modal-actions" style="margin-top:0;">
         <button type="button" style="background:#EEE; color:#555;" onclick="closeSyncModal()">關閉</button>
       </div>
     </div>
@@ -1934,9 +2244,14 @@
     const WISHLIST_KEY = 'chiikawatan_wishlist_data';
     const SAVED_FRIENDS_KEY = 'chiikawatan_saved_friends';
     const JPY_RATE_KEY = 'chiikawatan_jpy_rate';
+    const JPY_RATE_UPDATED_KEY = 'chiikawatan_jpy_rate_updated_at';
+    const DELETED_KEY = 'chiikawatan_deleted_ids';
+    const LAST_SYNC_KEY = 'chiikawatan_last_sync_at';
     const BG_STORAGE_KEY = 'chiikawatan_custom_bg';
     const GIST_CFG_KEY = 'chiikawatan_gist_config';
     const LOCAL_UPDATED_KEY = 'chiikawatan_local_updated_at';
+    const TOMBSTONE_MAX_AGE_MS = 90 * 24 * 3600 * 1000;
+    const TOMBSTONE_MAX_COUNT = 1000;
     const GIST_FILENAME = 'chiikawatan_data.json';
     const DEFAULT_JPY_RATE = 0.215;
     
@@ -1964,6 +2279,8 @@
     let currentCategoryFilter = 'all';
     let filterUnpaidOnly = false;
     let filterUndeliveredOnly = false;
+    let shipOwnerFilter = 'all';
+    let shipUnpaidOnly = false;
     let isBatchMode = false;
     let selectedIds = new Set();
     let pendingOfficialUrls = [];
@@ -1972,6 +2289,8 @@
     let pendingHelperImportData = null;
     let pendingImportRows = [];
     let syncPushTimer = null;
+    let isSyncing = false;
+    let pendingResync = false;
 
     function utf8ToB64(str) {
       return btoa(unescape(encodeURIComponent(str)));
@@ -1992,13 +2311,25 @@
       }
     }
 
+    function isShippingItem(item) {
+      return !!item && item.category === 'shipping';
+    }
+
+    function isFriendShipping(item) {
+      return isShippingItem(item) && item.shipOwner === 'group';
+    }
+
+    function isGroupLike(item) {
+      return !!item && (item.category === 'group' || isFriendShipping(item));
+    }
+
     function getAllKnownFriends() {
       const set = new Set();
       savedFriends.forEach(n => {
         if (n && n.trim() && n.trim() !== '神秘吉友') set.add(n.trim());
       });
       items.forEach(item => {
-        if (item.category === 'group' && item.friendName) {
+        if (isGroupLike(item) && item.friendName) {
           const clean = item.friendName.trim();
           if (clean && clean !== '神秘吉友') set.add(clean);
         }
@@ -2044,6 +2375,332 @@
       }
     }
 
+    // ==================== 時間戳記、刪除紀錄與匯率存取 ====================
+    function touchItem(obj) {
+      if (obj && typeof obj === 'object') {
+        obj.updatedAt = Date.now();
+      }
+      return obj;
+    }
+
+    function pruneTombstoneBucket(bucket, nowTs = Date.now()) {
+      const cleaned = {};
+      if (!bucket || typeof bucket !== 'object') return cleaned;
+      const entries = Object.entries(bucket)
+        .map(([id, ts]) => [String(id), Number(ts) || 0])
+        .filter(([id, ts]) => id && ts > 0 && (nowTs - ts) <= TOMBSTONE_MAX_AGE_MS)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, TOMBSTONE_MAX_COUNT);
+      entries.forEach(([id, ts]) => {
+        cleaned[id] = ts;
+      });
+      return cleaned;
+    }
+
+    function loadDeletedIds() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(DELETED_KEY)) || {};
+        return {
+          items: pruneTombstoneBucket(raw.items),
+          wishlist: pruneTombstoneBucket(raw.wishlist)
+        };
+      } catch (e) {
+        return { items: {}, wishlist: {} };
+      }
+    }
+
+    function saveDeletedIds(delMap) {
+      const pruned = {
+        items: pruneTombstoneBucket(delMap && delMap.items),
+        wishlist: pruneTombstoneBucket(delMap && delMap.wishlist)
+      };
+      try {
+        localStorage.setItem(DELETED_KEY, JSON.stringify(pruned));
+      } catch (e) {}
+      return pruned;
+    }
+
+    function recordDeletion(bucketName, id) {
+      if (id === undefined || id === null || id === '') return;
+      const delMap = loadDeletedIds();
+      if (!delMap[bucketName]) delMap[bucketName] = {};
+      delMap[bucketName][String(id)] = Date.now();
+      saveDeletedIds(delMap);
+    }
+
+    function getSavedJpyRate() {
+      const v = parseFloat(localStorage.getItem(JPY_RATE_KEY));
+      return (!isNaN(v) && v > 0) ? v : DEFAULT_JPY_RATE;
+    }
+
+    function getSavedJpyRateUpdatedAt() {
+      const ts = parseInt(localStorage.getItem(JPY_RATE_UPDATED_KEY) || '0', 10);
+      return (!isNaN(ts) && ts > 0) ? ts : 0;
+    }
+
+    function setSavedJpyRate(rate, updatedAt = Date.now(), triggerSync = false) {
+      const num = parseFloat(rate);
+      if (isNaN(num) || num <= 0) return;
+      try {
+        localStorage.setItem(JPY_RATE_KEY, String(num));
+        localStorage.setItem(JPY_RATE_UPDATED_KEY, String(Number(updatedAt) || Date.now()));
+      } catch (e) {}
+      if (triggerSync) {
+        scheduleAutoPushToGist();
+      }
+    }
+
+    function handleSyncModalRateChange() {
+      const el = document.getElementById('syncJpyRateInput');
+      if (!el) return;
+      const val = parseFloat(el.value);
+      if (isNaN(val) || val <= 0) {
+        el.value = getSavedJpyRate();
+        alert('請輸入大於 0 的有效匯率！');
+        return;
+      }
+      setSavedJpyRate(val, Date.now(), true);
+    }
+
+    function normalizeRecordForCompare(rec) {
+      const copy = { ...rec };
+      delete copy.isEditing;
+      return JSON.stringify(copy);
+    }
+
+    function mergeTombstones(localBucket, cloudBucket) {
+      const out = {};
+      const lClean = pruneTombstoneBucket(localBucket);
+      const cClean = pruneTombstoneBucket(cloudBucket);
+      const allKeys = new Set([...Object.keys(lClean), ...Object.keys(cClean)]);
+      let localChanged = false;
+      let cloudNeedsPush = false;
+
+      allKeys.forEach(k => {
+        const lTs = lClean[k] || 0;
+        const cTs = cClean[k] || 0;
+        const maxTs = Math.max(lTs, cTs);
+        if (maxTs > 0) {
+          out[k] = maxTs;
+          if (cTs > lTs) localChanged = true;
+          if (lTs > cTs) cloudNeedsPush = true;
+        }
+      });
+
+      return { merged: out, localChanged, cloudNeedsPush };
+    }
+
+    function mergeListById(localList, cloudList, localDel, cloudDel) {
+      const delMerge = mergeTombstones(localDel, cloudDel);
+      const mergedDel = delMerge.merged;
+
+      const localMap = new Map();
+      (Array.isArray(localList) ? localList : []).forEach(it => {
+        if (it && it.id !== undefined && it.id !== null) {
+          localMap.set(String(it.id), it);
+        }
+      });
+
+      const cloudMap = new Map();
+      (Array.isArray(cloudList) ? cloudList : []).forEach(it => {
+        if (it && it.id !== undefined && it.id !== null) {
+          cloudMap.set(String(it.id), it);
+        }
+      });
+
+      const allIds = new Set([...localMap.keys(), ...cloudMap.keys()]);
+      const merged = [];
+      let localChanged = delMerge.localChanged;
+      let cloudNeedsPush = delMerge.cloudNeedsPush;
+      let addedFromCloud = 0;
+      let updatedFromCloud = 0;
+      let removedByTombstone = 0;
+
+      allIds.forEach(idKey => {
+        const lItem = localMap.get(idKey);
+        const cItem = cloudMap.get(idKey);
+        const delTs = Number(mergedDel[idKey]) || 0;
+        const lTs = lItem ? (Number(lItem.updatedAt) || 0) : -1;
+        const cTs = cItem ? (Number(cItem.updatedAt) || 0) : -1;
+        const bestTs = Math.max(lTs, cTs);
+
+        // 若存在更新（或同時間）的刪除紀錄，則維持刪除狀態
+        if (delTs > 0 && delTs >= bestTs) {
+          if (lItem) {
+            localChanged = true;
+            removedByTombstone++;
+          }
+          if (cItem) {
+            cloudNeedsPush = true;
+          }
+          return;
+        }
+
+        // 若卡片後來被重新更新或從備份復活（updatedAt > delTs），清除舊刪除紀錄
+        if (delTs > 0 && bestTs > delTs) {
+          delete mergedDel[idKey];
+          cloudNeedsPush = true;
+        }
+
+        if (cItem && !lItem) {
+          merged.push({ ...cItem, isEditing: false });
+          localChanged = true;
+          addedFromCloud++;
+        } else if (lItem && !cItem) {
+          merged.push({ ...lItem });
+          cloudNeedsPush = true;
+        } else if (cTs > lTs) {
+          merged.push({ ...cItem, isEditing: !!lItem.isEditing });
+          localChanged = true;
+          updatedFromCloud++;
+        } else if (lTs > cTs) {
+          merged.push({ ...lItem });
+          cloudNeedsPush = true;
+        } else {
+          // 兩端 updatedAt 相同（包含皆為 0 的舊資料），保留本機版本避免畫面跳動
+          merged.push({ ...lItem });
+          if (normalizeRecordForCompare(lItem) !== normalizeRecordForCompare(cItem)) {
+            cloudNeedsPush = true;
+          }
+        }
+      });
+
+      // 依 ID 由新到舊排序（與原本 unshift 新增順序一致）
+      merged.sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
+
+      return {
+        merged,
+        mergedDel,
+        localChanged,
+        cloudNeedsPush,
+        addedFromCloud,
+        updatedFromCloud,
+        removedByTombstone
+      };
+    }
+
+    function mergeFriendNames(localFriends, cloudFriends, mergedItems) {
+      const lSet = new Set((Array.isArray(localFriends) ? localFriends : []).map(s => String(s || '').trim()).filter(s => s && s !== '神秘吉友'));
+      const cSet = new Set((Array.isArray(cloudFriends) ? cloudFriends : []).map(s => String(s || '').trim()).filter(s => s && s !== '神秘吉友'));
+      const outSet = new Set([...lSet, ...cSet]);
+      (Array.isArray(mergedItems) ? mergedItems : []).forEach(it => {
+        if (it && isGroupLike(it) && it.friendName) {
+          const clean = String(it.friendName).trim();
+          if (clean && clean !== '神秘吉友') outSet.add(clean);
+        }
+      });
+
+      const localChanged = Array.from(outSet).some(n => !lSet.has(n));
+      const cloudNeedsPush = Array.from(outSet).some(n => !cSet.has(n));
+      return {
+        merged: Array.from(outSet),
+        localChanged,
+        cloudNeedsPush
+      };
+    }
+
+    function buildLocalPayload() {
+      const cleanItems = items.map(it => ({ ...it, isEditing: false }));
+      const cleanWish = wishlistItems.map(w => ({ ...w, isEditing: false }));
+      return {
+        schemaVersion: 2,
+        updatedAt: parseInt(localStorage.getItem(LOCAL_UPDATED_KEY) || String(Date.now()), 10),
+        items: cleanItems,
+        wishlistItems: cleanWish,
+        savedFriends: getAllKnownFriends(),
+        deletedIds: loadDeletedIds(),
+        jpyRate: getSavedJpyRate(),
+        jpyRateUpdatedAt: getSavedJpyRateUpdatedAt()
+      };
+    }
+
+    function mergePayloads(localPayload, cloudPayload) {
+      const cDel = (cloudPayload && cloudPayload.deletedIds) || {};
+      const itemRes = mergeListById(localPayload.items, cloudPayload.items, localPayload.deletedIds.items, cDel.items);
+      const wishRes = mergeListById(localPayload.wishlistItems, cloudPayload.wishlistItems, localPayload.deletedIds.wishlist, cDel.wishlist);
+      const friendRes = mergeFriendNames(localPayload.savedFriends, cloudPayload.savedFriends, itemRes.merged);
+
+      // 合併日幣匯率（以較新的更新時間為準）
+      const lRate = Number(localPayload.jpyRate) || DEFAULT_JPY_RATE;
+      const lRateTs = Number(localPayload.jpyRateUpdatedAt) || 0;
+      const cRate = Number(cloudPayload && cloudPayload.jpyRate) || 0;
+      const cRateTs = Number(cloudPayload && cloudPayload.jpyRateUpdatedAt) || 0;
+
+      let mergedRate = lRate;
+      let mergedRateTs = lRateTs;
+      let rateLocalChanged = false;
+      let rateCloudNeedsPush = false;
+
+      if (cRate > 0 && cRateTs > lRateTs) {
+        mergedRate = cRate;
+        mergedRateTs = cRateTs;
+        rateLocalChanged = true;
+      } else if (lRate > 0 && lRateTs > cRateTs) {
+        rateCloudNeedsPush = true;
+      } else if (cRate > 0 && !localStorage.getItem(JPY_RATE_KEY)) {
+        mergedRate = cRate;
+        mergedRateTs = cRateTs;
+        rateLocalChanged = true;
+      }
+
+      const maxUpdatedAt = Math.max(Number(localPayload.updatedAt) || 0, Number(cloudPayload && cloudPayload.updatedAt) || 0, Date.now());
+      const cloudIsLegacy = !cloudPayload || cloudPayload.schemaVersion !== 2;
+
+      return {
+        payload: {
+          schemaVersion: 2,
+          updatedAt: maxUpdatedAt,
+          items: itemRes.merged,
+          wishlistItems: wishRes.merged,
+          savedFriends: friendRes.merged,
+          deletedIds: {
+            items: itemRes.mergedDel,
+            wishlist: wishRes.mergedDel
+          },
+          jpyRate: mergedRate,
+          jpyRateUpdatedAt: mergedRateTs
+        },
+        localChanged: itemRes.localChanged || wishRes.localChanged || friendRes.localChanged || rateLocalChanged,
+        cloudNeedsPush: itemRes.cloudNeedsPush || wishRes.cloudNeedsPush || friendRes.cloudNeedsPush || rateCloudNeedsPush || cloudIsLegacy,
+        stats: {
+          addedItems: itemRes.addedFromCloud,
+          updatedItems: itemRes.updatedFromCloud,
+          removedItems: itemRes.removedByTombstone,
+          addedWish: wishRes.addedFromCloud,
+          updatedWish: wishRes.updatedFromCloud,
+          removedWish: wishRes.removedByTombstone,
+          rateUpdated: rateLocalChanged
+        }
+      };
+    }
+
+    function applyMergedPayloadLocally(payload) {
+      const editingItemIds = new Set(items.filter(it => it.isEditing).map(it => String(it.id)));
+      const editingWishIds = new Set(wishlistItems.filter(w => w.isEditing).map(w => String(w.id)));
+
+      items = (Array.isArray(payload.items) ? payload.items : []).map(it => ({
+        ...it,
+        isEditing: editingItemIds.has(String(it.id))
+      }));
+      wishlistItems = (Array.isArray(payload.wishlistItems) ? payload.wishlistItems : []).map(w => ({
+        ...w,
+        isEditing: editingWishIds.has(String(w.id))
+      }));
+      savedFriends = Array.isArray(payload.savedFriends) ? [...payload.savedFriends] : [];
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistItems));
+      localStorage.setItem(SAVED_FRIENDS_KEY, JSON.stringify(savedFriends));
+      saveDeletedIds(payload.deletedIds);
+      if (Number(payload.jpyRate) > 0) {
+        localStorage.setItem(JPY_RATE_KEY, String(payload.jpyRate));
+        localStorage.setItem(JPY_RATE_UPDATED_KEY, String(Number(payload.jpyRateUpdatedAt) || 0));
+      }
+      localStorage.setItem(LOCAL_UPDATED_KEY, String(Number(payload.updatedAt) || Date.now()));
+      updateStorageMeter();
+      renderItems();
+    }
+
     // ==================== GitHub Private Gist 雲端同步 ====================
     function getGistConfig() {
       try {
@@ -2064,18 +2721,22 @@
       const cfg = getGistConfig();
       const tokenInput = document.getElementById('gistTokenInput');
       const idInput = document.getElementById('gistIdInput');
+      const rateInput = document.getElementById('syncJpyRateInput');
       const statusBanner = document.getElementById('syncModalStatus');
 
+      if (rateInput) rateInput.value = getSavedJpyRate();
+
+      const statsLine = `目前資料：戰利品 ${items.length} 筆｜願望 ${wishlistItems.length} 筆｜吉友 ${getAllKnownFriends().length} 位`;
       if (cfg && cfg.token) {
         tokenInput.value = cfg.token;
         idInput.value = cfg.gistId || '';
-        const lastTs = parseInt(localStorage.getItem(LOCAL_UPDATED_KEY) || '0', 10);
-        const timeStr = lastTs > 0 ? new Date(lastTs).toLocaleString() : '尚未記錄';
-        statusBanner.textContent = `✅ 已綁定雲端同步（Gist ID：${cfg.gistId || '自動建立中'}）\n最近更新：${timeStr}`;
+        const lastSyncTs = parseInt(localStorage.getItem(LAST_SYNC_KEY) || localStorage.getItem(LOCAL_UPDATED_KEY) || '0', 10);
+        const timeStr = lastSyncTs > 0 ? new Date(lastSyncTs).toLocaleString() : '尚未記錄';
+        statusBanner.textContent = `✅ 已綁定雲端同步（逐筆合併模式）\nGist ID：${cfg.gistId || '自動建立中'}\n最近同步：${timeStr}\n${statsLine}`;
       } else {
         tokenInput.value = '';
         idInput.value = '';
-        statusBanner.textContent = '尚未綁定雲端同步金鑰';
+        statusBanner.textContent = `尚未綁定雲端同步金鑰（可先使用下方 JSON 本機備份）\n${statsLine}`;
       }
       document.getElementById('syncModal').classList.add('show');
     }
@@ -2087,39 +2748,22 @@
     async function saveGistSettingsAndSync() {
       const token = document.getElementById('gistTokenInput').value.trim();
       const gistId = document.getElementById('gistIdInput').value.trim();
+      const rateEl = document.getElementById('syncJpyRateInput');
       if (!token) {
         alert('請先填入 GitHub Token！');
         return;
       }
-      localStorage.setItem(GIST_CFG_KEY, JSON.stringify({ token, gistId }));
-      document.getElementById('syncModalStatus').textContent = '⏳ 正在連線至 GitHub Gist...';
-
-      if (gistId) {
-        await pullFromGist(false);
-      } else {
-        await pushToGist(false);
+      if (rateEl && parseFloat(rateEl.value) > 0 && parseFloat(rateEl.value) !== getSavedJpyRate()) {
+        setSavedJpyRate(parseFloat(rateEl.value), Date.now(), false);
       }
+      localStorage.setItem(GIST_CFG_KEY, JSON.stringify({ token, gistId }));
+      document.getElementById('syncModalStatus').textContent = '⏳ 正在連線並逐筆合併雲端資料...';
+
+      await syncWithGist(false);
       openSyncModal();
     }
 
-    async function pushToGist(silent = true) {
-      const cfg = getGistConfig();
-      if (!cfg || !cfg.token) return false;
-
-      setSyncButtonBadge('☁️ 同步中...', false);
-      const nowTs = parseInt(localStorage.getItem(LOCAL_UPDATED_KEY) || String(Date.now()), 10);
-
-      const cleanItems = items.map(it => ({ ...it, isEditing: false }));
-      const cleanWish = wishlistItems.map(w => ({ ...w, isEditing: false }));
-      const mergedFriends = getAllKnownFriends();
-
-      const payloadObj = {
-        updatedAt: nowTs,
-        items: cleanItems,
-        wishlistItems: cleanWish,
-        savedFriends: mergedFriends
-      };
-
+    async function uploadPayloadToGist(cfg, payloadObj) {
       const bodyData = {
         description: '吉派坦討伐紀錄雲端同步資料',
         public: false,
@@ -2130,122 +2774,206 @@
         }
       };
 
-      try {
-        let res;
-        if (!cfg.gistId) {
-          res = await fetch('https://api.github.com/gists', {
-            method: 'POST',
-            headers: {
-              'Authorization': `token ${cfg.token}`,
-              'Accept': 'application/vnd.github+json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(bodyData)
-          });
-        } else {
-          res = await fetch(`https://api.github.com/gists/${cfg.gistId}`, {
-            method: 'PATCH',
-            headers: {
-              'Authorization': `token ${cfg.token}`,
-              'Accept': 'application/vnd.github+json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(bodyData)
-          });
-        }
-
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-
-        const data = await res.json();
-        if (data && data.id && data.id !== cfg.gistId) {
-          cfg.gistId = data.id;
-          localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg));
-        }
-
-        setSyncButtonBadge('☁️ 已同步 ✓', true);
-        if (!silent) {
-          alert('✅ 雲端同步上傳成功！');
-        }
-        return true;
-      } catch (err) {
-        setSyncButtonBadge('☁️ 同步失敗', false);
-        if (!silent) {
-          alert(`❌ 雲端同步失敗（${err.message}），請確認 Token 是否有效且勾選 gist 權限。`);
-        }
-        return false;
-      }
-    }
-
-    async function pullFromGist(silent = true) {
-      const cfg = getGistConfig();
-      if (!cfg || !cfg.token || !cfg.gistId) return false;
-
-      setSyncButtonBadge('☁️ 同步中...', false);
-      try {
-        const res = await fetch(`https://api.github.com/gists/${cfg.gistId}?t=${Date.now()}`, {
+      let res;
+      if (!cfg.gistId) {
+        res = await fetch('https://api.github.com/gists', {
+          method: 'POST',
           headers: {
             'Authorization': `token ${cfg.token}`,
-            'Accept': 'application/vnd.github+json'
-          }
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyData)
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      } else {
+        res = await fetch(`https://api.github.com/gists/${cfg.gistId}`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `token ${cfg.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyData)
+        });
+      }
 
-        const gistData = await res.json();
-        const fileObj = gistData.files && gistData.files[GIST_FILENAME];
-        if (!fileObj) {
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      const data = await res.json();
+      if (data && data.id && data.id !== cfg.gistId) {
+        cfg.gistId = data.id;
+        localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg));
+      }
+      return data;
+    }
+
+    async function fetchCloudPayloadFromGist(cfg) {
+      const res = await fetch(`https://api.github.com/gists/${cfg.gistId}?t=${Date.now()}`, {
+        headers: {
+          'Authorization': `token ${cfg.token}`,
+          'Accept': 'application/vnd.github+json'
+        }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      const gistData = await res.json();
+      const fileObj = gistData.files && gistData.files[GIST_FILENAME];
+      if (!fileObj) return null;
+
+      let rawContent = fileObj.content || '';
+      if (fileObj.truncated && fileObj.raw_url) {
+        const rawRes = await fetch(fileObj.raw_url);
+        rawContent = await rawRes.text();
+      }
+      if (!rawContent.trim()) return null;
+      return JSON.parse(rawContent);
+    }
+
+    async function syncWithGist(silent = true) {
+      const cfg = getGistConfig();
+      if (!cfg || !cfg.token) return false;
+
+      if (isSyncing) {
+        pendingResync = true;
+        return false;
+      }
+
+      isSyncing = true;
+      setSyncButtonBadge('☁️ 同步中...', false);
+
+      try {
+        const localPayload = buildLocalPayload();
+
+        // 首次尚未建立 Gist ID：直接建立並上傳本機資料
+        if (!cfg.gistId) {
+          await uploadPayloadToGist(cfg, localPayload);
+          localStorage.setItem(LAST_SYNC_KEY, String(Date.now()));
           setSyncButtonBadge('☁️ 已同步 ✓', true);
+          if (!silent) {
+            alert('✅ 已建立專屬 Secret Gist 並完成首次上傳！');
+          }
           return true;
         }
 
-        let rawContent = fileObj.content || '';
-        if (fileObj.truncated && fileObj.raw_url) {
-          const rawRes = await fetch(fileObj.raw_url);
-          rawContent = await rawRes.text();
+        const cloudPayload = await fetchCloudPayloadFromGist(cfg);
+        if (!cloudPayload) {
+          await uploadPayloadToGist(cfg, localPayload);
+          localStorage.setItem(LAST_SYNC_KEY, String(Date.now()));
+          setSyncButtonBadge('☁️ 已同步 ✓', true);
+          if (!silent) alert('✅ 雲端檔案原本為空，已上傳本機資料！');
+          return true;
         }
 
-        const cloudPayload = JSON.parse(rawContent);
-        const cloudUpdated = Number(cloudPayload.updatedAt) || 0;
-        const localUpdated = parseInt(localStorage.getItem(LOCAL_UPDATED_KEY) || '0', 10);
+        const mergeRes = mergePayloads(localPayload, cloudPayload);
 
-        if (!silent || cloudUpdated > localUpdated || (items.length === 0 && wishlistItems.length === 0)) {
-          if (Array.isArray(cloudPayload.items)) items = cloudPayload.items;
-          if (Array.isArray(cloudPayload.wishlistItems)) wishlistItems = cloudPayload.wishlistItems;
-          if (Array.isArray(cloudPayload.savedFriends)) {
-            cloudPayload.savedFriends.forEach(f => rememberFriendName(f));
-          }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-          localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistItems));
-          localStorage.setItem(SAVED_FRIENDS_KEY, JSON.stringify(getAllKnownFriends()));
-          localStorage.setItem(LOCAL_UPDATED_KEY, String(cloudUpdated || Date.now()));
-          updateStorageMeter();
-          renderItems();
-        } else if (localUpdated > cloudUpdated) {
-          await pushToGist(true);
+        if (mergeRes.localChanged) {
+          applyMergedPayloadLocally(mergeRes.payload);
+        } else {
+          saveDeletedIds(mergeRes.payload.deletedIds);
         }
 
+        if (mergeRes.cloudNeedsPush) {
+          await uploadPayloadToGist(cfg, mergeRes.payload);
+        }
+
+        localStorage.setItem(LAST_SYNC_KEY, String(Date.now()));
         setSyncButtonBadge('☁️ 已同步 ✓', true);
+
         if (!silent) {
-          alert('✅ 已從雲端同步最新資料！');
+          const s = mergeRes.stats;
+          const summaryParts = [];
+          if (s.addedItems > 0) summaryParts.push(`新增戰利品 ${s.addedItems} 筆`);
+          if (s.updatedItems > 0) summaryParts.push(`更新戰利品 ${s.updatedItems} 筆`);
+          if (s.removedItems > 0) summaryParts.push(`同步刪除戰利品 ${s.removedItems} 筆`);
+          if (s.addedWish > 0) summaryParts.push(`新增願望 ${s.addedWish} 筆`);
+          if (s.updatedWish > 0) summaryParts.push(`更新願望 ${s.updatedWish} 筆`);
+          if (s.removedWish > 0) summaryParts.push(`同步刪除願望 ${s.removedWish} 筆`);
+          if (s.rateUpdated) summaryParts.push(`匯率更新為 ${mergeRes.payload.jpyRate}`);
+          if (mergeRes.cloudNeedsPush) summaryParts.push('已將本機最新異動同步至雲端');
+
+          alert(summaryParts.length > 0
+            ? `✅ 合併同步完成！\n• ${summaryParts.join('\n• ')}`
+            : '✅ 合併同步完成，兩端資料已經完全一致！');
         }
         return true;
       } catch (err) {
         setSyncButtonBadge('☁️ 同步失敗', false);
         if (!silent) {
-          alert(`❌ 讀取雲端資料失敗（${err.message}），請檢查 Token 與 Gist ID。`);
+          alert(`❌ 雲端同步失敗（${err.message}），請確認 Token 有效、勾選 gist 權限且 Gist ID 正確。`);
         }
         return false;
+      } finally {
+        isSyncing = false;
+        if (pendingResync) {
+          pendingResync = false;
+          setTimeout(() => syncWithGist(true), 400);
+        }
       }
     }
 
-    function manualPullGist() {
-      pullFromGist(false).then(() => openSyncModal());
+    async function pushToGist(silent = true) {
+      return await syncWithGist(silent);
     }
 
-    function manualPushGist() {
-      localStorage.setItem(LOCAL_UPDATED_KEY, String(Date.now()));
-      pushToGist(false).then(() => openSyncModal());
+    async function pullFromGist(silent = true) {
+      return await syncWithGist(silent);
+    }
+
+    async function forcePullGist() {
+      const cfg = getGistConfig();
+      if (!cfg || !cfg.token || !cfg.gistId) {
+        alert('尚未設定 Token 或 Gist ID！');
+        return;
+      }
+      if (!confirm('確定要以「雲端資料」完全覆蓋目前這台裝置的本機資料嗎？\n建議先匯出 JSON 備份。')) return;
+      setSyncButtonBadge('☁️ 同步中...', false);
+      try {
+        const cloudPayload = await fetchCloudPayloadFromGist(cfg);
+        if (!cloudPayload) {
+          alert('雲端 Gist 內沒有資料可供還原。');
+          return;
+        }
+        applyMergedPayloadLocally({
+          schemaVersion: 2,
+          updatedAt: Number(cloudPayload.updatedAt) || Date.now(),
+          items: Array.isArray(cloudPayload.items) ? cloudPayload.items : [],
+          wishlistItems: Array.isArray(cloudPayload.wishlistItems) ? cloudPayload.wishlistItems : [],
+          savedFriends: Array.isArray(cloudPayload.savedFriends) ? cloudPayload.savedFriends : [],
+          deletedIds: cloudPayload.deletedIds || { items: {}, wishlist: {} },
+          jpyRate: Number(cloudPayload.jpyRate) > 0 ? Number(cloudPayload.jpyRate) : getSavedJpyRate(),
+          jpyRateUpdatedAt: Number(cloudPayload.jpyRateUpdatedAt) || 0
+        });
+        localStorage.setItem(LAST_SYNC_KEY, String(Date.now()));
+        setSyncButtonBadge('☁️ 已同步 ✓', true);
+        alert('✅ 已以雲端資料覆蓋本機！');
+        openSyncModal();
+      } catch (err) {
+        setSyncButtonBadge('☁️ 同步失敗', false);
+        alert(`❌ 讀取雲端資料失敗（${err.message}）。`);
+      }
+    }
+
+    async function forcePushGist() {
+      const cfg = getGistConfig();
+      if (!cfg || !cfg.token) {
+        alert('尚未設定 GitHub Token！');
+        return;
+      }
+      if (!confirm('確定要以「這台裝置的本機資料」完全覆蓋雲端 Gist 嗎？')) return;
+      setSyncButtonBadge('☁️ 同步中...', false);
+      try {
+        localStorage.setItem(LOCAL_UPDATED_KEY, String(Date.now()));
+        await uploadPayloadToGist(cfg, buildLocalPayload());
+        localStorage.setItem(LAST_SYNC_KEY, String(Date.now()));
+        setSyncButtonBadge('☁️ 已同步 ✓', true);
+        alert('✅ 已將本機資料強制覆蓋上傳雲端！');
+        openSyncModal();
+      } catch (err) {
+        setSyncButtonBadge('☁️ 同步失敗', false);
+        alert(`❌ 上傳覆蓋失敗（${err.message}）。`);
+      }
     }
 
     function scheduleAutoPushToGist() {
@@ -2254,20 +2982,133 @@
       if (!cfg || !cfg.token) return;
       clearTimeout(syncPushTimer);
       syncPushTimer = setTimeout(() => {
-        pushToGist(true);
+        syncWithGist(true);
       }, 1200);
     }
 
     function copyDevicePairLink() {
       const cfg = getGistConfig();
       if (!cfg || !cfg.token || !cfg.gistId) {
-        alert('請先完成「儲存並立即同步」取得 Gist ID 後，再複製手機綁定網址！');
+        alert('請先完成「儲存並合併同步」取得 Gist ID 後，再複製手機綁定網址！');
         return;
       }
       const pairPayload = utf8ToB64(JSON.stringify({ t: cfg.token, g: cfg.gistId }));
       const baseUrl = window.location.href.split('#')[0].split('?')[0];
       const pairUrl = `${baseUrl}#sync=${pairPayload}`;
-      copyTextToClipboard(pairUrl, '✅ 已複製手機一鍵綁定網址！傳到手機 Safari 打開即可自動同步 ☁️');
+      copyTextToClipboard(pairUrl, '✅ 已複製手機一鍵綁定網址！傳到手機 Safari 打開將自動合併兩端資料 ☁️');
+    }
+
+    // ==================== 本機 JSON 備份（匯出 ／ 匯入） ====================
+    function exportJsonBackup() {
+      const localPayload = buildLocalPayload();
+      const backupObj = {
+        app: 'chiikawatan',
+        schemaVersion: 2,
+        exportedAt: Date.now(),
+        items: localPayload.items,
+        wishlistItems: localPayload.wishlistItems,
+        savedFriends: localPayload.savedFriends,
+        deletedIds: localPayload.deletedIds,
+        jpyRate: localPayload.jpyRate,
+        jpyRateUpdatedAt: localPayload.jpyRateUpdatedAt
+      };
+
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const fileName = `chiikawatan_backup_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(url);
+      }, 1000);
+    }
+
+    function handleImportJsonBackup(inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const modeEl = document.getElementById('backupImportMode');
+      const mode = modeEl ? modeEl.value : 'merge';
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          if (!parsed || (!Array.isArray(parsed.items) && !Array.isArray(parsed.wishlistItems))) {
+            alert('❌ 備份檔格式不符，請選擇由吉派坦匯出的 .json 檔案。');
+            return;
+          }
+
+          if (mode === 'replace') {
+            if (!confirm(`確定要以備份檔完全覆蓋目前資料嗎？\n備份內容：戰利品 ${(parsed.items || []).length} 筆、願望 ${(parsed.wishlistItems || []).length} 筆\n（若已綁定雲端，雲端也會一併還原成這份備份）`)) {
+              return;
+            }
+            const restoredAt = Date.now();
+            const stampedItems = (Array.isArray(parsed.items) ? parsed.items : []).map(it => ({
+              ...it,
+              isEditing: false,
+              updatedAt: restoredAt
+            }));
+            const stampedWish = (Array.isArray(parsed.wishlistItems) ? parsed.wishlistItems : []).map(w => ({
+              ...w,
+              isEditing: false,
+              updatedAt: restoredAt
+            }));
+            const restoredPayload = {
+              schemaVersion: 2,
+              updatedAt: restoredAt,
+              items: stampedItems,
+              wishlistItems: stampedWish,
+              savedFriends: Array.isArray(parsed.savedFriends) ? parsed.savedFriends : [],
+              deletedIds: parsed.deletedIds || { items: {}, wishlist: {} },
+              jpyRate: Number(parsed.jpyRate) > 0 ? Number(parsed.jpyRate) : getSavedJpyRate(),
+              jpyRateUpdatedAt: Number(parsed.jpyRate) > 0 ? restoredAt : getSavedJpyRateUpdatedAt()
+            };
+            applyMergedPayloadLocally(restoredPayload);
+
+            // 完全覆蓋還原時直接覆寫雲端，避免舊刪除紀錄把剛還原的資料再次刪除
+            const cfg = getGistConfig();
+            let cloudMsg = '';
+            if (cfg && cfg.token && cfg.gistId) {
+              try {
+                setSyncButtonBadge('☁️ 同步中...', false);
+                await uploadPayloadToGist(cfg, restoredPayload);
+                localStorage.setItem(LAST_SYNC_KEY, String(Date.now()));
+                setSyncButtonBadge('☁️ 已同步 ✓', true);
+                cloudMsg = '\n已同步覆蓋更新雲端 Gist！';
+              } catch (syncErr) {
+                setSyncButtonBadge('☁️ 同步失敗', false);
+                cloudMsg = `\n⚠️ 雲端同步失敗（${syncErr.message}），稍後請手動按「覆蓋雲端」。`;
+              }
+            }
+            alert(`✅ 已完全還原備份！（戰利品 ${restoredPayload.items.length} 筆、願望 ${restoredPayload.wishlistItems.length} 筆）${cloudMsg}`);
+          } else {
+            const localPayload = buildLocalPayload();
+            const mergeRes = mergePayloads(localPayload, parsed);
+            applyMergedPayloadLocally(mergeRes.payload);
+            scheduleAutoPushToGist();
+            const s = mergeRes.stats;
+            alert(`✅ 已合併匯入備份檔！\n• 新增戰利品 ${s.addedItems} 筆、更新 ${s.updatedItems} 筆\n• 新增願望 ${s.addedWish} 筆、更新 ${s.updatedWish} 筆\n• 目前共 ${mergeRes.payload.items.length} 筆戰利品`);
+          }
+          openSyncModal();
+        } catch (err) {
+          alert(`❌ 匯入失敗（${err.message || '檔案損毀或儲存空間已滿'}）。`);
+        } finally {
+          inputEl.value = '';
+        }
+      };
+      reader.onerror = () => {
+        alert('❌ 讀取檔案失敗，請再試一次。');
+        inputEl.value = '';
+      };
+      reader.readAsText(file, 'utf-8');
     }
 
     // ==================== 處理外部網址參數（手機配對 / 小幫手匯入） ====================
@@ -2286,7 +3127,7 @@
               gistId: decoded.g || ''
             }));
             handled = true;
-            await pullFromGist(false);
+            await syncWithGist(false);
           }
         } catch (e) {}
       }
@@ -2342,13 +3183,12 @@
         dupWarnEl.classList.remove('show');
       }
 
-      // 匯率優先順序：腳本傳入 > 本機記憶 > 預設 0.215
-      const savedRate = parseFloat(localStorage.getItem(JPY_RATE_KEY));
-      const initialRate = Number(data.rate) > 0
-        ? Number(data.rate)
-        : ((!isNaN(savedRate) && savedRate > 0) ? savedRate : DEFAULT_JPY_RATE);
+      // 匯率優先順序：腳本傳入 > 本機記憶 > 預設 0.215（不自動覆寫雲端時間戳）
+      const initialRate = Number(data.rate) > 0 ? Number(data.rate) : getSavedJpyRate();
       document.getElementById('impJpyRate').value = initialRate;
-      localStorage.setItem(JPY_RATE_KEY, String(initialRate));
+      if (!localStorage.getItem(JPY_RATE_KEY)) {
+        setSavedJpyRate(initialRate, 0, false);
+      }
 
       setSelectIfValid(document.getElementById('impPayment'), data.payment);
       setSelectIfValid(document.getElementById('impStatus'), data.status);
@@ -2391,7 +3231,7 @@
     function handleImpRateChange() {
       const rate = parseFloat(document.getElementById('impJpyRate').value);
       if (isNaN(rate) || rate <= 0) return;
-      localStorage.setItem(JPY_RATE_KEY, String(rate));
+      setSavedJpyRate(rate, Date.now(), true);
       updateImportLiveLabels();
     }
 
@@ -2512,7 +3352,9 @@
     function confirmHelperImport() {
       if (!pendingHelperImportData || pendingImportRows.length === 0) return;
       const rate = parseFloat(document.getElementById('impJpyRate').value) || DEFAULT_JPY_RATE;
-      localStorage.setItem(JPY_RATE_KEY, String(rate));
+      if (rate !== getSavedJpyRate()) {
+        setSavedJpyRate(rate, Date.now(), false);
+      }
 
       const payment = document.getElementById('impPayment').value;
       const status = document.getElementById('impStatus').value;
@@ -2571,7 +3413,8 @@
           images: savedImgs,
           note: finalNote || '無備註',
           isEditing: false,
-          date: orderDate
+          date: orderDate,
+          updatedAt: Date.now()
         });
       });
 
@@ -2604,10 +3447,25 @@
     }
 
     // ==================== 類別與倒數 ====================
+    function toggleShippingOwnerFields() {
+      const ownerSel = document.getElementById('shipOwner');
+      const box = document.getElementById('shipFriendBox');
+      if (!ownerSel || !box) return;
+      const isGrp = ownerSel.value === 'group';
+      box.style.display = isGrp ? 'grid' : 'none';
+      if (isGrp) syncFriendLists();
+    }
+
     function toggleCategoryFields() {
       const cat = document.getElementById('itemCategory').value;
       const groupDiv = document.getElementById('groupFields');
+      const shipDiv = document.getElementById('shippingFields');
       const wishDiv = document.getElementById('wishlistFields');
+      const qtyGroup = document.getElementById('itemQuantityGroup');
+      const qtyInput = document.getElementById('itemQuantity');
+      const nameLabel = document.getElementById('itemNameLabel');
+      const nameInput = document.getElementById('itemName');
+      const priceLabel = document.getElementById('itemPriceLabel');
       const ledgerPriceGroup = document.getElementById('ledgerPriceGroup');
       const ledgerPaymentGroup = document.getElementById('ledgerPaymentGroup');
       const ledgerStatusGroup = document.getElementById('ledgerStatusGroup');
@@ -2615,9 +3473,17 @@
       const submitBtn = document.getElementById('btnFormSubmit');
       const heading = document.getElementById('formHeading');
 
+      submitBtn.classList.remove('wish-mode', 'shipping-mode');
+
       if (cat === 'wishlist') {
         groupDiv.style.display = 'none';
+        shipDiv.style.display = 'none';
         wishDiv.style.display = 'grid';
+        qtyGroup.style.display = 'flex';
+        qtyInput.setAttribute('required', 'required');
+        nameLabel.textContent = '品名 *';
+        nameInput.placeholder = '例：栗子秋刀魚鑰匙圈';
+        nameInput.setAttribute('required', 'required');
         ledgerPriceGroup.style.display = 'none';
         ledgerPaymentGroup.style.display = 'none';
         ledgerStatusGroup.style.display = 'none';
@@ -2625,27 +3491,80 @@
         heading.textContent = '✦ 新增願望🌠';
         submitBtn.textContent = '加入願望清單 🌠';
         submitBtn.classList.add('wish-mode');
+      } else if (cat === 'shipping') {
+        groupDiv.style.display = 'none';
+        wishDiv.style.display = 'none';
+        shipDiv.style.display = 'grid';
+        qtyGroup.style.display = 'none';
+        qtyInput.removeAttribute('required');
+        nameLabel.textContent = '運費標題（選填）';
+        nameInput.placeholder = '留白預設：二補國際運費（例：12月海運箱 #3）';
+        nameInput.removeAttribute('required');
+        priceLabel.textContent = '運費金額 (NTD) *';
+        itemPriceInput.placeholder = '例：320';
+        ledgerPriceGroup.style.display = 'flex';
+        ledgerPaymentGroup.style.display = 'flex';
+        ledgerStatusGroup.style.display = 'flex';
+        itemPriceInput.setAttribute('required', 'required');
+        heading.textContent = '✦ 二補國際運費✈️';
+        submitBtn.textContent = '記錄二補國際運費 ✈️';
+        submitBtn.classList.add('shipping-mode');
+        toggleShippingOwnerFields();
+        syncFriendLists();
       } else {
         wishDiv.style.display = 'none';
+        shipDiv.style.display = 'none';
         groupDiv.style.display = cat === 'group' ? 'grid' : 'none';
+        qtyGroup.style.display = 'flex';
+        qtyInput.setAttribute('required', 'required');
+        nameLabel.textContent = '品名 *';
+        nameInput.placeholder = '例：栗子秋刀魚鑰匙圈';
+        nameInput.setAttribute('required', 'required');
+        priceLabel.textContent = '單價 (NTD) *';
+        itemPriceInput.placeholder = '例：560';
         ledgerPriceGroup.style.display = 'flex';
         ledgerPaymentGroup.style.display = 'flex';
         ledgerStatusGroup.style.display = 'flex';
         itemPriceInput.setAttribute('required', 'required');
         heading.textContent = '✦ 討伐報酬💵';
         submitBtn.textContent = '納入討伐帳本 🍺 ハーッ！';
-        submitBtn.classList.remove('wish-mode');
         if (cat === 'group') syncFriendLists();
       }
+    }
+
+    function jumpToShippingForm(forCurrentGroupFriend = false) {
+      const catSelect = document.getElementById('itemCategory');
+      catSelect.value = 'shipping';
+      if (forCurrentGroupFriend) {
+        document.getElementById('shipOwner').value = 'group';
+        const selFriend = document.getElementById('filterFriend').value;
+        if (selFriend && selFriend !== '全部吉友') {
+          document.getElementById('shipFriendName').value = selFriend;
+        }
+      }
+      toggleCategoryFields();
+      document.getElementById('mainFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setShipOwnerFilter(mode) {
+      shipOwnerFilter = mode;
+      document.getElementById('btnShipFilterAll').classList.toggle('active-ship', mode === 'all');
+      document.getElementById('btnShipFilterPersonal').classList.toggle('active-ship', mode === 'personal');
+      document.getElementById('btnShipFilterGroup').classList.toggle('active-ship', mode === 'group');
+      renderItems();
+    }
+
+    function toggleShipUnpaidFilter() {
+      shipUnpaidOnly = !shipUnpaidOnly;
+      document.getElementById('btnShipFilterUnpaid').classList.toggle('active-unpaid', shipUnpaidOnly);
+      renderItems();
     }
 
     function autoEstimateWishNtd() {
       const jpy = parseFloat(document.getElementById('wishJpyPrice').value);
       const ntdInput = document.getElementById('wishEstNtd');
       if (!isNaN(jpy) && jpy > 0) {
-        const savedRate = parseFloat(localStorage.getItem(JPY_RATE_KEY));
-        const rate = (!isNaN(savedRate) && savedRate > 0) ? savedRate : DEFAULT_JPY_RATE;
-        ntdInput.value = Math.round(jpy * rate);
+        ntdInput.value = Math.round(jpy * getSavedJpyRate());
       } else {
         ntdInput.value = '';
       }
@@ -2698,20 +3617,24 @@
       selectedIds.clear();
 
       document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.remove('active', 'wish-tab');
+        b.classList.remove('active', 'wish-tab', 'shipping-tab');
       });
       btn.classList.add('active');
       if (cat === 'wishlist') {
         btn.classList.add('wish-tab');
+      } else if (cat === 'shipping') {
+        btn.classList.add('shipping-tab');
       }
 
       const dash = document.getElementById('groupDashboard');
+      const shipDash = document.getElementById('shippingDashboard');
       const countdownBox = document.getElementById('fridayCountdownBox');
       const statusFilterGroup = document.getElementById('statusFilterGroup');
       const batchLedgerBtns = document.getElementById('batchLedgerButtons');
       const batchWishBtns = document.getElementById('batchWishlistButtons');
 
       dash.classList.toggle('show', cat === 'group');
+      shipDash.classList.toggle('show', cat === 'shipping');
       countdownBox.classList.toggle('show', cat === 'wishlist');
       statusFilterGroup.style.display = cat === 'wishlist' ? 'none' : 'block';
       batchLedgerBtns.style.display = cat === 'wishlist' ? 'none' : 'grid';
@@ -2780,16 +3703,22 @@
       const friendFilter = document.getElementById('filterFriend').value;
 
       return items.filter(item => {
-        if (currentCategoryFilter === 'personal' && item.category === 'group') return false;
+        if (currentCategoryFilter === 'personal' && item.category !== 'personal') return false;
         if (currentCategoryFilter === 'group') {
-          if (item.category !== 'group') return false;
+          if (!isGroupLike(item)) return false;
           if (friendFilter !== '全部吉友' && item.friendName !== friendFilter) return false;
           if (filterUnpaidOnly && item.moneyStatus === 'paid') return false;
           if (filterUndeliveredOnly && item.handoverStatus === 'done') return false;
         }
+        if (currentCategoryFilter === 'shipping') {
+          if (!isShippingItem(item)) return false;
+          const owner = item.shipOwner === 'group' ? 'group' : 'personal';
+          if (shipOwnerFilter !== 'all' && owner !== shipOwnerFilter) return false;
+          if (shipUnpaidOnly && (owner !== 'group' || item.moneyStatus === 'paid')) return false;
+        }
         if (filter !== '全部' && item.status !== filter) return false;
         if (keyword) {
-          const hay = `${item.name || ''} ${item.friendName || ''} ${item.note || ''} ${item.payment || ''}`.toLowerCase();
+          const hay = `${item.name || ''} ${item.friendName || ''} ${item.note || ''} ${item.payment || ''} ${item.shipMethod || ''} ${item.shipTracking || ''}`.toLowerCase();
           if (!hay.includes(keyword)) return false;
         }
         return true;
@@ -2814,7 +3743,10 @@
         return;
       }
       items.forEach(item => {
-        if (selectedIds.has(item.id)) item.status = newStatus;
+        if (selectedIds.has(item.id)) {
+          item.status = newStatus;
+          touchItem(item);
+        }
       });
       const count = selectedIds.size;
       selectedIds.clear();
@@ -2828,7 +3760,10 @@
         return;
       }
       items.forEach(item => {
-        if (selectedIds.has(item.id)) item.moneyStatus = 'paid';
+        if (selectedIds.has(item.id) && isGroupLike(item)) {
+          item.moneyStatus = 'paid';
+          touchItem(item);
+        }
       });
       const count = selectedIds.size;
       selectedIds.clear();
@@ -2842,7 +3777,10 @@
         return;
       }
       items.forEach(item => {
-        if (selectedIds.has(item.id)) item.handoverStatus = 'done';
+        if (selectedIds.has(item.id) && isGroupLike(item)) {
+          item.handoverStatus = 'done';
+          touchItem(item);
+        }
       });
       const count = selectedIds.size;
       selectedIds.clear();
@@ -2858,10 +3796,12 @@
       if (!confirm(`確定要刪除已勾選的 ${selectedIds.size} 筆紀錄嗎？`)) return;
 
       if (currentCategoryFilter === 'wishlist') {
+        selectedIds.forEach(id => recordDeletion('wishlist', id));
         wishlistItems = wishlistItems.filter(w => !selectedIds.has(w.id));
         selectedIds.clear();
         saveWishlistAndRender();
       } else {
+        selectedIds.forEach(id => recordDeletion('items', id));
         items = items.filter(it => !selectedIds.has(it.id));
         selectedIds.clear();
         saveAndRender();
@@ -3133,6 +4073,7 @@
     });
 
     const defaultPlaceholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='200' viewBox='0 0 220 200'%3E%3Crect fill='%23FBF6F0' width='220' height='200'/%3E%3Ctext fill='%238D5B4C' font-size='15' font-family='sans-serif' font-weight='bold' x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle'%3E🍢 暫無商品圖片%3C/text%3E%3C/svg%3E";
+    const shippingPlaceholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='200' viewBox='0 0 220 200'%3E%3Crect fill='%23E6F4F3' width='220' height='200'/%3E%3Ctext fill='%2300695C' font-size='44' x='50%25' y='44%25' dominant-baseline='middle' text-anchor='middle'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3Ctext fill='%2300695C' font-size='15' font-family='sans-serif' font-weight='bold' x='50%25' y='69%25' dominant-baseline='middle' text-anchor='middle'%3E%E4%BA%8C%E8%A3%9C%E5%9C%8B%E9%9A%9B%E9%81%8B%E8%B2%BB%3C/text%3E%3C/svg%3E";
 
     document.getElementById('itemForm').addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -3166,7 +4107,7 @@
       }
 
       if (images.length === 0) {
-        images = [defaultPlaceholder];
+        images = [category === 'shipping' ? shippingPlaceholder : defaultPlaceholder];
       }
 
       if (category === 'wishlist') {
@@ -3185,13 +4126,60 @@
           images,
           note: note || '無備註',
           isEditing: false,
-          date: new Date().toLocaleDateString()
+          date: new Date().toLocaleDateString(),
+          updatedAt: Date.now()
         };
 
         wishlistItems.unshift(newWish);
         const savedOk = saveWishlistAndRender();
         if (!savedOk) {
           wishlistItems.shift();
+          renderItems();
+          return;
+        }
+      } else if (category === 'shipping') {
+        const shipOwner = document.getElementById('shipOwner').value === 'group' ? 'group' : 'personal';
+        const shipMethod = document.getElementById('shipMethod').value;
+        const shipTracking = document.getElementById('shipTracking').value.trim();
+        const shipFriendName = document.getElementById('shipFriendName').value.trim();
+        const shipMoneyStatus = document.getElementById('shipMoneyStatus').value;
+        const shipHandoverStatus = document.getElementById('shipHandoverStatus').value;
+        const price = parseFloat(document.getElementById('itemPrice').value) || 0;
+        const payment = document.getElementById('itemPayment').value;
+        const status = document.getElementById('itemStatus').value;
+
+        if (shipOwner === 'group') {
+          rememberFriendName(shipFriendName);
+        }
+
+        const finalName = name || '二補國際運費';
+        const newItem = {
+          id: Date.now(),
+          category: 'shipping',
+          shipOwner,
+          shipMethod,
+          shipTracking,
+          quantity: 1,
+          pieceCount: 0,
+          friendName: shipOwner === 'group' ? (shipFriendName || '神秘吉友') : '',
+          extraFee: 0,
+          moneyStatus: shipOwner === 'group' ? shipMoneyStatus : 'paid',
+          handoverStatus: shipOwner === 'group' ? shipHandoverStatus : 'done',
+          name: finalName,
+          price,
+          payment,
+          status,
+          images: images,
+          note: note || '無備註',
+          isEditing: false,
+          date: new Date().toLocaleDateString(),
+          updatedAt: Date.now()
+        };
+
+        items.unshift(newItem);
+        const savedOk = saveAndRender();
+        if (!savedOk) {
+          items.shift();
           renderItems();
           return;
         }
@@ -3223,7 +4211,8 @@
           images: images,
           note: note || '無備註',
           isEditing: false,
-          date: new Date().toLocaleDateString()
+          date: new Date().toLocaleDateString(),
+          updatedAt: Date.now()
         };
 
         items.unshift(newItem);
@@ -3257,6 +4246,7 @@
       } else {
         item.moneyStatus = 'unpaid';
       }
+      touchItem(item);
       saveAndRender();
     }
 
@@ -3264,6 +4254,7 @@
       const item = items.find(i => i.id === id);
       if (!item) return;
       item.handoverStatus = item.handoverStatus === 'done' ? 'pending' : 'done';
+      touchItem(item);
       saveAndRender();
     }
 
@@ -3271,6 +4262,7 @@
       const item = items.find(i => i.id === id);
       if (!item) return;
       item.status = newStatus;
+      touchItem(item);
       saveAndRender();
     }
 
@@ -3280,8 +4272,9 @@
       if (!item || !item.images) return;
       item.images.splice(imgIndex, 1);
       if (item.images.length === 0) {
-        item.images = [defaultPlaceholder];
+        item.images = [isShippingItem(item) ? shippingPlaceholder : defaultPlaceholder];
       }
+      touchItem(item);
       renderItems();
     }
 
@@ -3342,6 +4335,34 @@
       }
     }
 
+    function toggleEditCardFields(id) {
+      const catEl = document.getElementById(`edit-cat-${id}`);
+      if (!catEl) return;
+      const cat = catEl.value;
+      const qtyBox = document.getElementById(`edit-qty-wrap-${id}`);
+      const shipBox = document.getElementById(`edit-ship-wrap-${id}`);
+      const extraBox = document.getElementById(`edit-extra-wrap-${id}`);
+      const friendBox = document.getElementById(`edit-friend-wrap-${id}`);
+      const priceLbl = document.getElementById(`edit-price-lbl-${id}`);
+      const ownerEl = document.getElementById(`edit-ship-owner-${id}`);
+
+      const isShip = cat === 'shipping';
+      const isGrp = cat === 'group';
+      const isShipGrp = isShip && ownerEl && ownerEl.value === 'group';
+
+      if (qtyBox) qtyBox.style.display = isShip ? 'none' : 'flex';
+      if (shipBox) shipBox.style.display = isShip ? 'flex' : 'none';
+      if (extraBox) extraBox.style.display = isGrp ? 'flex' : 'none';
+      if (friendBox) friendBox.style.display = (isGrp || isShipGrp) ? 'flex' : 'none';
+      if (priceLbl) {
+        if (isShip) priceLbl.textContent = '運費金額 (NTD)：';
+        else {
+          const targetItem = items.find(i => i.id === id);
+          priceLbl.textContent = (targetItem && targetItem.isOrderBundle) ? '商品總額 (NTD)：' : '單價 (NTD)：';
+        }
+      }
+    }
+
     function toggleEditItem(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
@@ -3356,26 +4377,62 @@
 
         const catVal = document.getElementById(`edit-cat-${id}`).value;
         item.category = catVal;
-        if (item.isOrderBundle) {
+
+        if (catVal === 'shipping') {
           item.quantity = 1;
-          item.pieceCount = qtyVal;
-        } else {
-          item.quantity = qtyVal;
-        }
-
-        if (catVal === 'group') {
-          const editedFriend = document.getElementById(`edit-friend-${id}`).value.trim();
-          rememberFriendName(editedFriend);
-          item.friendName = editedFriend || '神秘吉友';
-          item.extraFee = Math.max(0, parseFloat(document.getElementById(`edit-extra-${id}`).value) || 0);
-          item.moneyStatus = document.getElementById(`edit-money-${id}`).value;
-          item.handoverStatus = document.getElementById(`edit-handover-${id}`).value;
-        } else {
-          item.friendName = '';
+          item.pieceCount = 0;
+          item.isOrderBundle = false;
+          const shipOwner = document.getElementById(`edit-ship-owner-${id}`).value === 'group' ? 'group' : 'personal';
+          item.shipOwner = shipOwner;
+          item.shipMethod = document.getElementById(`edit-ship-method-${id}`).value;
+          item.shipTracking = document.getElementById(`edit-ship-tracking-${id}`).value.trim();
           item.extraFee = 0;
+          if (shipOwner === 'group') {
+            const editedFriend = document.getElementById(`edit-friend-${id}`).value.trim();
+            rememberFriendName(editedFriend);
+            item.friendName = editedFriend || '神秘吉友';
+            item.moneyStatus = document.getElementById(`edit-money-${id}`).value;
+            item.handoverStatus = document.getElementById(`edit-handover-${id}`).value;
+          } else {
+            item.friendName = '';
+            item.moneyStatus = 'paid';
+            item.handoverStatus = 'done';
+          }
+          item.name = nameVal || '二補國際運費';
+          if (item.images.length === 1 && item.images[0] === defaultPlaceholder) {
+            item.images = [shippingPlaceholder];
+          }
+        } else {
+          item.shipOwner = '';
+          item.shipMethod = '';
+          item.shipTracking = '';
+          if (item.isOrderBundle) {
+            item.quantity = 1;
+            item.pieceCount = qtyVal;
+          } else {
+            item.quantity = qtyVal;
+          }
+
+          if (catVal === 'group') {
+            const editedFriend = document.getElementById(`edit-friend-${id}`).value.trim();
+            rememberFriendName(editedFriend);
+            item.friendName = editedFriend || '神秘吉友';
+            item.extraFee = Math.max(0, parseFloat(document.getElementById(`edit-extra-${id}`).value) || 0);
+            item.moneyStatus = document.getElementById(`edit-money-${id}`).value;
+            item.handoverStatus = document.getElementById(`edit-handover-${id}`).value;
+          } else {
+            item.friendName = '';
+            item.extraFee = 0;
+            item.moneyStatus = 'paid';
+            item.handoverStatus = 'done';
+          }
+
+          if (nameVal) item.name = nameVal;
+          if (item.images.length === 1 && item.images[0] === shippingPlaceholder) {
+            item.images = [defaultPlaceholder];
+          }
         }
 
-        if (nameVal) item.name = nameVal;
         item.price = priceVal;
         item.payment = paymentVal;
         item.note = noteVal || '無備註';
@@ -3383,7 +4440,7 @@
         if (newUrlVal) {
           const extraUrls = newUrlVal.split(',').map(u => u.trim()).filter(u => u.startsWith('http'));
           if (extraUrls.length > 0) {
-            if (item.images.length === 1 && item.images[0] === defaultPlaceholder) {
+            if (item.images.length === 1 && (item.images[0] === defaultPlaceholder || item.images[0] === shippingPlaceholder)) {
               item.images = extraUrls;
             } else {
               item.images = item.images.concat(extraUrls);
@@ -3392,11 +4449,12 @@
         }
 
         item.isEditing = false;
+        touchItem(item);
+        saveAndRender();
       } else {
         item.isEditing = true;
+        renderItems();
       }
-
-      saveAndRender();
     }
 
     function toggleEditWishItem(id) {
@@ -3433,15 +4491,17 @@
         }
 
         wish.isEditing = false;
+        touchItem(wish);
+        saveWishlistAndRender();
       } else {
         wish.isEditing = true;
+        renderItems();
       }
-
-      saveWishlistAndRender();
     }
 
     function deleteItem(id) {
       if (confirm('確定要刪除這筆討伐紀錄嗎？')) {
+        recordDeletion('items', id);
         items = items.filter(item => item.id !== id);
         selectedIds.delete(id);
         saveAndRender();
@@ -3450,6 +4510,7 @@
 
     function deleteWishItem(id) {
       if (confirm('確定要刪除這筆願望項目嗎？')) {
+        recordDeletion('wishlist', id);
         wishlistItems = wishlistItems.filter(w => w.id !== id);
         selectedIds.delete(id);
         saveWishlistAndRender();
@@ -3462,8 +4523,7 @@
       convertingWishId = id;
       syncFriendLists();
 
-      const savedRate = parseFloat(localStorage.getItem(JPY_RATE_KEY));
-      const rate = (!isNaN(savedRate) && savedRate > 0) ? savedRate : DEFAULT_JPY_RATE;
+      const rate = getSavedJpyRate();
 
       document.getElementById('convertItemTitle').textContent = `${wish.name} (x${wish.quantity || 1})`;
       document.getElementById('convCategory').value = 'personal';
@@ -3520,16 +4580,24 @@
         images: wish.images && wish.images.length > 0 ? [...wish.images] : [defaultPlaceholder],
         note: mergedNote,
         isEditing: false,
-        date: new Date().toLocaleDateString()
+        date: new Date().toLocaleDateString(),
+        updatedAt: Date.now()
       };
 
-      items.unshift(newLedgerItem);
-      wishlistItems = wishlistItems.filter(w => w.id !== convertingWishId);
+      const prevItems = items;
+      const prevWish = wishlistItems;
+      const convertedWishId = convertingWishId;
+
+      items = [newLedgerItem, ...items];
+      wishlistItems = wishlistItems.filter(w => w.id !== convertedWishId);
 
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
         localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistItems));
+        recordDeletion('wishlist', convertedWishId);
       } catch (e) {
+        items = prevItems;
+        wishlistItems = prevWish;
         alert('儲存空間不足，請先釋放部分空間！');
         return;
       }
@@ -3580,6 +4648,7 @@
       // 同步更新各處的常用吉友快速點選標籤（手機版直接點選免打字）
       const targetMap = {
         friendQuickChips: 'itemFriendName',
+        shipFriendQuickChips: 'shipFriendName',
         convFriendQuickChips: 'convFriendName'
       };
       Object.keys(targetMap).forEach(chipBoxId => {
@@ -3606,6 +4675,7 @@
     }
 
     function getItemPieceCount(item) {
+      if (isShippingItem(item)) return 0;
       if (item.isOrderBundle) {
         return Math.max(1, Number(item.pieceCount) || 1);
       }
@@ -3614,6 +4684,9 @@
 
     function getItemTotal(item) {
       const unitPrice = Number(item.price) || 0;
+      if (isShippingItem(item)) {
+        return unitPrice;
+      }
       const extra = item.category === 'group' ? (Number(item.extraFee) || 0) : 0;
       if (item.isOrderBundle) {
         return unitPrice + extra;
@@ -3634,13 +4707,13 @@
       const keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
 
       const targetItems = items.filter(item => {
-        if (item.category !== 'group') return false;
+        if (!isGroupLike(item)) return false;
         if (selectedFriend !== '全部吉友' && item.friendName !== selectedFriend) return false;
         if (filterStatus !== '全部' && item.status !== filterStatus) return false;
         if (filterUnpaidOnly && item.moneyStatus === 'paid') return false;
         if (filterUndeliveredOnly && item.handoverStatus === 'done') return false;
         if (keyword) {
-          const hay = `${item.name || ''} ${item.friendName || ''} ${item.note || ''}`.toLowerCase();
+          const hay = `${item.name || ''} ${item.friendName || ''} ${item.note || ''} ${item.shipMethod || ''} ${item.shipTracking || ''}`.toLowerCase();
           if (!hay.includes(keyword)) return false;
         }
         return true;
@@ -3670,6 +4743,11 @@
         const friendPrefix = selectedFriend === '全部吉友' ? `[${item.friendName}] ` : '';
         const extraStr = extra > 0 ? ` + 二補NT$${extra}` : '';
         const moneyText = getMoneyLabel(item.moneyStatus);
+        if (isShippingItem(item)) {
+          const methodTag = item.shipMethod ? `（${item.shipMethod}）` : '';
+          const trackStr = item.shipTracking ? `｜${item.shipTracking}` : '';
+          return `${idx + 1}. ${friendPrefix}[✈️ 二補國際運費] ${item.name}${methodTag}${trackStr}\n   金額：NT$${subTotal.toLocaleString()}\n   狀態：${item.status} ｜ ${moneyText}`;
+        }
         if (item.isOrderBundle) {
           const detailLines = String(item.note || '').split('\n').filter(l => /^\s*[•・\-]\s/.test(l)).map(l => `   ${l.trim()}`).join('\n');
           return `${idx + 1}. ${friendPrefix}${item.name}${detailLines ? '\n' + detailLines : ''}\n   金額：NT$${subTotal.toLocaleString()} (商品$${item.price}${extraStr})\n   狀態：${item.status} ｜ ${moneyText}`;
@@ -3851,28 +4929,45 @@
 
       const friendFilter = document.getElementById('filterFriend').value;
       let count = 0;
+      let shippingCount = 0;
       let groupUnpaidTotal = 0;
       let groupPaidTotal = 0;
+      let shipFriendUnpaid = 0;
+      let shipFriendCount = 0;
 
       visibleList.forEach(item => {
+        const isShip = isShippingItem(item);
         const isBundle = !!item.isOrderBundle;
         const qty = Math.max(1, Number(item.quantity) || 1);
         const pieces = getItemPieceCount(item);
-        count += pieces;
+        if (isShip) {
+          shippingCount++;
+        } else {
+          count += pieces;
+        }
 
+        const fallbackImg = isShip ? shippingPlaceholder : defaultPlaceholder;
         if (!item.images || item.images.length === 0) {
-          item.images = item.image ? [item.image] : [defaultPlaceholder];
+          item.images = item.image ? [item.image] : [fallbackImg];
         }
 
         const isGroup = item.category === 'group';
+        const isShipFriend = isFriendShipping(item);
+        const isFriendRecord = isGroup || isShipFriend;
         const extra = isGroup ? (Number(item.extraFee) || 0) : 0;
         const totalItemPrice = getItemTotal(item);
 
-        if (isGroup) {
+        if (isFriendRecord) {
           if (item.moneyStatus === 'paid') {
             groupPaidTotal += totalItemPrice;
           } else {
             groupUnpaidTotal += totalItemPrice;
+          }
+        }
+        if (isShipFriend) {
+          shipFriendCount++;
+          if (item.moneyStatus !== 'paid') {
+            shipFriendUnpaid += totalItemPrice;
           }
         }
 
@@ -3890,7 +4985,7 @@
           <div class="image-slider-container">
             ${batchCheckHtml}
             ${item.images.length > 1 ? `<span class="image-count-badge">${item.images.length} 張（可橫滑）</span>` : ''}
-            ${item.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src=defaultPlaceholder">`).join('')}
+            ${item.images.map(src => `<img class="slider-img" src="${src}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src=${isShip ? 'shippingPlaceholder' : 'defaultPlaceholder'}">`).join('')}
           </div>
         `;
 
@@ -3906,41 +5001,66 @@
 
           const editChipsHtml = buildFriendChipsHtml(`edit-friend-${item.id}`, allFriends);
 
+          const curShipOwner = isShipFriend ? 'group' : 'personal';
+          const curShipMethod = item.shipMethod || '空運包稅';
           detailsHtml = `
             <div class="edit-mode-form">
               <label>類別：</label>
-              <select id="edit-cat-${item.id}">
-                <option value="personal" ${!isGroup ? 'selected' : ''}>獨自討伐🗡️</option>
+              <select id="edit-cat-${item.id}" onchange="toggleEditCardFields(${item.id})">
+                <option value="personal" ${(!isGroup && !isShip) ? 'selected' : ''}>獨自討伐🗡️</option>
                 <option value="group" ${isGroup ? 'selected' : ''}>團體討伐👥</option>
+                <option value="shipping" ${isShip ? 'selected' : ''}>✈️ 二補國際運費</option>
               </select>
 
-              <label>${isBundle ? '總件數：' : '數量：'}</label>
-              <input type="number" id="edit-qty-${item.id}" value="${pieces}" min="1">
+              <div id="edit-qty-wrap-${item.id}" style="display:${isShip ? 'none' : 'flex'}; flex-direction:column; gap:5px;">
+                <label>${isBundle ? '總件數：' : '數量：'}</label>
+                <input type="number" id="edit-qty-${item.id}" value="${isShip ? 1 : pieces}" min="1">
+              </div>
 
-              <label>吉友名字：</label>
-              <input type="text" id="edit-friend-${item.id}" list="friendNameHistory" value="${escapeHtml(item.friendName || '')}">
-              <div class="friend-quick-chips">${editChipsHtml}</div>
+              <div id="edit-ship-wrap-${item.id}" style="display:${isShip ? 'flex' : 'none'}; flex-direction:column; gap:6px; background:#EBF7F6; padding:9px; border-radius:10px; border:1.5px dashed #4DB6AC;">
+                <label>負擔對象：</label>
+                <select id="edit-ship-owner-${item.id}" onchange="toggleEditCardFields(${item.id})">
+                  <option value="personal" ${curShipOwner === 'personal' ? 'selected' : ''}>獨自負擔🗡️</option>
+                  <option value="group" ${curShipOwner === 'group' ? 'selected' : ''}>吉友負擔👥（納入對帳）</option>
+                </select>
+                <label>集運 / 寄送方式：</label>
+                <select id="edit-ship-method-${item.id}">
+                  ${['空運包稅', '海運包稅', 'EMS / 國際包裹', '台灣國內二補', '其他集運'].map(m =>
+                    `<option value="${m}" ${curShipMethod === m ? 'selected' : ''}>${m}</option>`
+                  ).join('')}
+                </select>
+                <label>重量 / 追蹤單號：</label>
+                <input type="text" id="edit-ship-tracking-${item.id}" value="${escapeHtml(item.shipTracking || '')}" placeholder="選填">
+              </div>
 
-              <label>二補運費 (NTD)：</label>
-              <input type="number" id="edit-extra-${item.id}" value="${extra}" min="0">
+              <div id="edit-friend-wrap-${item.id}" style="display:${isFriendRecord ? 'flex' : 'none'}; flex-direction:column; gap:6px;">
+                <label>吉友名字：</label>
+                <input type="text" id="edit-friend-${item.id}" list="friendNameHistory" value="${escapeHtml(item.friendName || '')}">
+                <div class="friend-quick-chips">${editChipsHtml}</div>
 
-              <label>收款狀態：</label>
-              <select id="edit-money-${item.id}">
-                <option value="unpaid" ${item.moneyStatus === 'unpaid' ? 'selected' : ''}>未收款 💸</option>
-                <option value="partial" ${item.moneyStatus === 'partial' ? 'selected' : ''}>待二補 💳</option>
-                <option value="paid" ${item.moneyStatus === 'paid' ? 'selected' : ''}>已結清 🪙</option>
-              </select>
+                <label>收款狀態：</label>
+                <select id="edit-money-${item.id}">
+                  <option value="unpaid" ${item.moneyStatus === 'unpaid' ? 'selected' : ''}>未收款 💸</option>
+                  <option value="partial" ${item.moneyStatus === 'partial' ? 'selected' : ''}>待二補 💳</option>
+                  <option value="paid" ${item.moneyStatus === 'paid' ? 'selected' : ''}>已結清 🪙</option>
+                </select>
 
-              <label>交貨狀態：</label>
-              <select id="edit-handover-${item.id}">
-                <option value="pending" ${item.handoverStatus !== 'done' ? 'selected' : ''}>待交貨 📦</option>
-                <option value="done" ${item.handoverStatus === 'done' ? 'selected' : ''}>已交貨 🤝</option>
-              </select>
+                <label>交貨狀態：</label>
+                <select id="edit-handover-${item.id}">
+                  <option value="pending" ${item.handoverStatus !== 'done' ? 'selected' : ''}>待交貨 📦</option>
+                  <option value="done" ${item.handoverStatus === 'done' ? 'selected' : ''}>已交貨 🤝</option>
+                </select>
+              </div>
 
-              <label>品名：</label>
+              <div id="edit-extra-wrap-${item.id}" style="display:${isGroup ? 'flex' : 'none'}; flex-direction:column; gap:5px;">
+                <label>二補運費 (NTD)：</label>
+                <input type="number" id="edit-extra-${item.id}" value="${extra}" min="0">
+              </div>
+
+              <label>品名 / 標題：</label>
               <input type="text" id="edit-name-${item.id}" value="${escapeHtml(item.name)}">
 
-              <label>${isBundle ? '商品總額 (NTD)：' : '單價 (NTD)：'}</label>
+              <label id="edit-price-lbl-${item.id}">${isShip ? '運費金額 (NTD)：' : (isBundle ? '商品總額 (NTD)：' : '單價 (NTD)：')}</label>
               <input type="number" id="edit-price-${item.id}" value="${item.price}" min="0">
 
               <label>付款方式：</label>
@@ -3973,29 +5093,43 @@
           const mStatus = item.moneyStatus || 'unpaid';
           const hStatus = item.handoverStatus || 'pending';
 
-          const groupTagHtml = isGroup ? `
-            <div class="tag-row">
-              <span class="badge-friend">👥 吉友：${escapeHtml(item.friendName || '神秘吉友')}</span>
-              <button type="button" class="badge-pill-btn badge-money ${mStatus}" onclick="cycleMoneyStatus(${item.id})">
-                ${getMoneyLabel(mStatus)}
-              </button>
-              <button type="button" class="badge-pill-btn badge-handover ${hStatus}" onclick="toggleHandoverStatus(${item.id})">
-                ${hStatus === 'done' ? '🤝 已交貨' : '📦 待交貨'}
-              </button>
-            </div>
+          const shipBadgeHtml = isShip ? `
+            <span class="badge-shipping">✈️ 二補國際運費</span>
+            ${item.shipMethod ? `<span class="badge-ship-method">${escapeHtml(item.shipMethod)}</span>` : ''}
           ` : '';
 
-          const breakdownHtml = isBundle
-            ? (isGroup && extra > 0 ? `<div class="price-breakdown">商品 $${item.price.toLocaleString()} ＋ 二補 $${extra.toLocaleString()}</div>` : '')
-            : ((qty > 1 || extra > 0) ? `<div class="price-breakdown">單價 $${item.price.toLocaleString()} × ${qty}${extra > 0 ? ` ＋ 二補 $${extra.toLocaleString()}` : ''}</div>` : '');
+          const friendControlsHtml = isFriendRecord ? `
+            <span class="badge-friend">👥 吉友：${escapeHtml(item.friendName || '神秘吉友')}</span>
+            <button type="button" class="badge-pill-btn badge-money ${mStatus}" onclick="cycleMoneyStatus(${item.id})">
+              ${getMoneyLabel(mStatus)}
+            </button>
+            <button type="button" class="badge-pill-btn badge-handover ${hStatus}" onclick="toggleHandoverStatus(${item.id})">
+              ${hStatus === 'done' ? '🤝 已交貨' : '📦 待交貨'}
+            </button>
+          ` : '';
+
+          const tagRowHtml = (shipBadgeHtml || friendControlsHtml)
+            ? `<div class="tag-row">${shipBadgeHtml}${friendControlsHtml}</div>`
+            : '';
+
+          const breakdownHtml = isShip
+            ? ''
+            : (isBundle
+                ? (isGroup && extra > 0 ? `<div class="price-breakdown">商品 $${item.price.toLocaleString()} ＋ 二補 $${extra.toLocaleString()}</div>` : '')
+                : ((qty > 1 || extra > 0) ? `<div class="price-breakdown">單價 $${item.price.toLocaleString()} × ${qty}${extra > 0 ? ` ＋ 二補 $${extra.toLocaleString()}` : ''}</div>` : ''));
+
+          const trackingHtml = (isShip && item.shipTracking)
+            ? `<div class="ship-tracking-row">📦 ${escapeHtml(item.shipTracking)}</div>`
+            : '';
 
           detailsHtml = `
-            ${groupTagHtml}
-            <div class="item-name">${escapeHtml(item.name)}${isBundle ? '' : `<span class="qty-chip">x${qty}</span>`}</div>
+            ${tagRowHtml}
+            <div class="item-name">${escapeHtml(item.name)}${(isBundle || isShip) ? '' : `<span class="qty-chip">x${qty}</span>`}</div>
             <div>
-              <div class="item-price">NT$ ${totalItemPrice.toLocaleString()}</div>
+              <div class="item-price" style="${isShip ? 'color:var(--ship-color);' : ''}">NT$ ${totalItemPrice.toLocaleString()}</div>
               ${breakdownHtml}
             </div>
+            ${trackingHtml}
             <div class="item-info-row">
               <span>💳 ${escapeHtml(item.payment)}</span>
               <span>📅 ${item.date}</span>
@@ -4028,7 +5162,25 @@
         container.appendChild(card);
       });
 
-      statsLabel.innerHTML = `共 <span id="totalItems">${count}</span> 件戰利品`;
+      if (currentCategoryFilter === 'shipping') {
+        statsLabel.innerHTML = `共 <span id="totalItems">${shippingCount}</span> 筆二補運費`;
+      } else {
+        const shipSuffix = shippingCount > 0 ? `（另含 ${shippingCount} 筆運費）` : '';
+        statsLabel.innerHTML = `共 <span id="totalItems">${count}</span> 件戰利品${shipSuffix}`;
+      }
+
+      if (currentCategoryFilter === 'shipping') {
+        const personalShipCount = shippingCount - shipFriendCount;
+        // 僅顯示筆數與吉友未收款金額，不顯示個人總花費
+        const unpaidHtml = shipFriendUnpaid > 0
+          ? `<span>吉友未收款：<span class="unpaid-num">NT$ ${shipFriendUnpaid.toLocaleString()}</span></span>`
+          : '';
+        document.getElementById('shippingDashSummary').innerHTML = `
+          <span>獨自：<b>${personalShipCount} 筆</b></span>
+          <span>吉友：<b>${shipFriendCount} 筆</b></span>
+          ${unpaidHtml}
+        `;
+      }
 
       if (currentCategoryFilter === 'group') {
         const who = friendFilter === '全部吉友' ? '全部吉友' : friendFilter;
